@@ -10,7 +10,9 @@ class E5Routing(LibraryCase):
     index = False
 
     def setUp(self):
-        model, tokens = os.environ.get("ICM_MODEL_DIR"), os.environ.get("ICM_TOKENS_DIR")
+        from icm_core import backends
+        # Resolve the real model before the temporary HOME hides the default cache.
+        model, tokens = str(backends.model_dir()), str(backends.tokens_dir())
         super().setUp()
         for name, value in (("ICM_MODEL_DIR", model), ("ICM_TOKENS_DIR", tokens)):
             if value:
