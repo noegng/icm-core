@@ -1,0 +1,3575 @@
+{
+ "split": "test",
+ "created_utc": "2026-12-26T23:18:06+00:00",
+ "harness": "dac61461d13a55c60d9201d0eb159222995db96f307d8f9bebbe307155fbc30c",
+ "frozen": "7c1d23557946797d085329d46f74a89be2f610391f90488dd1b7bcd8f0018cf5",
+ "token_counter": "o200k",
+ "conditions": {
+  "none": [
+   {
+    "id": "T01",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "release/backend-release.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/pagination.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/api-errors.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/rate-limits.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "release/feature-flags.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "quality/testing.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "quality/flaky.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "quality/code-review.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "security/secrets.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "security/secrets.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "security/dependencies.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "operations/on-call.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "operations/postmortem.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "operations/data-retention.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/design-tokens.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/accessibility.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/i18n.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/browser-support.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "mobile/platform-support.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "docs/adr.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "ml/evaluation.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/logging.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/performance.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/migrations.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "quality/commits.md#0",
+     "release/backend-release.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "backend/api-errors.md#0",
+     "backend/pagination.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "release/hotfix.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/accessibility.md#0",
+     "frontend/design-tokens.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "quality/testing.md#0",
+     "security/dependencies.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "operations/on-call.md#0",
+     "operations/on-call.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "mobile/platform-support.md#0",
+     "release/mobile-release.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 2,
+    "gold_present": 0,
+    "omitted": [
+     "security/secrets.md#0",
+     "security/secrets.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/internal-apis.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "release/mobile-release.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "quality/commits.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/internal-apis.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "release/hotfix.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "operations/data-retention.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "all": [
+   {
+    "id": "T01",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "release/mobile-release.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.87,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "backend/internal-apis.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.261,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.026,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.026,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.322,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.931,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.275,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.06,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.825,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.492,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.049,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.268,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.06,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.302,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.258,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.015,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.003,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.258,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.699,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.245,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.001,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.292,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "backend/internal-apis.md#1"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.289,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.261,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [
+     "release/mobile-release.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.261,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [
+     "backend/internal-apis.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.279,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.737,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.057,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.003,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.576,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [
+     "release/backend-release.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.455,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.266,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "backend/pagination.md#1"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.025,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "release/backend-release.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.957,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "quality/commits.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.255,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "backend/performance.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.288,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "release/hotfix.md#0"
+    ],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.045,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.463,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.051,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.252,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.406,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.271,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 3.055,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "tokens": 1846,
+    "sections": 44,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 2.876,
+    "warm_ms": 2.276,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   }
+  ],
+  "icm-lexical": [
+   {
+    "id": "T01",
+    "category": "single",
+    "tokens": 225,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "release/mobile-release.md#0"
+    ],
+    "selected": [
+     "release/backend-release.md#0",
+     "release/backend-release.md#1",
+     "release/mobile-release.md#0",
+     "release/hotfix.md#0"
+    ],
+    "cold_ms": 5.055,
+    "warm_ms": 1.679,
+    "context_sha256": "0872d5a7d0eedcb917b37c04fae7d8a78374d2202d2c1f929102c12ae9372715"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "tokens": 151,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1",
+     "backend/pagination.md#0"
+    ],
+    "cold_ms": 4.432,
+    "warm_ms": 1.262,
+    "context_sha256": "091689110fe60310cdfbd268cc16c904c32c30319431761628e9a236b1812320"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#0",
+     "backend/api-errors.md#1"
+    ],
+    "cold_ms": 4.492,
+    "warm_ms": 1.928,
+    "context_sha256": "1520dfa3b0920595c481551574868b08d211bc5ffd548c4bad87f2ecbd9e2e83"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "tokens": 125,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/rate-limits.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "quality/code-review.md#1",
+     "quality/code-review.md#0"
+    ],
+    "cold_ms": 4.453,
+    "warm_ms": 2.023,
+    "context_sha256": "75697e0d7838d9642ce27c37f3e1df227238d1dd388a9f9ffcdcaa857661716f"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "tokens": 132,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/feature-flags.md#0",
+     "release/feature-flags.md#1"
+    ],
+    "cold_ms": 4.113,
+    "warm_ms": 1.227,
+    "context_sha256": "003b3fb4a816d4b346f02e28e640f98ad2ae621f45a378cabe57f5eda278fe73"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "tokens": 136,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/testing.md#1",
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 3.926,
+    "warm_ms": 1.919,
+    "context_sha256": "07765b142fd0d09daff6fff59532b955ed1acaf1e2266268b531822ea51a54c0"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "tokens": 248,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/flaky.md#0",
+     "operations/data-retention.md#0",
+     "quality/testing.md#1",
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 4.301,
+    "warm_ms": 2.131,
+    "context_sha256": "6a7f7d53348c8f28db967304c8978d895fa236807b29663b51958379ad6ff790"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "tokens": 125,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/code-review.md#0",
+     "quality/code-review.md#1"
+    ],
+    "cold_ms": 4.252,
+    "warm_ms": 1.303,
+    "context_sha256": "3186d0253578df835f22494eea4c62480f051b4ceba62663105329841960785a"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "tokens": 531,
+    "sections": 10,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/commits.md#1",
+     "quality/commits.md#0",
+     "security/secrets.md#0",
+     "security/secrets.md#1",
+     "backend/pagination.md#0",
+     "backend/pagination.md#1",
+     "backend/performance.md#0",
+     "backend/rate-limits.md#0",
+     "backend/api-errors.md#0",
+     "backend/api-errors.md#1"
+    ],
+    "cold_ms": 4.705,
+    "warm_ms": 2.176,
+    "context_sha256": "fbfcb178dc4f3db9afe07c28ee39c21684e5644327c381177f0cccd7a5cace62"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "tokens": 248,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#0",
+     "security/secrets.md#1",
+     "backend/internal-apis.md#0",
+     "backend/internal-apis.md#1"
+    ],
+    "cold_ms": 4.08,
+    "warm_ms": 1.206,
+    "context_sha256": "ff252671c6bfb4d56b6d46d74831ee0e8fafc59239c1530c7545bc151226ad41"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "tokens": 109,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0"
+    ],
+    "cold_ms": 3.775,
+    "warm_ms": 1.544,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "tokens": 267,
+    "sections": 5,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/logging.md#0",
+     "operations/on-call.md#0",
+     "backend/logging.md#1",
+     "operations/on-call.md#1",
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 4.389,
+    "warm_ms": 1.408,
+    "context_sha256": "4cb9aab0cca7c5de50850bba08b5b65bdf7a7402ca501560ae53ad9817197abb"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 4.03,
+    "warm_ms": 1.333,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 4.081,
+    "warm_ms": 1.449,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/design-tokens.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 3.956,
+    "warm_ms": 1.25,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "tokens": 185,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/accessibility.md#0",
+     "backend/api-errors.md#0"
+    ],
+    "cold_ms": 3.749,
+    "warm_ms": 1.63,
+    "context_sha256": "c8cc0fc8236df304922656c4e9b8c2542fb87675489f1de06e86e69218b9906b"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "tokens": 105,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/i18n.md#0"
+    ],
+    "cold_ms": 3.836,
+    "warm_ms": 1.09,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "tokens": 99,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/browser-support.md#0"
+    ],
+    "cold_ms": 3.76,
+    "warm_ms": 1.386,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "tokens": 203,
+    "sections": 3,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "mobile/platform-support.md#0",
+     "release/mobile-release.md#0",
+     "release/mobile-release.md#1"
+    ],
+    "cold_ms": 4.205,
+    "warm_ms": 1.234,
+    "context_sha256": "c9542c1c7512b3a3140893623936cf67dee7ba8094550fb918d7146abd679e0c"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "tokens": 113,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "docs/adr.md#0"
+    ],
+    "cold_ms": 3.943,
+    "warm_ms": 1.347,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "tokens": 258,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#1",
+     "backend/api-errors.md#0",
+     "ml/evaluation.md#0",
+     "ml/evaluation.md#1"
+    ],
+    "cold_ms": 4.775,
+    "warm_ms": 1.904,
+    "context_sha256": "0d49d5a4decc52d9a437f2ec946ca5455706b556c2d578004ee2b4c483c6e478"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "tokens": 130,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/logging.md#0",
+     "backend/logging.md#1"
+    ],
+    "cold_ms": 4.301,
+    "warm_ms": 1.724,
+    "context_sha256": "4da00428d60897eaf56c5a137729750a467bbd8e68c6c587ce476461fa54984c"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "tokens": 136,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/performance.md#0",
+     "backend/performance.md#1"
+    ],
+    "cold_ms": 3.94,
+    "warm_ms": 1.12,
+    "context_sha256": "4aa6398c25316e63d6977fc410466fed48d3ab2eaaec9cbe0cacd244f417c07e"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "tokens": 243,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/migrations.md#0",
+     "backend/migrations.md#1",
+     "release/feature-flags.md#1",
+     "release/feature-flags.md#0"
+    ],
+    "cold_ms": 4.267,
+    "warm_ms": 1.926,
+    "context_sha256": "bb89b7ef874e8b39a80227b4f4ed731acb3b7954e7624dc218f3b5be29b68abc"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "tokens": 236,
+    "sections": 4,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/backend-release.md#0",
+     "quality/commits.md#0",
+     "release/backend-release.md#1",
+     "quality/commits.md#1"
+    ],
+    "cold_ms": 4.317,
+    "warm_ms": 2.046,
+    "context_sha256": "2e7183e9b318c6d7217575e563ff7eaa6ab2c4e722773f5467ba026391efde6b"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "tokens": 210,
+    "sections": 3,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1",
+     "backend/api-errors.md#0",
+     "backend/pagination.md#0"
+    ],
+    "cold_ms": 4.554,
+    "warm_ms": 1.531,
+    "context_sha256": "857569a4869f695f8789ee244e7e19ce9448d59332e3a9e46a1bd5221949e4e0"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "tokens": 225,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/backend-release.md#1",
+     "release/backend-release.md#0",
+     "release/mobile-release.md#0",
+     "release/hotfix.md#0"
+    ],
+    "cold_ms": 4.45,
+    "warm_ms": 1.99,
+    "context_sha256": "ec7f2950c465c0ee15e7895f27f1a522e5724dcfbb5fabd503f08de6992a11cf"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "tokens": 172,
+    "sections": 3,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/design-tokens.md#0",
+     "frontend/accessibility.md#0",
+     "frontend/design-tokens.md#1"
+    ],
+    "cold_ms": 4.116,
+    "warm_ms": 1.402,
+    "context_sha256": "be163cfd371688184e983ab153d00666576b93d9a998f6a7d5bc36c249a5fadd"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "tokens": 175,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0",
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 4.031,
+    "warm_ms": 1.897,
+    "context_sha256": "b34c725fc6c029c53f6bd214a87024ed87fcced84a8d061e47327dc60f4cc3f4"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "tokens": 380,
+    "sections": 7,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/on-call.md#1",
+     "backend/migrations.md#1",
+     "operations/on-call.md#0",
+     "backend/migrations.md#0",
+     "operations/postmortem.md#0",
+     "backend/pagination.md#1",
+     "backend/pagination.md#0"
+    ],
+    "cold_ms": 4.503,
+    "warm_ms": 1.626,
+    "context_sha256": "69fc3682551debe08a809e517d3be266f0f7aaf91193c71ad8b6e1a2a025db11"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "tokens": 285,
+    "sections": 5,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/hotfix.md#1",
+     "mobile/platform-support.md#0",
+     "release/mobile-release.md#0",
+     "release/hotfix.md#0",
+     "release/mobile-release.md#1"
+    ],
+    "cold_ms": 4.605,
+    "warm_ms": 2.01,
+    "context_sha256": "69cf069137b6270cb3832c1670e587ad218a914b0a686e479783960831691ab7"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "tokens": 142,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#1",
+     "security/secrets.md#0"
+    ],
+    "cold_ms": 4.033,
+    "warm_ms": 1.84,
+    "context_sha256": "6c793be9db6db4ac29ec51565a251db4b80d3698a46081e56523f57781d37429"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "tokens": 148,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/internal-apis.md#0",
+     "backend/internal-apis.md#1"
+    ],
+    "cold_ms": 4.022,
+    "warm_ms": 1.187,
+    "context_sha256": "c78ad36be4508d244ec70f723a687b5684861a8218335b15c6d8929893e6b40e"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "tokens": 204,
+    "sections": 3,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#0",
+     "release/mobile-release.md#1",
+     "mobile/platform-support.md#0"
+    ],
+    "cold_ms": 3.9,
+    "warm_ms": 1.21,
+    "context_sha256": "e67037a3fec25bd55d25a7f8e5aba427f5e3191bc04a898d8dd7546e790ca2f9"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "tokens": 94,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/commits.md#1"
+    ],
+    "cold_ms": 3.936,
+    "warm_ms": 1.588,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "tokens": 179,
+    "sections": 3,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "backend/performance.md#0"
+    ],
+    "selected": [
+     "backend/internal-apis.md#1",
+     "backend/performance.md#0",
+     "backend/performance.md#1"
+    ],
+    "cold_ms": 4.234,
+    "warm_ms": 1.18,
+    "context_sha256": "e3975ae10921f874e15caf69f8bc77fb9c65fe257506ce48b7bffb6cd98c70e5"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "tokens": 486,
+    "sections": 9,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#1",
+     "quality/code-review.md#1",
+     "release/hotfix.md#1",
+     "quality/code-review.md#0",
+     "release/mobile-release.md#0",
+     "security/dependencies.md#0",
+     "security/secrets.md#0",
+     "operations/postmortem.md#0",
+     "security/secrets.md#1"
+    ],
+    "cold_ms": 4.716,
+    "warm_ms": 2.356,
+    "context_sha256": "f3b7ad32a5a57216b730218a2cfb10b2d44905ed4c7c9eebb1824f1764caa1ec"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 3.76,
+    "warm_ms": 1.564,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 3.72,
+    "warm_ms": 0.949,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 3.583,
+    "warm_ms": 1.408,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#1",
+     "backend/api-errors.md#0"
+    ],
+    "cold_ms": 3.947,
+    "warm_ms": 1.102,
+    "context_sha256": "134a826f94db8a0ec0027b474ea7375033755f76ac7575027a70714e530f860e"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 3.945,
+    "warm_ms": 1.043,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "tokens": 101,
+    "sections": 1,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/feature-flags.md#0"
+    ],
+    "cold_ms": 3.705,
+    "warm_ms": 1.049,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 3.616,
+    "warm_ms": 1.176,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "icm-e5": [
+   {
+    "id": "T01",
+    "category": "single",
+    "tokens": 151,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [
+     "release/mobile-release.md#0"
+    ],
+    "selected": [
+     "release/backend-release.md#0",
+     "release/mobile-release.md#0"
+    ],
+    "cold_ms": 572.175,
+    "warm_ms": 93.897,
+    "context_sha256": "53eb8d0a917bb13963b880e39042a931c9f16aa228c051963f34a6ad1b06d108"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1"
+    ],
+    "cold_ms": 744.093,
+    "warm_ms": 89.389,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#0",
+     "backend/api-errors.md#1"
+    ],
+    "cold_ms": 692.987,
+    "warm_ms": 92.017,
+    "context_sha256": "1520dfa3b0920595c481551574868b08d211bc5ffd548c4bad87f2ecbd9e2e83"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "tokens": 125,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "backend/rate-limits.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "quality/code-review.md#1",
+     "quality/code-review.md#0"
+    ],
+    "cold_ms": 678.77,
+    "warm_ms": 95.012,
+    "context_sha256": "75697e0d7838d9642ce27c37f3e1df227238d1dd388a9f9ffcdcaa857661716f"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "tokens": 101,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/feature-flags.md#0"
+    ],
+    "cold_ms": 667.246,
+    "warm_ms": 89.087,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 672.083,
+    "warm_ms": 92.915,
+    "context_sha256": "ddaded1dbb3a01c9b3d7b7233f7f801ebe4197dc886cc4f6a586bdaa9bc2e69a"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "tokens": 248,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/flaky.md#0",
+     "operations/data-retention.md#0",
+     "quality/testing.md#0",
+     "quality/testing.md#1"
+    ],
+    "cold_ms": 686.832,
+    "warm_ms": 97.697,
+    "context_sha256": "65a8b2dafae0bc5d5d9373e48513496bfe1453ddc3af158d761a5a68c0b28b80"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "tokens": 96,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/code-review.md#0"
+    ],
+    "cold_ms": 672.537,
+    "warm_ms": 91.549,
+    "context_sha256": "e6f4c14d05870520f5106a786be1a0fd662b4f14b44c681a67ef9a2165420734"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "tokens": 132,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "security/secrets.md#1"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "quality/commits.md#1",
+     "quality/commits.md#0"
+    ],
+    "cold_ms": 672.092,
+    "warm_ms": 92.704,
+    "context_sha256": "fad9c5d555aa73d1e313e8a846170b01251ac92c4476b6aa235f827ceca4b3b8"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "tokens": 97,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#0"
+    ],
+    "cold_ms": 707.399,
+    "warm_ms": 89.888,
+    "context_sha256": "cb6c43fd40e7ae79cdeace51a67b7eb8b566225a8bb7b577c5bd186a7d89d539"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "tokens": 109,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0"
+    ],
+    "cold_ms": 687.46,
+    "warm_ms": 91.9,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "tokens": 224,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/logging.md#0",
+     "operations/on-call.md#0",
+     "backend/logging.md#1",
+     "operations/on-call.md#1"
+    ],
+    "cold_ms": 684.031,
+    "warm_ms": 90.594,
+    "context_sha256": "be24217412b53232245633766fe4c47d7a2e29bc1a5807602dbb54510b382237"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 682.618,
+    "warm_ms": 93.897,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 661.777,
+    "warm_ms": 87.938,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 0,
+    "omitted": [
+     "frontend/design-tokens.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 675.952,
+    "warm_ms": 90.423,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "tokens": 103,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/accessibility.md#0"
+    ],
+    "cold_ms": 670.295,
+    "warm_ms": 88.015,
+    "context_sha256": "9892bb6cdf8c591f2026a8fd514e568417a5af509bc192b4b3e6e264cb7682c9"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "tokens": 105,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/i18n.md#0"
+    ],
+    "cold_ms": 662.733,
+    "warm_ms": 88.272,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "tokens": 99,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/browser-support.md#0"
+    ],
+    "cold_ms": 671.867,
+    "warm_ms": 87.459,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "tokens": 97,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "mobile/platform-support.md#0"
+    ],
+    "cold_ms": 673.518,
+    "warm_ms": 87.755,
+    "context_sha256": "80788d5969f66ffe3443c9ddeb65bc6657fa19286440b627691cfc9d7885f526"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "tokens": 113,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "docs/adr.md#0"
+    ],
+    "cold_ms": 702.666,
+    "warm_ms": 92.715,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "tokens": 258,
+    "sections": 4,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#1",
+     "ml/evaluation.md#0",
+     "backend/api-errors.md#0",
+     "ml/evaluation.md#1"
+    ],
+    "cold_ms": 748.959,
+    "warm_ms": 90.992,
+    "context_sha256": "3932a6f185eadc9d5f76f23c8a17670c2e28e6b78fa96e18fcb2d5f64067da01"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "tokens": 130,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/logging.md#0",
+     "backend/logging.md#1"
+    ],
+    "cold_ms": 679.303,
+    "warm_ms": 89.328,
+    "context_sha256": "4da00428d60897eaf56c5a137729750a467bbd8e68c6c587ce476461fa54984c"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "tokens": 100,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/performance.md#0"
+    ],
+    "cold_ms": 678.174,
+    "warm_ms": 87.833,
+    "context_sha256": "2bb7ac6ed7476522ef2192b4f5053bcf5d45da87fd79b762316fab6919f0d232"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "tokens": 115,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/migrations.md#0"
+    ],
+    "cold_ms": 708.873,
+    "warm_ms": 93.854,
+    "context_sha256": "21a9ea1a9b7970dac1fe85a2aa01fce39439ea492a0bbd250fd42076774ff135"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/backend-release.md#0",
+     "quality/commits.md#0"
+    ],
+    "cold_ms": 692.079,
+    "warm_ms": 93.032,
+    "context_sha256": "9bd1ad7517d73bdc9e2f28a48a587b0a5e3f7434643266f502afb94346368389"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "tokens": 167,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1",
+     "backend/api-errors.md#0"
+    ],
+    "cold_ms": 671.284,
+    "warm_ms": 93.628,
+    "context_sha256": "4cf9025000ea64a9729c2513acb6940c3f803d3afd69d82043ce0cf4cad28f72"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "tokens": 193,
+    "sections": 3,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/hotfix.md#0",
+     "release/backend-release.md#0",
+     "release/mobile-release.md#0"
+    ],
+    "cold_ms": 682.742,
+    "warm_ms": 95.222,
+    "context_sha256": "dbe3ee6b6f7e0f1b3de474441776e6ecc1f3e1b8ac6d1ba13b2eb39cbf0b7c6c"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "tokens": 135,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/design-tokens.md#0",
+     "frontend/accessibility.md#0"
+    ],
+    "cold_ms": 697.499,
+    "warm_ms": 94.023,
+    "context_sha256": "53c83943793e5357fba8722fd53205e99918356e21ab047be7a3ff8023d8e480"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "tokens": 175,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0",
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 669.367,
+    "warm_ms": 91.952,
+    "context_sha256": "b34c725fc6c029c53f6bd214a87024ed87fcced84a8d061e47327dc60f4cc3f4"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "tokens": 332,
+    "sections": 6,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/on-call.md#0",
+     "backend/migrations.md#1",
+     "backend/migrations.md#0",
+     "backend/pagination.md#0",
+     "backend/pagination.md#1",
+     "operations/on-call.md#1"
+    ],
+    "cold_ms": 677.4,
+    "warm_ms": 92.547,
+    "context_sha256": "455cb1c19f777e98256f1f5843220fa578a3d16e24db5c4eb25798b1a4bc97d4"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "tokens": 158,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 1,
+    "omitted": [
+     "release/mobile-release.md#0"
+    ],
+    "distractors_present": [],
+    "selected": [
+     "release/hotfix.md#1",
+     "mobile/platform-support.md#0"
+    ],
+    "cold_ms": 686.844,
+    "warm_ms": 91.823,
+    "context_sha256": "055e885a883cb92d341b4afcd14ff718a4a8343232770d6d171c877bb31cd208"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "tokens": 142,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#1",
+     "security/secrets.md#0"
+    ],
+    "cold_ms": 673.676,
+    "warm_ms": 93.716,
+    "context_sha256": "6c793be9db6db4ac29ec51565a251db4b80d3698a46081e56523f57781d37429"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "tokens": 148,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/internal-apis.md#0",
+     "backend/internal-apis.md#1"
+    ],
+    "cold_ms": 696.193,
+    "warm_ms": 89.002,
+    "context_sha256": "c78ad36be4508d244ec70f723a687b5684861a8218335b15c6d8929893e6b40e"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "tokens": 100,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#0"
+    ],
+    "cold_ms": 680.603,
+    "warm_ms": 88.499,
+    "context_sha256": "4cb79b2a6422791bd7e4ae8403e744fc33cad486b51342383141dce721b3abdb"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "tokens": 94,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/commits.md#1"
+    ],
+    "cold_ms": 669.59,
+    "warm_ms": 89.687,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/internal-apis.md#1"
+    ],
+    "cold_ms": 687.073,
+    "warm_ms": 89.622,
+    "context_sha256": "5b5348307acf1cc68025d8b251f6f5dc9a818c25d7071763953128c1464664c6"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "tokens": 152,
+    "sections": 2,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#1",
+     "release/hotfix.md#1"
+    ],
+    "cold_ms": 748.26,
+    "warm_ms": 95.265,
+    "context_sha256": "c2516be7c207642c80530c35c72cf2a2c331af7a1c9cc9d43d9e0f6aa6d885d9"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 693.452,
+    "warm_ms": 88.585,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 730.776,
+    "warm_ms": 91.331,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 701.054,
+    "warm_ms": 88.293,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#1",
+     "backend/api-errors.md#0"
+    ],
+    "cold_ms": 690.771,
+    "warm_ms": 88.333,
+    "context_sha256": "134a826f94db8a0ec0027b474ea7375033755f76ac7575027a70714e530f860e"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 671.136,
+    "warm_ms": 87.789,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "tokens": 101,
+    "sections": 1,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/feature-flags.md#0"
+    ],
+    "cold_ms": 673.209,
+    "warm_ms": 88.292,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 690.264,
+    "warm_ms": 89.604,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "oracle": [
+   {
+    "id": "T01",
+    "category": "single",
+    "tokens": 114,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/backend-release.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "cda21af14949f3512b685c3ca2841c00d0fd0b2df4dc6b0138aa240485c4335c"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "tokens": 113,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/api-errors.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "21e22fab8360c8b3327ec7f820cfcbeff04026c87d0a141e76ec3b9e21fee8ea"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "tokens": 113,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/rate-limits.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "3f8bcc4ec3551d9558c6acec6a1ae210b51df8467ae89cf324d086ad4309453c"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "tokens": 101,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/feature-flags.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "ddaded1dbb3a01c9b3d7b7233f7f801ebe4197dc886cc4f6a586bdaa9bc2e69a"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "tokens": 110,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/flaky.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "9080b401950d3c2258ecf397764bcb8400dd42858b5188973c6b7f0991fd58ba"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "tokens": 96,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/code-review.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e6f4c14d05870520f5106a786be1a0fd662b4f14b44c681a67ef9a2165420734"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "tokens": 109,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "273883d69657bc7c7655ddf3f04cdb046d0d93cfa8c6ec90fcf7ea61ba1c7090"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "tokens": 97,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "cb6c43fd40e7ae79cdeace51a67b7eb8b566225a8bb7b577c5bd186a7d89d539"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "tokens": 109,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "tokens": 103,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/on-call.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "0c9d70421af899aa66217b0e8a44032fad9b78a41ed9340b7b7cd8175ebc30c9"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "tokens": 111,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/postmortem.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "tokens": 94,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/design-tokens.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "acb851b76984d12cc9cbe4bf302c2ef112fa22eb0487b50fb158f144eb7cca4c"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "tokens": 103,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/accessibility.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "9892bb6cdf8c591f2026a8fd514e568417a5af509bc192b4b3e6e264cb7682c9"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "tokens": 105,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/i18n.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "tokens": 99,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/browser-support.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "tokens": 97,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "mobile/platform-support.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "80788d5969f66ffe3443c9ddeb65bc6657fa19286440b627691cfc9d7885f526"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "tokens": 113,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "docs/adr.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "tokens": 97,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "ml/evaluation.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "4d07d71c12879430852b8357bb85a2c12e7a3d27b4b173ba0b583551b32684e6"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "tokens": 101,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/logging.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "746428a95e069f59b68c6eb10f7064e4291ff25cb4aa3b75885094638f57414f"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "tokens": 100,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/performance.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "2bb7ac6ed7476522ef2192b4f5053bcf5d45da87fd79b762316fab6919f0d232"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "tokens": 115,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/migrations.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "21a9ea1a9b7970dac1fe85a2aa01fce39439ea492a0bbd250fd42076774ff135"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "tokens": 172,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/backend-release.md#0",
+     "quality/commits.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "be5901ae168b21de5c5ca61e2db61c100a5c096363e6ea18f7ff255946af71d4"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "tokens": 167,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/pagination.md#1",
+     "backend/api-errors.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "4cf9025000ea64a9729c2513acb6940c3f803d3afd69d82043ce0cf4cad28f72"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "tokens": 105,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/hotfix.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "2c899e50216b1d93e36c1bb3d75d4ebe7ae6cc08d2cfbcbabb7bebb80cc72c43"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "tokens": 135,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "frontend/design-tokens.md#0",
+     "frontend/accessibility.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "53c83943793e5357fba8722fd53205e99918356e21ab047be7a3ff8023d8e480"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "tokens": 175,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/dependencies.md#0",
+     "quality/testing.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "fbe28e4660f72ca7653925d3e8c73a7954e9b99ddea45dfd00318dff14322bb2"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "tokens": 136,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/on-call.md#0",
+     "operations/on-call.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "3d091efba76e14f8dd3f54063128fb9b12fc3bd77a764719c88270a95a3fabb3"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "tokens": 155,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#0",
+     "mobile/platform-support.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "1d47212d3ddf6f0b3bac0e6f2f405cc63b643edc4645bd84ea3ff4c2bbfaeab4"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "tokens": 142,
+    "sections": 2,
+    "gold": 2,
+    "gold_present": 2,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "security/secrets.md#0",
+     "security/secrets.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "87a1c38c2f3f0faa59f9550928a6aa1adc1b26a53504752127e32332b4420324"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "tokens": 105,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/internal-apis.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "6a059ddffab12e778c5f05d7e824fa8a7171d9a68742749f7003249f54037135"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "tokens": 100,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/mobile-release.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "4cb79b2a6422791bd7e4ae8403e744fc33cad486b51342383141dce721b3abdb"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "tokens": 94,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "quality/commits.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "tokens": 108,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "backend/internal-apis.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "5b5348307acf1cc68025d8b251f6f5dc9a818c25d7071763953128c1464664c6"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "tokens": 103,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "release/hotfix.md#1"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "40ffa962507d481c3de216b1dd3bf52513520f31fc2348102c0e263f1ebbaf64"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "tokens": 106,
+    "sections": 1,
+    "gold": 1,
+    "gold_present": 1,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [
+     "operations/data-retention.md#0"
+    ],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "tokens": 0,
+    "sections": 0,
+    "gold": 0,
+    "gold_present": 0,
+    "omitted": [],
+    "distractors_present": [],
+    "selected": [],
+    "cold_ms": 0.0,
+    "warm_ms": 0.0,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ]
+ },
+ "not_run": {}
+}

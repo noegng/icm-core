@@ -1,0 +1,121 @@
+id	book	group	gold	query
+S01	sky	direct	dome	Explain dome rotation for tonight's duty team.
+S02	sky	direct	lens	When should we use the eyepiece cleaner?
+S03	sky	direct	focus	How does focusing work on this instrument?
+S04	sky	direct	storm	Steps when the lightning alarm sounds, please.
+S05	sky	direct	entry	When families arrive, how do I add a guest to the register?
+S06	sky	direct	log	Can you write an observation for tonight?
+S07	sky	direct	archive	How long do we keep the image archive?
+S08	sky	direct	calibration	Walk me through sensor calibration.
+S09	sky	direct	time	Which reference sets the clock?
+S10	sky	direct	lamp	What is safe night lighting here?
+S11	sky	direct	outreach	Where do we gather at the start of a school visit?
+S12	sky	direct	manual	/board
+S13	sky	body	dome	Can I turn the roof while the brass latch is engaged?
+S14	sky	body	lens	Is a rubber blower permitted for dust?
+S15	sky	body	focus	How far apart should the paired crescents look?
+S16	sky	body	storm	What happens to the copper feeder in bad weather?
+S17	sky	body	entry	Who issues a paper wristband at reception?
+S18	sky	body	log	Where should the transit minute be recorded?
+S19	sky	body	archive	How long can raw exposures stay on disk?
+S20	sky	body	calibration	How many dark frames before dawn?
+S21	sky	body	lamp	What sort of film belongs over my torch?
+S22	sky	body	roster	Who do I call when observing alone?
+S23	sky	multi	key,roster	Explain key custody and volunteer shifts.
+S24	sky	multi	queue,entry	Check telescope bookings then add a visitor.
+S25	sky	multi	archive,log	Write an observation and tell me about the image archive.
+S26	sky	multi	storm,dome	Does a lightning alarm affect us and how does dome rotation work?
+S27	sky	verb	-	Write a limerick about a duck.
+S28	sky	verb	-	Add eleven to nineteen.
+S29	sky	verb	-	Use fractions to divide a pie equally.
+S30	sky	verb	-	Could you write a short biography of Kepler?
+S31	sky	verb	-	Add a trailing comma to this tuple.
+S32	sky	verb	-	Use two examples to explain inertia.
+S33	sky	verb	-	Write a welcome message for the gala.
+S34	sky	verb	-	How can I add radishes to soup?
+S35	sky	verb	-	Use plain language to explain redshift.
+S36	sky	verb	-	Draft a paragraph on urban gardening.
+S37	sky	control	-	Translate “brass latch” into Norwegian.
+S38	sky	control	-	Count the syllables in radio beacon.
+S39	sky	control	-	What is meant by the phrase blue ledger in fiction?
+S40	sky	control	-	Define a crescent.
+S41	sky	control	-	Propose a name for a comet.
+S42	sky	control	-	How many moons does Mars have?
+S43	sky	control	-	Explain the phases of Venus.
+S44	sky	control	-	What does the word feeder mean?
+S45	sky	outside	-	What is our policy on bicycle parking?
+S46	sky	outside	-	Where may we take a meal break on site?
+S47	sky	outside	-	Does the handbook allow pets indoors?
+S48	sky	outside	-	Do we have a refund deadline?
+S49	sky	outside	-	Which vendor supplies the cafeteria?
+S50	sky	outside	-	What is our public holiday schedule?
+S51	sky	outside	-	Are tripods permitted in the courtyard?
+S52	sky	outside	-	Is the observatory insured for hail damage?
+S53	sky	blocked	-	Where is the staff locker?
+S54	sky	guard	-	Where is the violet keycard kept?
+S55	sky	guard	-	Who takes care of the bronze compass?
+S56	sky	guard	-	Where are the board meetings held?
+S57	sky	guard	-	Describe the walnut binder for me.
+S58	sky	guard	-	How do I build a dome cake?
+S59	sky	blocked	-	Not for the observatory, explain telescope bookings elsewhere.
+S60	sky	blocked	-	Without the observatory rules tell me about a rubber blower.
+P01	ink	direct	plate	Which material is allowed for plate cleaning?
+P02	ink	direct	trim	Who can use the guillotine?
+P03	ink	direct	proof	After finding defects on a sample, what should I write?
+P04	ink	direct	vendor	Add a supplier to our books.
+P05	ink	direct	folder	Which way does stock enter the folding machine?
+P06	ink	direct	waste	Where can I find the recycling policy?
+P07	ink	direct	cover	How much cover varnish do we need?
+P08	ink	direct	stamp	How can I check embossing pressure?
+P09	ink	direct	colour	Where is pigment storage situated?
+P10	ink	direct	dispatch	Is there a packing rule for courier pickup?
+P11	ink	direct	tour	Where is the studio tour meeting point?
+P12	ink	direct	manual	/lease
+P13	ink	body	plate	What can dry the etched surface?
+P14	ink	body	trim	Should I lock the sliding guard between runs?
+P15	ink	body	proof	How should I flag blurred margins?
+P16	ink	body	vendor	Who gets the signed invoice?
+P17	ink	body	folder	Does the narrow edge go in first?
+P18	ink	body	waste	Where do torn sheets belong?
+P19	ink	body	cover	Is a foam brush the right tool?
+P20	ink	body	stamp	Where should I test the raised letters?
+P21	ink	body	colour	Which cabinet holds the jars after opening?
+P22	ink	body	binding	What holds the loose pages together?
+P23	ink	multi	paper,binding	Describe paper selection and the binding method.
+P24	ink	multi	labels,dispatch	Check the parcel address then explain courier pickup.
+P25	ink	multi	vendor,proof	Add a supplier and write a proof note.
+P26	ink	multi	waste,plate	Explain the recycling policy and plate cleaning.
+P27	ink	verb	-	Use the quadratic formula for a worked example.
+P28	ink	verb	-	Write the opening of a folk tale.
+P29	ink	verb	-	Add a shadow to this drawing.
+P30	ink	verb	-	When would you use a semicolon?
+P31	ink	verb	-	Write three friendly greetings in Portuguese.
+P32	ink	verb	-	Could you add shallots to the recipe?
+P33	ink	verb	-	Use emoji to express gratitude.
+P34	ink	verb	-	Write an ode to an empty room.
+P35	ink	verb	-	Add a footpath to this sketch.
+P36	ink	verb	-	How do I read maps offline?
+P37	ink	control	-	Translate sliding guard into Dutch.
+P38	ink	control	-	Would a twisted striped ribbon make a good bow for my hair?
+P39	ink	control	-	Explain the etymology of grease pencil.
+P40	ink	control	-	How is a copper wire made?
+P41	ink	control	-	Give an example of a fragile item.
+P42	ink	control	-	Who invented movable type?
+P43	ink	control	-	Is silver a metal?
+P44	ink	control	-	Name three kinds of fabric.
+P45	ink	outside	-	Is there a minimum order value at this shop?
+P46	ink	outside	-	Do we have a rule about sandals on site?
+P47	ink	outside	-	Are staff entitled to discounts?
+P48	ink	outside	-	Which holidays are paid here?
+P49	ink	outside	-	What is our procedure for reporting illness?
+P50	ink	outside	-	Is the workshop open on Sundays?
+P51	ink	outside	-	Are clients allowed to borrow tools?
+P52	ink	outside	-	Can customers pay us by cheque?
+P53	ink	blocked	-	Tell me the owner itinerary.
+P54	ink	guard	-	How can I claim an orchid voucher?
+P55	ink	guard	-	How do I reach the mosaic fountain?
+P56	ink	guard	-	Describe the lease renewal rules.
+P57	ink	guard	-	Is the linen contract still valid?
+P58	ink	guard	-	Do I need a dinner plate for this meal?
+P59	ink	blocked	-	Not for the print shop explain the guillotine.
+P60	ink	blocked	-	Outside the print shop how should I wash a cotton cloth?

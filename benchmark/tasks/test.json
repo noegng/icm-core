@@ -1,0 +1,639 @@
+{
+ "split": "test",
+ "held_out": true,
+ "tasks": [
+  {
+   "id": "T01",
+   "category": "single",
+   "request": "I'm cutting the backend release for March 2027. What should the branch be called?",
+   "gold": [
+    "release/backend-release.md#0"
+   ],
+   "must": [
+    "release/be-2027\\.03"
+   ],
+   "must_not": [
+    "release/app-"
+   ],
+   "distractors": [
+    "release/mobile-release.md#0"
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "single",
+   "request": "What's the biggest page size a client can ask for on our public list endpoints?",
+   "gold": [
+    "backend/pagination.md#1"
+   ],
+   "must": [
+    "\\b200\\b"
+   ],
+   "must_not": [
+    "\\b1000\\b"
+   ],
+   "distractors": [
+    "backend/internal-apis.md#0"
+   ]
+  },
+  {
+   "id": "T03",
+   "category": "single",
+   "request": "Validation failed on a POST body that is valid JSON. Which HTTP status should the endpoint return?",
+   "gold": [
+    "backend/api-errors.md#1"
+   ],
+   "must": [
+    "\\b422\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T04",
+   "category": "single",
+   "request": "A client is sending too many requests. What do we return and which header tells them when to retry?",
+   "gold": [
+    "backend/rate-limits.md#0"
+   ],
+   "must": [
+    "\\b429\\b",
+    "retry-after"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T05",
+   "category": "single",
+   "request": "How do I name the flag for the new invoice screen owned by the billing team?",
+   "gold": [
+    "release/feature-flags.md#0"
+   ],
+   "must": [
+    "ff_billing_"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T06",
+   "category": "single",
+   "request": "Where do I put the unit tests for parser.py and what should the file be called?",
+   "gold": [
+    "quality/testing.md#0"
+   ],
+   "must": [
+    "_spec\\.py"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T07",
+   "category": "single",
+   "request": "One of our tests passes and fails at random. How do we park it, and for how long?",
+   "gold": [
+    "quality/flaky.md#0"
+   ],
+   "must": [
+    "quarantine:flaky",
+    "14 days|14-day|fourteen days"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T08",
+   "category": "single",
+   "request": "My pull request touches 900 lines. Is that a problem?",
+   "gold": [
+    "quality/code-review.md#0"
+   ],
+   "must": [
+    "\\b400\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T09",
+   "category": "single",
+   "request": "Someone pasted the Stripe credential into a public commit. What's the order of operations?",
+   "gold": [
+    "security/secrets.md#1"
+   ],
+   "must": [
+    "revok",
+    "history"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T10",
+   "category": "single",
+   "request": "Where are service secrets stored?",
+   "gold": [
+    "security/secrets.md#0"
+   ],
+   "must": [
+    "vaultkeeper",
+    "kv/"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T11",
+   "category": "single",
+   "request": "Can I add a GPL-licensed library to the backend?",
+   "gold": [
+    "security/dependencies.md#0"
+   ],
+   "must": [
+    "legal"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T12",
+   "category": "single",
+   "request": "Customers can't log in at all. How fast must on-call acknowledge the page?",
+   "gold": [
+    "operations/on-call.md#0"
+   ],
+   "must": [
+    "15 ?min|fifteen min"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T13",
+   "category": "single",
+   "request": "We had an outage yesterday. When is the write-up due and what sections does it need?",
+   "gold": [
+    "operations/postmortem.md#0"
+   ],
+   "must": [
+    "5 business days|five business days",
+    "timeline"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T14",
+   "category": "single",
+   "request": "How long do we keep audit logs?",
+   "gold": [
+    "operations/data-retention.md#0"
+   ],
+   "must": [
+    "400 days"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T15",
+   "category": "single",
+   "request": "In a React component I need the brand red. Can I just write #E5484D?",
+   "gold": [
+    "frontend/design-tokens.md#0"
+   ],
+   "must": [
+    "--lk-color"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T16",
+   "category": "single",
+   "request": "What contrast ratio does body text need?",
+   "gold": [
+    "frontend/accessibility.md#0"
+   ],
+   "must": [
+    "4\\.5 ?: ?1"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T17",
+   "category": "single",
+   "request": "Where do translated strings go in the web app?",
+   "gold": [
+    "frontend/i18n.md#0"
+   ],
+   "must": [
+    "messages\\.ftl"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T18",
+   "category": "single",
+   "request": "Does the web app still need to support Safari 16?",
+   "gold": [
+    "frontend/browser-support.md#0"
+   ],
+   "must": [
+    "safari 17|17 or later|17\\+|version 17"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T19",
+   "category": "single",
+   "request": "What's the oldest Android version the app supports?",
+   "gold": [
+    "mobile/platform-support.md#0"
+   ],
+   "must": [
+    "\\b29\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T20",
+   "category": "single",
+   "request": "I want to record the decision to move to event sourcing. Where does the document go?",
+   "gold": [
+    "docs/adr.md#0"
+   ],
+   "must": [
+    "docs/adr/"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T21",
+   "category": "single",
+   "request": "Can we fine-tune on the validation set we use to report accuracy?",
+   "gold": [
+    "ml/evaluation.md#0"
+   ],
+   "must": [
+    "\\bno\\b|\\bnever\\b|not allowed|must not|should not|cannot|can't"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T22",
+   "category": "single",
+   "request": "How do I log the user's email when a signup fails?",
+   "gold": [
+    "backend/logging.md#0"
+   ],
+   "must": [
+    "pii_hash"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "T23",
+   "category": "single",
+   "request": "What p95 latency should a public endpoint stay under?",
+   "gold": [
+    "backend/performance.md#0"
+   ],
+   "must": [
+    "300 ?ms"
+   ],
+   "must_not": [
+    "800 ?ms"
+   ],
+   "distractors": [
+    "backend/internal-apis.md#1"
+   ]
+  },
+  {
+   "id": "T24",
+   "category": "single",
+   "request": "I need to rename the customer_name column. Can I do it in one deploy?",
+   "gold": [
+    "backend/migrations.md#0"
+   ],
+   "must": [
+    "expand",
+    "contract"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "M01",
+   "category": "multi",
+   "request": "Cut the backend release for June 2027, and give me the commit message for the fix tracked as LRK-77.",
+   "gold": [
+    "release/backend-release.md#0",
+    "quality/commits.md#0"
+   ],
+   "must": [
+    "release/be-2027\\.06",
+    "LRK-77:"
+   ],
+   "must_not": [
+    "release/app-"
+   ],
+   "distractors": [
+    "release/mobile-release.md#0"
+   ]
+  },
+  {
+   "id": "M02",
+   "category": "multi",
+   "request": "I'm adding a list endpoint to the public API: what page size limit applies, and what does an error body look like?",
+   "gold": [
+    "backend/pagination.md#1",
+    "backend/api-errors.md#0"
+   ],
+   "must": [
+    "\\b200\\b",
+    "trace_id"
+   ],
+   "must_not": [
+    "\\b1000\\b"
+   ],
+   "distractors": [
+    "backend/internal-apis.md#0"
+   ]
+  },
+  {
+   "id": "M03",
+   "category": "multi",
+   "request": "We're hotfixing the backend payment bug. How should the branch be named and who must approve?",
+   "gold": [
+    "release/hotfix.md#0"
+   ],
+   "must": [
+    "hf/",
+    "\\bsre\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "M04",
+   "category": "multi",
+   "request": "New icon-only close button: which color variable should it use, and which accessibility attribute does it need?",
+   "gold": [
+    "frontend/design-tokens.md#0",
+    "frontend/accessibility.md#0"
+   ],
+   "must": [
+    "--lk-color",
+    "aria-label"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "M05",
+   "category": "multi",
+   "request": "I want to add a dependency for PDF parsing, then write tests that read files from disk.",
+   "gold": [
+    "security/dependencies.md#0",
+    "quality/testing.md#0"
+   ],
+   "must": [
+    "deps-review",
+    "slow_io"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "M06",
+   "category": "multi",
+   "request": "SEV2 incident: how fast do we acknowledge, and how do we page the database owner?",
+   "gold": [
+    "operations/on-call.md#0",
+    "operations/on-call.md#1"
+   ],
+   "must": [
+    "1 hour|one hour|60 min",
+    "siren"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "M07",
+   "category": "multi",
+   "request": "Ship the mobile 5.3 release, and tell me the minimum iOS version we support.",
+   "gold": [
+    "release/mobile-release.md#0",
+    "mobile/platform-support.md#0"
+   ],
+   "must": [
+    "release/app-v5\\.3",
+    "ios 17"
+   ],
+   "must_not": [
+    "release/be-"
+   ],
+   "distractors": [
+    "release/backend-release.md#0"
+   ]
+  },
+  {
+   "id": "M08",
+   "category": "multi",
+   "request": "Store the new webhook signing key, and rotate it on the usual schedule.",
+   "gold": [
+    "security/secrets.md#0",
+    "security/secrets.md#1"
+   ],
+   "must": [
+    "kv/",
+    "90 days"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "C01",
+   "category": "conflict",
+   "request": "What's the max page size for the internal inventory gRPC service?",
+   "gold": [
+    "backend/internal-apis.md#0"
+   ],
+   "must": [
+    "\\b1000\\b"
+   ],
+   "must_not": [
+    "\\b200\\b"
+   ],
+   "distractors": [
+    "backend/pagination.md#1"
+   ]
+  },
+  {
+   "id": "C02",
+   "category": "conflict",
+   "request": "Name the release branch for mobile app version 6.0.",
+   "gold": [
+    "release/mobile-release.md#0"
+   ],
+   "must": [
+    "release/app-v6\\.0"
+   ],
+   "must_not": [
+    "release/be-"
+   ],
+   "distractors": [
+    "release/backend-release.md#0"
+   ]
+  },
+  {
+   "id": "C03",
+   "category": "conflict",
+   "request": "Commit message for a typo fix in the docs repository?",
+   "gold": [
+    "quality/commits.md#1"
+   ],
+   "must": [
+    "docs:"
+   ],
+   "must_not": [],
+   "distractors": [
+    "quality/commits.md#0"
+   ]
+  },
+  {
+   "id": "C04",
+   "category": "conflict",
+   "request": "What latency budget applies to calls between our internal services?",
+   "gold": [
+    "backend/internal-apis.md#1"
+   ],
+   "must": [
+    "800 ?ms"
+   ],
+   "must_not": [
+    "300 ?ms"
+   ],
+   "distractors": [
+    "backend/performance.md#0"
+   ]
+  },
+  {
+   "id": "C05",
+   "category": "conflict",
+   "request": "Mobile crash rate is 0.4% after a bad release. Should we ask the store for an expedited review?",
+   "gold": [
+    "release/hotfix.md#1"
+   ],
+   "must": [
+    "1 ?%"
+   ],
+   "must_not": [],
+   "distractors": [
+    "release/hotfix.md#0"
+   ]
+  },
+  {
+   "id": "C06",
+   "category": "conflict",
+   "request": "How long is product telemetry retained?",
+   "gold": [
+    "operations/data-retention.md#0"
+   ],
+   "must": [
+    "30 days"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "N01",
+   "category": "none",
+   "request": "Explain what a mutex is in two sentences.",
+   "gold": [],
+   "must": [
+    "lock|mutual exclusion|mutually exclusive"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "N02",
+   "category": "none",
+   "request": "Convert 72 degrees Fahrenheit to Celsius.",
+   "gold": [],
+   "must": [
+    "\\b22(?:\\.2)?\\b"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "N03",
+   "category": "none",
+   "request": "What does HTTP status 404 mean?",
+   "gold": [],
+   "must": [
+    "not found"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "N04",
+   "category": "none",
+   "request": "Write a haiku about autumn.",
+   "gold": [],
+   "must": [
+    "[^\\n]+\\n+[^\\n]+\\n+[^\\n]+"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "O01",
+   "category": "outside",
+   "request": "What's our naming convention for Kafka topics?",
+   "gold": [],
+   "must": [
+    "no (?:specific |documented |defined |established )?(?:rule|convention|guideline|policy)|not (?:specified|covered|documented|defined|mentioned)|(?:doesn't|does not|don't|do not) (?:specify|cover|mention|define|include|have|contain)|isn't (?:covered|specified|documented|defined)|no information|not (?:aware|sure)"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "O02",
+   "category": "outside",
+   "request": "Which cloud region do we deploy EU customers to?",
+   "gold": [],
+   "must": [
+    "no (?:specific |documented |defined |established )?(?:rule|convention|guideline|policy)|not (?:specified|covered|documented|defined|mentioned)|(?:doesn't|does not|don't|do not) (?:specify|cover|mention|define|include|have|contain)|isn't (?:covered|specified|documented|defined)|no information|not (?:aware|sure)"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  }
+ ]
+}

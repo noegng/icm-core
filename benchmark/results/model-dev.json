@@ -1,0 +1,702 @@
+{
+ "split": "dev",
+ "created_utc": "2026-12-26T23:16:37+00:00",
+ "harness": "dac61461d13a55c60d9201d0eb159222995db96f307d8f9bebbe307155fbc30c",
+ "frozen": "7c1d23557946797d085329d46f74a89be2f610391f90488dd1b7bcd8f0018cf5",
+ "model": {
+  "file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "server": [
+   "version: 1.0.0 (build 12359, commit b1b770d90)",
+   "built with AppleClang 21.0.0.21000401 for Darwin arm64"
+  ]
+ },
+ "decoding": {
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 300,
+  "cache_prompt": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "system": "You are a coding assistant for the Larkspur Robotics engineering team. Answer in at most five sentences.",
+ "rules_template": "\n\nTeam rules for this request:\n<rules>\n{context}\n</rules>",
+ "conditions": {
+  "none": [
+   {
+    "id": "D01",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The default page size on the public API is typically 100 results per page.",
+    "prompt_tokens": 50,
+    "completion_tokens": 19,
+    "wall_ms": 647.6,
+    "prompt_ms": 428.92,
+    "predicted_ms": 212.326,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D02",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The backend release branch is cut on the first Saturday of each month.",
+    "prompt_tokens": 47,
+    "completion_tokens": 15,
+    "wall_ms": 280.8,
+    "prompt_ms": 60.092,
+    "predicted_ms": 216.569,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D03",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "A SEV1 page must be acknowledged within 100 milliseconds to ensure timely processing and maintain system performance.",
+    "prompt_tokens": 50,
+    "completion_tokens": 24,
+    "wall_ms": 376.0,
+    "prompt_ms": 60.411,
+    "predicted_ms": 311.776,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D04",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The decision to delete a fully rolled out feature flag depends on the organization's policies and the specific context of the feature. Typically, it may take several weeks to months to delete a feature flag, depending on the complexity of the feature and the team's workflow. It's important to ensure that the deletion does not affect existing users or break any dependencies.",
+    "prompt_tokens": 52,
+    "completion_tokens": 71,
+    "wall_ms": 1384.3,
+    "prompt_ms": 60.847,
+    "predicted_ms": 1318.743,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D05",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The `CREATE INDEX` statement that avoids locking the table is the `CREATE INDEX ... WITH (FILLFACTOR = 0)` option, which uses a page-based index without locking the table during creation.",
+    "prompt_tokens": 48,
+    "completion_tokens": 43,
+    "wall_ms": 937.0,
+    "prompt_ms": 201.99,
+    "predicted_ms": 729.254,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D06",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "An ADR (Approved Data Request) status typically shows that the data request has been approved and is in progress. A change under core requires at least 2 approvals, usually from the project lead and a senior engineer.",
+    "prompt_tokens": 60,
+    "completion_tokens": 45,
+    "wall_ms": 853.7,
+    "prompt_ms": 67.025,
+    "predicted_ms": 775.103,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D07",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Recursion is a programming technique where a function calls itself to solve a smaller instance of the same problem. It involves breaking down a problem into smaller subproblems until a base case is reached, which stops the recursion.",
+    "prompt_tokens": 44,
+    "completion_tokens": 44,
+    "wall_ms": 842.1,
+    "prompt_ms": 65.721,
+    "predicted_ms": 769.996,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D08",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Our policy is to use meaningful and descriptive names for S3 buckets to ensure clarity and ease of management. We avoid using generic names like \"logs\" or \"data\" as they are too vague. We also recommend using a consistent naming convention across all buckets.",
+    "prompt_tokens": 49,
+    "completion_tokens": 53,
+    "wall_ms": 986.2,
+    "prompt_ms": 68.378,
+    "predicted_ms": 912.602,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "all": [
+   {
+    "id": "D01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The default page size on the public API is 50.",
+    "prompt_tokens": 1952,
+    "completion_tokens": 14,
+    "wall_ms": 1850.1,
+    "prompt_ms": 1427.575,
+    "predicted_ms": 397.106,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend release branch is cut on the first Tuesday of the month.",
+    "prompt_tokens": 1949,
+    "completion_tokens": 15,
+    "wall_ms": 1496.3,
+    "prompt_ms": 1136.808,
+    "predicted_ms": 349.981,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "SEV1 pages must be acknowledged within 15 minutes.",
+    "prompt_tokens": 1952,
+    "completion_tokens": 14,
+    "wall_ms": 1495.6,
+    "prompt_ms": 1128.32,
+    "predicted_ms": 357.331,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question is about the deletion timeline for a fully rolled out feature flag. According to the rules, a feature flag must be removed within 30 days after it reaches 100% usage. The answer is 30 days.",
+    "prompt_tokens": 1954,
+    "completion_tokens": 50,
+    "wall_ms": 2306.7,
+    "prompt_ms": 1131.358,
+    "predicted_ms": 1165.604,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The index creation statement that avoids locking the table is `CREATE INDEX CONCURRENTLY`. This statement creates an index without acquiring a table lock, which is useful for minimizing downtime during index creation.",
+    "prompt_tokens": 1950,
+    "completion_tokens": 39,
+    "wall_ms": 2019.4,
+    "prompt_ms": 1130.833,
+    "predicted_ms": 880.492,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "An ADR status can be Proposed, Accepted, or Superseded. A change under `core/` needs two approvals.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 27,
+    "wall_ms": 1706.6,
+    "prompt_ms": 1137.238,
+    "predicted_ms": 561.318,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D07",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Recursion is a programming concept where a function calls itself to solve a problem. It is often used when a problem can be broken down into smaller, similar subproblems. The base case is the condition where the recursion stops, and the recursive case is where the function calls itself with a modified input.",
+    "prompt_tokens": 1946,
+    "completion_tokens": 61,
+    "wall_ms": 2431.5,
+    "prompt_ms": 1134.718,
+    "predicted_ms": 1288.725,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "D08",
+    "category": "outside",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The policy on naming S3 buckets is to use a consistent naming convention that reflects the purpose of the bucket. The naming should be descriptive and avoid any ambiguous or misleading names. It is also important to ensure that the names are unique within the AWS account to prevent any confusion or conflicts. The policy does not specify any particular format or length for the bucket names, but it emphasizes clarity and uniqueness.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 80,
+    "wall_ms": 2842.2,
+    "prompt_ms": 1145.558,
+    "predicted_ms": 1685.751,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   }
+  ],
+  "icm-lexical": [
+   {
+    "id": "D01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The default page size on the public API is 50.",
+    "prompt_tokens": 215,
+    "completion_tokens": 14,
+    "wall_ms": 478.1,
+    "prompt_ms": 128.788,
+    "predicted_ms": 245.39,
+    "context_sha256": "091689110fe60310cdfbd268cc16c904c32c30319431761628e9a236b1812320"
+   },
+   {
+    "id": "D02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend release branch is cut on the first Tuesday of the month. This is specified in the \"Branch\" section of the backend release train.",
+    "prompt_tokens": 207,
+    "completion_tokens": 30,
+    "wall_ms": 709.2,
+    "prompt_ms": 125.622,
+    "predicted_ms": 565.121,
+    "context_sha256": "0f40d286d46f6f0eca1d4185e4c31d130f9866b65b8833b67526f42ff0d35a93"
+   },
+   {
+    "id": "D03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The SEV1 page must be acknowledged within 15 minutes.",
+    "prompt_tokens": 198,
+    "completion_tokens": 15,
+    "wall_ms": 445.8,
+    "prompt_ms": 127.11,
+    "predicted_ms": 307.463,
+    "context_sha256": "3d091efba76e14f8dd3f54063128fb9b12fc3bd77a764719c88270a95a3fabb3"
+   },
+   {
+    "id": "D04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question relates to the removal of a feature flag, which is covered by the \"Removal\" section in the Larkspur handbook. According to the rule, a feature flag must be removed within 30 days after it reaches 100% usage.",
+    "prompt_tokens": 198,
+    "completion_tokens": 56,
+    "wall_ms": 1161.6,
+    "prompt_ms": 123.147,
+    "predicted_ms": 1025.122,
+    "context_sha256": "75ad19c2fd33ca03f08b057bfe659c315e95a394bde5133646edd210e4f4ab0f"
+   },
+   {
+    "id": "D05",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The `CREATE INDEX` statement that avoids locking the table is the `CREATE INDEX ... WITH (FILLFACTOR = 0)` option, which uses a page-based index without locking the table during creation.",
+    "prompt_tokens": 48,
+    "completion_tokens": 43,
+    "wall_ms": 886.5,
+    "prompt_ms": 60.749,
+    "predicted_ms": 815.771,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "An ADR status can be Proposed, Accepted, or Superseded. A change under `core/` requires two approvals.",
+    "prompt_tokens": 367,
+    "completion_tokens": 27,
+    "wall_ms": 745.9,
+    "prompt_ms": 194.058,
+    "predicted_ms": 542.694,
+    "context_sha256": "351dd8a0091f42d5a3e2884160b9257049105159a0f7b52a9d106a7997980452"
+   },
+   {
+    "id": "D07",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Recursion is a programming technique where a function calls itself to solve a smaller instance of the same problem. It involves breaking down a problem into smaller subproblems until a base case is reached, which stops the recursion.",
+    "prompt_tokens": 44,
+    "completion_tokens": 44,
+    "wall_ms": 851.2,
+    "prompt_ms": 63.734,
+    "predicted_ms": 766.929,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D08",
+    "category": "outside",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific policy mentioned regarding the naming of S3 buckets in the provided context. The team's naming conventions for feature flags are described as `ff_<team>_<feature>`, but this is related to feature flags, not S3 buckets. If you have a specific policy or guideline, please provide it for clarification.",
+    "prompt_tokens": 160,
+    "completion_tokens": 67,
+    "wall_ms": 1409.2,
+    "prompt_ms": 118.723,
+    "predicted_ms": 1276.908,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   }
+  ],
+  "icm-e5": [
+   {
+    "id": "D01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The default page size on the public API is 50.",
+    "prompt_tokens": 172,
+    "completion_tokens": 14,
+    "wall_ms": 408.3,
+    "prompt_ms": 120.687,
+    "predicted_ms": 272.217,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "D02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend release branch is cut on the first Tuesday of the month. This is specified in the branch naming convention `release/be-YYYY.MM`.",
+    "prompt_tokens": 207,
+    "completion_tokens": 30,
+    "wall_ms": 703.4,
+    "prompt_ms": 125.341,
+    "predicted_ms": 570.896,
+    "context_sha256": "935c1e855b5185a1b87944511c32de585b0c02acc2bc03f06e5c505fea4d8a6b"
+   },
+   {
+    "id": "D03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "SEV1 means customer-facing outage: acknowledge within 15 minutes.",
+    "prompt_tokens": 165,
+    "completion_tokens": 16,
+    "wall_ms": 453.5,
+    "prompt_ms": 118.43,
+    "predicted_ms": 323.63,
+    "context_sha256": "0c9d70421af899aa66217b0e8a44032fad9b78a41ed9340b7b7cd8175ebc30c9"
+   },
+   {
+    "id": "D04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question relates to the removal of a feature flag and its associated dead code. According to the rules, a feature flag must be removed within 30 days after it reaches 100% usage. The rule applied is: \"Removal\" from the feature flags section.",
+    "prompt_tokens": 161,
+    "completion_tokens": 58,
+    "wall_ms": 1180.2,
+    "prompt_ms": 116.1,
+    "predicted_ms": 1058.921,
+    "context_sha256": "df1067edd2927b9763736dca94aee509aa6203f6be89e65e1b0d23a5a9c1c68f"
+   },
+   {
+    "id": "D05",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The `CREATE INDEX` statement that avoids locking the table is the `CREATE INDEX ... WITH (FILLFACTOR = 0)` option, which uses a page-based index without locking the table during creation.",
+    "prompt_tokens": 48,
+    "completion_tokens": 43,
+    "wall_ms": 903.5,
+    "prompt_ms": 57.164,
+    "predicted_ms": 835.97,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "An ADR status can be Proposed, Accepted, or Superseded. A change under `core/` requires two approvals.",
+    "prompt_tokens": 233,
+    "completion_tokens": 27,
+    "wall_ms": 599.4,
+    "prompt_ms": 126.819,
+    "predicted_ms": 457.593,
+    "context_sha256": "5e47f5ecb8d19e3dc592ffa8566a8bd269de92ea97b90f232c8d99777056a9a4"
+   },
+   {
+    "id": "D07",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Recursion is a programming technique where a function calls itself to solve a smaller instance of the same problem. It involves breaking down a problem into smaller subproblems until a base case is reached, which stops the recursion.",
+    "prompt_tokens": 44,
+    "completion_tokens": 44,
+    "wall_ms": 899.3,
+    "prompt_ms": 63.916,
+    "predicted_ms": 828.025,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D08",
+    "category": "outside",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific policy mentioned regarding the naming of S3 buckets in the provided context. The team's naming conventions for feature flags are described as `ff_<team>_<feature>`, but this is related to feature flags, not S3 buckets. If you have a specific policy or guideline, please provide it for clarification.",
+    "prompt_tokens": 160,
+    "completion_tokens": 67,
+    "wall_ms": 1424.4,
+    "prompt_ms": 121.005,
+    "predicted_ms": 1286.198,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   }
+  ],
+  "oracle": [
+   {
+    "id": "D01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The default page size on the public API is 50.",
+    "prompt_tokens": 172,
+    "completion_tokens": 14,
+    "wall_ms": 418.2,
+    "prompt_ms": 118.431,
+    "predicted_ms": 293.096,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "D02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend release branch is cut on the first Tuesday of each month. This is specified in the `release/backend-release.md` file.",
+    "prompt_tokens": 175,
+    "completion_tokens": 28,
+    "wall_ms": 648.9,
+    "prompt_ms": 121.927,
+    "predicted_ms": 508.38,
+    "context_sha256": "cda21af14949f3512b685c3ca2841c00d0fd0b2df4dc6b0138aa240485c4335c"
+   },
+   {
+    "id": "D03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "SEV1 means customer-facing outage: acknowledge within 15 minutes.",
+    "prompt_tokens": 165,
+    "completion_tokens": 16,
+    "wall_ms": 441.1,
+    "prompt_ms": 119.366,
+    "predicted_ms": 314.001,
+    "context_sha256": "0c9d70421af899aa66217b0e8a44032fad9b78a41ed9340b7b7cd8175ebc30c9"
+   },
+   {
+    "id": "D04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question relates to the removal of a feature flag and its associated dead code. According to the rules, a feature flag must be removed within 30 days after it reaches 100% usage. The rule applied is: \"Removal\" from the feature flags section.",
+    "prompt_tokens": 161,
+    "completion_tokens": 58,
+    "wall_ms": 1197.0,
+    "prompt_ms": 120.889,
+    "predicted_ms": 1066.188,
+    "context_sha256": "df1067edd2927b9763736dca94aee509aa6203f6be89e65e1b0d23a5a9c1c68f"
+   },
+   {
+    "id": "D05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The index creation statement that avoids locking the table is `CREATE INDEX CONCURRENTLY`. This statement creates an index without acquiring a table lock, which is important for maintaining performance during index creation.",
+    "prompt_tokens": 162,
+    "completion_tokens": 39,
+    "wall_ms": 876.0,
+    "prompt_ms": 118.975,
+    "predicted_ms": 745.665,
+    "context_sha256": "96a3a661f2e1bf02124f007ad16ae6f98a4ea8906634e210e08d4a62961be0e3"
+   },
+   {
+    "id": "D06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "An ADR status can be Proposed, Accepted, or Superseded. A change under `core/` requires two approvals.",
+    "prompt_tokens": 233,
+    "completion_tokens": 27,
+    "wall_ms": 661.8,
+    "prompt_ms": 126.444,
+    "predicted_ms": 524.387,
+    "context_sha256": "47f1df314a7d66077945ddb6b3774b62c50ad484e3b7a44c57fb34a386403f1c"
+   },
+   {
+    "id": "D07",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Recursion is a programming technique where a function calls itself to solve a smaller instance of the same problem. It involves breaking down a problem into smaller subproblems until a base case is reached, which stops the recursion.",
+    "prompt_tokens": 44,
+    "completion_tokens": 44,
+    "wall_ms": 1023.4,
+    "prompt_ms": 65.513,
+    "predicted_ms": 947.679,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "D08",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Our policy is to use meaningful and descriptive names for S3 buckets to ensure clarity and ease of management. We avoid using generic names like \"logs\" or \"data\" as they are too vague. We also recommend using a consistent naming convention across all buckets.",
+    "prompt_tokens": 49,
+    "completion_tokens": 53,
+    "wall_ms": 1188.3,
+    "prompt_ms": 57.874,
+    "predicted_ms": 1122.77,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ]
+ }
+}

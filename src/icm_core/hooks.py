@@ -1,0 +1,108 @@
+"""Pre-routing hooks: add the selected rules to the first model request.
+
+* Claude Code and Codex: ``UserPromptSubmit`` (JSON on stdin, JSON on stdout).
+* Antigravity CLI: ``PreInvocation`` with ``injectSteps``.
+
+The hook never reads transcripts, never writes, never logs the request and
+stays silent on any error so that the client turn goes on.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from .app import Session
+
+EVENT = "UserPromptSubmit"
+MAX_INPUT = 1_048_576
+MAX_QUERY = 2000
+
+
+def request(event, session):
+    """Return the query to route for a UserPromptSubmit event, or None."""
+    if not isinstance(event, dict) or event.get("hook_event_name") != EVENT:
+        return None
+    text = event.get("prompt")
+    if not isinstance(text, str):
+        return None
+    hook = session.profile.hook
+    text = text.strip()
+    forced = re.match(rf"^{re.escape(hook['force_prefix'])}(?:\s+|$)", text, re.I) if hook["force_prefix"] else None
+    if forced:
+        text = text[forced.end():].strip() or "/help"
+    elif text.startswith(tuple(hook["skip_prefixes"])):
+        return None
+    if not text or session.profile.hook_ack.fullmatch(text) or hook["marker"] in text:
+        return None
+    # Bound the work on large pastes. No history is opened.
+    if len(text) > MAX_QUERY:
+        text = text[:1350] + "\n" + text[-649:]
+    cwd = event.get("cwd")
+    if isinstance(cwd, str):
+        for hint in session.profile.cwd_hints:
+            base = (session.library / hint["path"]).resolve()
+            if Path(cwd).resolve().is_relative_to(base):
+                if hint["skip_prefix"] and text.startswith(hint["skip_prefix"]):
+                    continue
+                if hint["unless"] and hint["unless"].search(text):
+                    continue
+                text += hint["append"]
+    return text
+
+
+def prepare(query, session):
+    """Build the additional context for ``query`` (private prefixes excluded)."""
+    if not query:
+        return None
+    result = session.route(query)
+    body = result["contexte"]
+    if not body and not result["hors_budget"]:
+        return None
+    hook = session.profile.hook
+    lines = [hook["marker"], hook["header"]]
+    if result["incertain"] or result["hors_budget"]:
+        lines.append(hook["partial"])
+    if result["hors_budget"]:
+        lines.append(hook["over_budget"] + ", ".join(result["hors_budget"][:6]))
+    if body:
+        lines.append(body)
+    return {"hookSpecificOutput": {"hookEventName": EVENT, "additionalContext": "\n".join(lines)}}
+
+
+def user_prompt_submit(event, session):
+    return prepare(request(event, session), session)
+
+
+def antigravity(event, session):
+    if not isinstance(event, dict) or event.get("hookEventName") != "PreInvocation":
+        return {}
+    turn = event.get("invocationNum")
+    if type(turn) is not int or turn != 0:
+        return {}
+    query = request({"hook_event_name": EVENT, "prompt": event.get("lastUserInput"), "cwd": event.get("cwd")},
+                    session)
+    result = prepare(query, session)
+    if not result:
+        return {}
+    context = result["hookSpecificOutput"]["additionalContext"]
+    return {"injectSteps": [{"systemMessage": {"systemMessage": context}}]}
+
+
+ADAPTERS = {"claude-code": user_prompt_submit, "codex": user_prompt_submit, "antigravity": antigravity}
+
+
+def main(client, library=None, state=None, stdin=None, stdout=None):
+    stdin = stdin or sys.stdin.buffer
+    stdout = stdout or sys.stdout
+    output = {} if client == "antigravity" else None
+    try:
+        raw = stdin.read(MAX_INPUT + 1)
+        if len(raw) <= MAX_INPUT:
+            session = Session(library, state)
+            output = ADAPTERS[client](json.loads(raw), session) or output
+    except Exception:  # a broken hook must never block the client
+        pass
+    if output is not None:
+        stdout.write(json.dumps(output) + "\n")  # ASCII-only: safe on any code page
+    return 0

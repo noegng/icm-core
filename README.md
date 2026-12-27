@@ -1,0 +1,310 @@
+# ICM Core
+
+ICM Core selects Markdown guidance for an AI coding agent's current request.
+You keep your team's or your own guidance as small Markdown cards. Before each
+request reaches the model, ICM picks the few relevant sections, adds their parent
+rules, keeps the result under a token budget, and hands it to the client through
+a hook or an MCP server. It runs locally: no network call at run time and no
+request log.
+
+> Status: `0.1.0.dev0`, a first local release. Interfaces may still change.
+> Licensed under [Apache-2.0](LICENSE). Method credits: [Origins](#origins).
+
+## Why
+
+Agents work better with the right instructions, but pasting every rule into every
+prompt costs tokens and buries the rule that matters under the ones that do not.
+ICM routes instead: a request about pagination gets the API card, a request about
+a production deploy gets the deployment rules and the operations checklist, and
+"what is the capital of France?" gets nothing.
+
+The [benchmark](benchmark/README.md) compares no instructions, all instructions and
+ICM routing on synthetic tasks held apart from development. Read its limits before
+quoting a number.
+
+The [follow-up](benchmark/followup/RESULTS.md) tests three changes on 120 new
+requests. On a lexical miss you can now opt into the general root rule. It
+reached all 16 missing-policy questions and 28 additional unrelated requests.
+Leave it off for silent misses. Neither global verb suppression nor automatic
+body matching passed the negative controls.
+
+## Quickstart
+
+Use Python 3.11+ with SQLite FTS5. For a fully offline first try, unpack the
+source archive, enter its `icm-core` directory and run
+
+```sh
+python3 -I bin/icm-core init "demo library" --example
+python3 -I bin/icm-core --library "demo library" index --backend lexical
+python3 -I bin/icm-core --library "demo library" route "How should I paginate this list endpoint?"
+python3 -I bin/icm-core --library "demo library" doctor
+```
+
+For the installed CLI, start from a clean copy. Building the wheel requires
+setuptools 77+ in the build environment. A fresh pip cache may require network
+access at installation time. Lexical routing has no runtime dependencies.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+icm-core init my-library --example  # fictional example library
+icm-core --library my-library index
+icm-core --library my-library route "How should I paginate this list endpoint?"
+```
+
+On Windows, use `py -3` for Python and activate with
+`.venv\Scripts\Activate.ps1` in PowerShell. Use forward slashes inside
+library-relative prefixes. The route should include the following excerpt.
+
+```text
+### CONTEXT.md
+...
+### development/api.md · HTTP APIs
+## Pagination
+Use cursor pagination for lists that can grow. ...
+```
+
+Other commands: `search` (rank sections), `eval cases.json` (score routing on your
+own expectations), `shell`, `check` (validate cards and catalogues), `doctor`
+(diagnose the setup, read-only) and `icm-core /help` (list modes).
+
+## Library format
+
+A library is a folder tree. Every folder has a `CONTEXT.md` with the rules that
+apply to everything below it. Every other Markdown file is a card, split into
+sections at level-two headings.
+
+```markdown
+---
+description: "Design and evolve HTTP APIs without breaking clients."
+tags: [api, endpoint, versioning, pagination]
+weak: [http]              # too common to justify the card alone
+triggers: [openapi]       # optional: only inject when one of these phrases appears
+required_for: ["breaking change"]   # optional: always inject for these phrases
+command: /api             # optional: `/api` loads the whole card
+---
+# HTTP APIs
+
+## Pagination
+
+Use cursor pagination for lists that can grow.
+```
+
+Names starting with `.` or `_`, symlinks, `README.md`, `AGENTS.md` and `INDEX.md`
+are never cards. `icm-core index` writes an `INDEX.md` catalogue in each folder.
+Sections whose heading ends with a date, such as `## Lesson: pin the clock (2026-03-14)`,
+are treated as validated lessons when the E5 encoder is enabled.
+
+Details: [docs/library.md](docs/library.md).
+
+## How routing works
+
+Routing is deterministic. No language model is called: ICM Core scores
+sections with SQLite FTS5 and, optionally, a small E5 encoder. Every threshold
+is a constant in `src/icm_core/engine.py`.
+
+**At index time** (`icm-core index`), each section of each card becomes one
+record: `path/card.md#N`. The record keeps:
+
+* the section text;
+* its parent `CONTEXT.md` chain;
+* a *label*, made of the card title, the section heading, the description and
+  the tags.
+
+Labels and bodies go into an FTS5 table. With `--backend e5`, each section
+also gets an embedding of `passage: label + body`.
+
+**At request time** (`route`, the hook, or MCP `icm_route`):
+
+1. **Commands first.** `/help` lists the modes. A known `/name` loads its whole
+   card. Short continuations such as "ok" or "continue" return nothing.
+2. **Negations are removed.** A `negation_domains` entry in `icm.toml`, such
+   as "not an incident" for `operations/`, removes that branch from the
+   clause.
+3. **The request is split into intents** at commas, semicolons, sentence ends
+   and conjunctions ("and", "then", "but", "et", "puis", "mais"...). Each
+   intent is routed separately, so a mixed request can get two cards. An
+   intent with no match is reported instead of dragging in a weak card.
+4. **Mandatory rules come before ranking.** A `required_for` phrase on a card
+   or on a `CONTEXT.md` selects it directly.
+5. **Every other section is scored**:
+
+   | Signal | Contribution |
+   |---|---|
+   | Base | E5 cosine similarity, or a flat 0.80 in lexical mode |
+   | Strong label words shared with the intent | +0.04 each, at most +0.09 |
+   | Generic label words from a built-in list ("check", "summary"...) | +0.01 each, at most +0.015 |
+   | BM25 over label (weight 4) and body (weight 1), relative to the best match | at most +0.05 |
+   | A matching `triggers` phrase | +0.045 |
+   | A dated lesson close to the request (E5 only) | at most +0.13 |
+
+6. **Selection is conservative.** A section is kept only if all three hold:
+   * it has a *strong clue*: a non-weak label word or trigger, or a lesson match
+     of at least 0.935;
+   * it scores at least 0.81;
+   * it is within 0.028 of the best score.
+
+   In lexical mode, the flat 0.80 base means nothing passes without real
+   lexical evidence. Cards with `triggers` stay silent unless a trigger
+   appears. A section whose only clue is a word from its card's `weak` list is
+   dropped. Private prefixes are removed *before* the best score is computed,
+   so a private card can never push a public one out.
+
+   With E5 there is one exception. A section with no lexical clue is still
+   served when its cosine similarity is at least 0.885 and at least 0.015
+   ahead of any other card. The intent is then also flagged as uncertain. With
+   `root_on_miss = true`, a lexical miss returns the root `CONTEXT.md` only
+   ([details](docs/profile.md#root-guidance-on-a-miss)).
+7. **The context is assembled within the budget.** Intents take turns, one
+   selected section at a time. Each section brings its parent `CONTEXT.md`
+   rules, added only once. A section that does not fit is listed in
+   `hors_budget` and never truncated.
+
+Example with the fictional library and the lexical backend:
+
+```console
+$ icm-core --library demo route --json "How should I paginate this list endpoint, and what is the capital of France?"
+```
+
+```json
+{
+  "selection": [
+    {"id": "development/api.md#1", "score": 0.89, "indices": ["endpoint"]},
+    {"id": "development/api.md#0", "score": 0.8888, "indices": ["endpoint"]}
+  ],
+  "incertain": ["what is the capital of France?"],
+  "hors_budget": [],
+  "tokens": 158,
+  "contexte": "### CONTEXT.md\n# Example library\n...\n### development/api.md · HTTP APIs\n## Pagination\n..."
+}
+```
+
+The first intent matches the API card. Its score is 0.80 base, +0.04 for the
+label word "endpoint" and +0.05 for the best BM25 match. The second intent
+matches nothing and is reported in `incertain` (uncertain). The model receives
+158 tokens instead of the whole library.
+
+Field names are French, kept for compatibility: `indices` are the matched
+clues, `incertain` the intents without a confident match, `hors_budget` the
+sections that did not fit, and `contexte` the text sent to the model.
+
+`icm-core search "..."` shows the ranking before selection. `icm-core eval
+cases.json` scores routing against your own expected sections. Field reference
+and catalogues: [docs/library.md](docs/library.md). Library-specific rules:
+[docs/profile.md](docs/profile.md).
+
+## Private content stays outside
+
+ICM Core ships no personal content. Point it at your library:
+
+* `--library DIR`, or `ICM_LIBRARY`, or `library = "..."` in
+  `~/.config/icm-core/config.toml`;
+* list private prefixes in the library's `icm.toml` (for example
+  `private = ["personal/"]`). Hooks and default routing never inject them; MCP and
+  the CLI include them only on explicit request (`include_private`, `--private`).
+
+Library-specific routing rules (homonyms, negated domains, extra pins) also live in
+`icm.toml`, not in the engine: [docs/profile.md](docs/profile.md).
+
+Keep the library and its SQLite state out of the source tree. The index
+contains the full text of private cards. Anyone with file access can read
+them, and a connected MCP client can explicitly request them. Use a separate
+public-only library for untrusted clients. Generated catalogues also contain
+titles and descriptions. Never put sensitive text in a public parent rule.
+
+Give each library its own state directory (default `.icm/` in that library).
+Old indexes need one explicit `icm-core --library DIR index`. On a private
+prefix change, check the profile, reindex and restart long-lived clients.
+After moving a library choose a fresh `--state` directory. See the
+[state and privacy guide](docs/profile.md#state-and-privacy).
+
+## Clients
+
+| Client | Pre-routing hook | MCP server |
+|---|---|---|
+| Claude Code | `UserPromptSubmit` | yes |
+| Codex | `UserPromptSubmit` (trust it with `/hooks`) | yes |
+| Antigravity CLI | `PreInvocation` | not covered yet |
+| T3 Code | through its Codex or Claude provider | yes (environment setting) |
+
+```bash
+icm-core --library my-library integrate claude-code                         # print what would change
+icm-core --library my-library integrate claude-code --home "$HOME" --write  # write it
+```
+
+`--write` always needs an explicit `--home`, backs up the file once and never adds
+an entry twice. The hook stays silent on short acknowledgements, native slash
+commands, errors and inputs over 1 MiB. Prefix a message with `ICM` to force routing,
+for example `ICM /help`. Details: [docs/clients.md](docs/clients.md).
+
+## Semantic routing (optional)
+
+```bash
+pip install '.[e5,tokens]'
+icm-core setup-model      # downloads the pinned multilingual E5 small model and o200k vocabulary
+icm-core --library my-library index --backend e5
+```
+
+`setup-model` is the only command that uses the network. Files are pinned by SHA-256.
+Without the extras, routing is lexical (labels, tags, BM25 over SQLite FTS5) and
+token counts are conservative estimates.
+
+## Origins
+
+The library format follows the **Interpretable Context Methodology** (ICM) by
+Jake Van Clief and David McDermott:
+[Interpretable Context Methodology: Folder Structure as Agentic Architecture](https://arxiv.org/abs/2603.16021).
+ICM uses folders as the agent's architecture. Each folder has a `CONTEXT.md`
+contract, catalogues are generated, and a step loads only what it needs.
+
+The method is packaged as the agent skill
+[icm-architect](https://github.com/RinDig/icm-architect) (MIT). icm-architect
+works at **design time**. It turns a process or an existing folder into an ICM
+workspace, checks links and builds indexes. An agent then reads the right files
+itself.
+
+ICM Core works at **run time**, on a library of rules and guidelines rather
+than a staged pipeline. It adds:
+
+* **Per-request routing.** Before each prompt reaches the model, ICM Core
+  selects the relevant sections and adds the parent `CONTEXT.md` rules. The
+  result stays under a token budget. When nothing matches, it says so instead
+  of guessing.
+* **Card labels in front matter:** `tags`, `weak`, `triggers`, `required_for`
+  and `command`. Library-specific rules, such as homonyms, negated domains and
+  pins, live in `icm.toml`. None of them are in the engine.
+* **Delivery to clients**, through pre-routing hooks and a read-only MCP
+  server, with `integrate` snippets for Claude Code, Codex, Antigravity CLI and
+  T3 Code.
+* **Private prefixes.** They are never injected by hooks or default routing,
+  and are returned only on an explicit request.
+* **Lexical ranking with optional E5 ranking.** Lexical ranking uses labels
+  and BM25 over SQLite FTS5. The optional multilingual E5 encoder is pinned by
+  SHA-256. Routing makes no network calls.
+* **Maintenance tools:** `doctor` (index freshness, profile, clients) and
+  `eval`.
+* **A reproducible benchmark** that compares no instructions, all instructions
+  and routing, with frozen protocols and raw results.
+
+ICM Core contains no code from icm-architect. The two tools can be used
+together: build or restructure a library with icm-architect, then serve it with
+ICM Core. ICM Core is not affiliated with or endorsed by the authors of ICM or
+icm-architect.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Development
+
+```bash
+python3 -I scripts/run_tests.py           # full suite, standard library only
+python3 -I benchmark/followup/study.py verify
+python3 -I scripts/check_install.py       # after pip install . in a fresh venv
+python3 scripts/check_clients.py          # real Codex and Claude Code, throwaway profiles
+python3 scripts/check_hook_clients.py claude
+python3 scripts/check_hygiene.py          # paths, e-mails, keys and caches
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).

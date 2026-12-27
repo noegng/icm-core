@@ -1,0 +1,20 @@
+ICM Core
+Copyright 2026 Noé Guenego
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+ICM Core implements, at request time, the Interpretable Context Methodology
+(ICM) described in:
+
+  Jake Van Clief and David McDermott, "Interpretable Context Methodology:
+  Folder Structure as Agentic Architecture", arXiv:2603.16021 (2026),
+  https://arxiv.org/abs/2603.16021
+
+The method is also packaged as the icm-architect agent skill:
+
+  https://github.com/RinDig/icm-architect
+  Copyright (c) 2026 Jake Van Clief, MIT License
+
+ICM Core does not include code from icm-architect. It is an independent
+project and is not affiliated with or endorsed by the authors of ICM or of
+icm-architect.

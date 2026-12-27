@@ -1,0 +1,18 @@
+{
+  "How should I paginate this list endpoint?": ["development/api.md"],
+  "Can I rename a field in the public API?": ["development/api.md"],
+  "This test is flaky on CI": ["development/testing/flaky.md"],
+  "Fix the regression in the invoice total": ["development/testing/regression.md"],
+  "Review the authorization rules for the admin role": ["development/security/review.md"],
+  "A token leaked in the logs": ["development/security/secrets.md"],
+  "Deploy to production tonight": ["operations/deploy.md"],
+  "We have an outage, who leads the incident?": ["operations/incident.md"],
+  "Write the release notes for 2.3": ["writing/release-notes.md"],
+  "Improve the README quickstart": ["writing/readme.md"],
+  "Write the changelog then deploy to production": ["writing/release-notes.md", "operations/deploy.md"],
+  "/postmortem database outage": ["operations/incident.md"],
+  "/security-review": ["development/security/review.md"],
+  "What is the capital of France?": [],
+  "ok": [],
+  "What tone does Alex prefer?": []
+}

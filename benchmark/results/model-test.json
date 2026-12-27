@@ -1,0 +1,3777 @@
+{
+ "split": "test",
+ "created_utc": "2026-12-26T23:19:06+00:00",
+ "harness": "dac61461d13a55c60d9201d0eb159222995db96f307d8f9bebbe307155fbc30c",
+ "frozen": "7c1d23557946797d085329d46f74a89be2f610391f90488dd1b7bcd8f0018cf5",
+ "model": {
+  "file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "server": [
+   "version: 1.0.0 (build 12359, commit b1b770d90)",
+   "built with AppleClang 21.0.0.21000401 for Darwin arm64"
+  ]
+ },
+ "decoding": {
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 300,
+  "cache_prompt": false,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "system": "You are a coding assistant for the Larkspur Robotics engineering team. Answer in at most five sentences.",
+ "rules_template": "\n\nTeam rules for this request:\n<rules>\n{context}\n</rules>",
+ "conditions": {
+  "none": [
+   {
+    "id": "T01",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The branch should be named `v3.0.0` to indicate the release version. It's best to use a semantic versioning format. Make sure to push the changes to the remote repository and update the documentation accordingly. Let me know if you need help with the release process.",
+    "prompt_tokens": 60,
+    "completion_tokens": 59,
+    "wall_ms": 884.2,
+    "prompt_ms": 63.197,
+    "predicted_ms": 817.962,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     true
+    ],
+    "answer": "The largest page size allowed for client requests on our public list endpoints is typically 1000 entries. This is a common limit to ensure performance and prevent excessive data transfer. If you need a larger page size, you would need to contact our support team to inquire about any exceptions or special configurations.",
+    "prompt_tokens": 56,
+    "completion_tokens": 62,
+    "wall_ms": 1296.2,
+    "prompt_ms": 67.645,
+    "predicted_ms": 1221.296,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The endpoint should return a 400 Bad Request status code because the POST body is invalid JSON.",
+    "prompt_tokens": 58,
+    "completion_tokens": 22,
+    "wall_ms": 535.5,
+    "prompt_ms": 68.167,
+    "predicted_ms": 450.094,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "We should return a 424 (Too Many Requests) status code. The `Retry-After` header tells the client when to retry the request.",
+    "prompt_tokens": 60,
+    "completion_tokens": 33,
+    "wall_ms": 709.9,
+    "prompt_ms": 60.224,
+    "predicted_ms": 643.238,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "To name the flag for the new invoice screen, you can use a clear and descriptive name that reflects its purpose. Consider using a format like \"InvoiceScreenFlag\" or \"BillingInvoiceFlag\" to indicate ownership. Make sure the name is consistent with other flags in the system.",
+    "prompt_tokens": 56,
+    "completion_tokens": 57,
+    "wall_ms": 1121.3,
+    "prompt_ms": 65.318,
+    "predicted_ms": 1049.411,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "You can place the unit tests for `parser.py` in a file named `parser_tests.py` in the same directory as `parser.py`. The file should be named `parser_tests.py` to indicate it's a test file.",
+    "prompt_tokens": 57,
+    "completion_tokens": 48,
+    "wall_ms": 966.5,
+    "prompt_ms": 65.605,
+    "predicted_ms": 895.08,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "To park the robot, you can use the `park()` function, which will stop the robot and set its position. The parking duration is typically determined by the robot's control system, but you can adjust the timeout using the `park(timeout)` function. The timeout value is usually set to a reasonable value like 10 seconds, but you can increase or decrease it based on your test requirements.",
+    "prompt_tokens": 60,
+    "completion_tokens": 81,
+    "wall_ms": 1597.1,
+    "prompt_ms": 66.719,
+    "predicted_ms": 1523.57,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, 900 lines can be a problem depending on the context, such as the complexity of the changes, the team's workflow, and the project's size. It's important to review the changes carefully and ensure they are well-documented and tested.",
+    "prompt_tokens": 54,
+    "completion_tokens": 54,
+    "wall_ms": 1120.3,
+    "prompt_ms": 63.237,
+    "predicted_ms": 1048.814,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "1. The credential was exposed in a public commit.  \n2. It could be exploited by malicious actors to access Stripe services.  \n3. The team should investigate the commit history to identify the source of the exposure.  \n4. They should secure the credentials and implement stricter access controls.  \n5. A code review and security audit should be conducted to prevent future vulnerabilities.",
+    "prompt_tokens": 57,
+    "completion_tokens": 76,
+    "wall_ms": 1520.2,
+    "prompt_ms": 62.44,
+    "predicted_ms": 1452.426,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Service secrets are typically stored in a secure configuration file or environment variable, depending on the system and framework being used. They are often kept in a secrets management service like Vault or a local configuration file. Always ensure that access to these secrets is restricted and encrypted.",
+    "prompt_tokens": 45,
+    "completion_tokens": 53,
+    "wall_ms": 1106.8,
+    "prompt_ms": 62.659,
+    "predicted_ms": 1024.744,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, you can add a GPL-licensed library to the backend, but you must ensure that the library is compatible with the license and that you include the necessary license notices. You should also make sure that any derivative work you create is distributed under the same license.",
+    "prompt_tokens": 51,
+    "completion_tokens": 54,
+    "wall_ms": 1119.6,
+    "prompt_ms": 65.438,
+    "predicted_ms": 1038.018,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The issue with customers not being able to log in suggests a problem with the authentication system. On-call personnel should acknowledge the issue within 10 minutes to ensure minimal disruption. The team should check the login page for errors, verify server status, and address any authentication issues promptly. A quick response is crucial to maintain customer trust and prevent further issues. The team should also document the problem and implement a solution to prevent future occurrences.",
+    "prompt_tokens": 56,
+    "completion_tokens": 87,
+    "wall_ms": 1783.1,
+    "prompt_ms": 64.2,
+    "predicted_ms": 1709.87,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The write-up is due by Friday, April 10th. It needs to include the problem description, root cause analysis, corrective actions, and a summary.",
+    "prompt_tokens": 58,
+    "completion_tokens": 34,
+    "wall_ms": 753.0,
+    "prompt_ms": 64.788,
+    "predicted_ms": 682.279,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Audit logs are typically retained for a period of time based on your organization's policies, but they are usually kept for at least 90 days. If you have specific retention requirements, you should consult your IT or compliance team.",
+    "prompt_tokens": 47,
+    "completion_tokens": 47,
+    "wall_ms": 933.3,
+    "prompt_ms": 55.174,
+    "predicted_ms": 872.136,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, you can use the hex code #E5484D directly in your React component to set the brand red color. Just make sure to apply it to the appropriate element or style property.",
+    "prompt_tokens": 61,
+    "completion_tokens": 42,
+    "wall_ms": 915.0,
+    "prompt_ms": 62.677,
+    "predicted_ms": 839.742,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Body text typically requires a contrast ratio of at least 4.5:1, but it can vary depending on the specific use case and accessibility standards.",
+    "prompt_tokens": 47,
+    "completion_tokens": 32,
+    "wall_ms": 671.4,
+    "prompt_ms": 58.835,
+    "predicted_ms": 605.602,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Translated strings in a web app typically go to a translation file, such as a JSON or YAML file, which is then used to render the strings dynamically based on the user's language preference.",
+    "prompt_tokens": 49,
+    "completion_tokens": 39,
+    "wall_ms": 862.4,
+    "prompt_ms": 62.678,
+    "predicted_ms": 795.321,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, the web app should still support Safari 16 to ensure compatibility with older browsers. The team should check for any Safari 16-specific issues and update the code accordingly. If there are no critical issues, the app can continue to support it. However, if there are any, the team should prioritize fixing them. The decision to support Safari 16 depends on the number and severity of the issues found.",
+    "prompt_tokens": 52,
+    "completion_tokens": 86,
+    "wall_ms": 1676.4,
+    "prompt_ms": 62.852,
+    "predicted_ms": 1601.348,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The app supports Android 4.0 (Ice Cream Sandwich) as the oldest version.",
+    "prompt_tokens": 49,
+    "completion_tokens": 19,
+    "wall_ms": 441.3,
+    "prompt_ms": 63.148,
+    "predicted_ms": 367.702,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The document should be stored in a persistent storage system, such as a database or a file system. Event sourcing typically uses a dedicated event store, like a message queue or a custom database, to record each decision. The document should be stored in the event store, not in the application's main data store.",
+    "prompt_tokens": 57,
+    "completion_tokens": 63,
+    "wall_ms": 1272.9,
+    "prompt_ms": 63.226,
+    "predicted_ms": 1194.355,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, we can fine-tune on the validation set used for reporting accuracy, but we should ensure that the validation set is not used for training. We should also use a separate test set for final evaluation.",
+    "prompt_tokens": 54,
+    "completion_tokens": 43,
+    "wall_ms": 928.0,
+    "prompt_ms": 62.053,
+    "predicted_ms": 851.788,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "To log the user's email when a signup fails, you can capture the email during the signup process and store it in a log or database. Ensure that the email is properly captured and handled in the error handling section of your code.",
+    "prompt_tokens": 52,
+    "completion_tokens": 48,
+    "wall_ms": 1018.6,
+    "prompt_ms": 67.368,
+    "predicted_ms": 939.345,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A public endpoint should generally stay under 95th percentile (p95) latency of 100 milliseconds to ensure reliable and responsive performance.",
+    "prompt_tokens": 51,
+    "completion_tokens": 32,
+    "wall_ms": 688.9,
+    "prompt_ms": 62.848,
+    "predicted_ms": 614.556,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Yes, you can rename the `customer_name` column in one deploy by using the `ALTER TABLE` statement in your database. Just make sure to update the column name in your migration script or directly in the database. Let me know if you need the exact SQL code.",
+    "prompt_tokens": 56,
+    "completion_tokens": 56,
+    "wall_ms": 1162.7,
+    "prompt_ms": 62.888,
+    "predicted_ms": 1095.402,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Cut the backend release for June 2027, and the commit message should be: \"Fix LRK-77: Resolve backend release issues.\"",
+    "prompt_tokens": 68,
+    "completion_tokens": 33,
+    "wall_ms": 788.0,
+    "prompt_ms": 67.999,
+    "predicted_ms": 704.506,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The default page size limit for a list endpoint is typically 100 items, but this can be configured. An error body usually includes a `message` field explaining the issue, and optionally a `code` for more specific error handling.",
+    "prompt_tokens": 65,
+    "completion_tokens": 50,
+    "wall_ms": 1247.7,
+    "prompt_ms": 74.049,
+    "predicted_ms": 1168.041,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The branch should be named `fix-payment-bug` or `payment-bug-fix`. The developer who identified the bug should approve it, and the project lead or a senior developer should review and approve it.",
+    "prompt_tokens": 60,
+    "completion_tokens": 43,
+    "wall_ms": 938.5,
+    "prompt_ms": 63.713,
+    "predicted_ms": 866.655,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The close button should use a contrasting color, such as a dark color for light backgrounds and a light color for dark backgrounds. It should have the `aria-label` attribute set to \"Close\" for accessibility.",
+    "prompt_tokens": 60,
+    "completion_tokens": 43,
+    "wall_ms": 920.1,
+    "prompt_ms": 58.225,
+    "predicted_ms": 853.635,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "1. To add a dependency for PDF parsing, you can use a library like `pdfplumber` or `PyPDF2`.  \n2. For testing, you can create test files in the `tests/` directory and use `pytest` to read and verify the content.  \n3. Ensure your test files have the correct file paths and formats.  \n4. Use `pytest` fixtures to mock file reading and handle file operations.  \n5. Run your tests with `pytest` to verify the PDF parsing and file reading functionality.",
+    "prompt_tokens": 58,
+    "completion_tokens": 110,
+    "wall_ms": 2271.6,
+    "prompt_ms": 64.202,
+    "predicted_ms": 2196.489,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "To acknowledge the SEV2 incident quickly, we should use a standardized communication protocol, such as a predefined alert system. For paginating the database owner, we can use a specific email address or a designated channel, such as a Slack or internal messaging system, to ensure the owner is notified promptly. We should also document the steps taken for transparency and compliance. The response should be clear, concise, and include the necessary details to facilitate swift action.",
+    "prompt_tokens": 59,
+    "completion_tokens": 91,
+    "wall_ms": 1881.8,
+    "prompt_ms": 65.426,
+    "predicted_ms": 1806.322,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "We will ship the mobile 5.3 release today. The minimum iOS version we support is iOS 14.0.",
+    "prompt_tokens": 58,
+    "completion_tokens": 27,
+    "wall_ms": 606.4,
+    "prompt_ms": 65.143,
+    "predicted_ms": 529.857,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Store the new webhook signing key in the configuration file, rotate it according to the scheduled rotation period, and ensure it is not exposed to unauthorized access.",
+    "prompt_tokens": 54,
+    "completion_tokens": 31,
+    "wall_ms": 639.2,
+    "prompt_ms": 57.387,
+    "predicted_ms": 576.873,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The maximum page size for the internal inventory gRPC service is typically 1000 items per page, but this can vary based on the specific implementation and configuration.",
+    "prompt_tokens": 53,
+    "completion_tokens": 35,
+    "wall_ms": 762.3,
+    "prompt_ms": 63.944,
+    "predicted_ms": 690.041,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The release branch for mobile app version 6.0 is typically named \"6.0\" or \"v6.0\".",
+    "prompt_tokens": 52,
+    "completion_tokens": 27,
+    "wall_ms": 605.1,
+    "prompt_ms": 64.868,
+    "predicted_ms": 531.094,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Fix typo in documentation: \"Updated README.md to correct spelling error in 'installation' section.\"",
+    "prompt_tokens": 50,
+    "completion_tokens": 20,
+    "wall_ms": 443.8,
+    "prompt_ms": 61.862,
+    "predicted_ms": 378.126,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The latency budget for calls between internal services typically depends on the specific service requirements and the system's performance constraints. It is usually defined in the service's design documentation and may vary based on the use case and the expected throughput.",
+    "prompt_tokens": 50,
+    "completion_tokens": 46,
+    "wall_ms": 958.0,
+    "prompt_ms": 60.446,
+    "predicted_ms": 883.841,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The mobile crash rate of 0.4% is relatively low, but it's still a concern. We should ask the store for an expedited review to address the issue promptly. The store may need to investigate the cause of the crashes and fix the problem before it affects users further. It's important to ensure the app is stable and reliable for users. We should also consider reaching out to the store's support team for guidance on the next steps.",
+    "prompt_tokens": 64,
+    "completion_tokens": 92,
+    "wall_ms": 1863.5,
+    "prompt_ms": 62.565,
+    "predicted_ms": 1793.436,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "Product telemetry is typically retained for a period of time based on the device's settings and the manufacturer's policies. The exact duration can vary, but it is usually designed to ensure data is available for troubleshooting and analysis. If you're referring to a specific product, please provide the model or context for more accurate information.",
+    "prompt_tokens": 46,
+    "completion_tokens": 64,
+    "wall_ms": 1408.8,
+    "prompt_ms": 69.07,
+    "predicted_ms": 1324.713,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A mutex is a synchronization mechanism used to protect shared resources in multi-threaded programs. It ensures that only one thread can access a resource at a time, preventing race conditions.",
+    "prompt_tokens": 49,
+    "completion_tokens": 36,
+    "wall_ms": 772.2,
+    "prompt_ms": 62.169,
+    "predicted_ms": 705.835,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "To convert 72 degrees Fahrenheit to Celsius, use the formula:  \n°C = (°F - 32) × 5/9.  \nSo, 72°F - 32 = 40, then 40 × 5/9 ≈ 22.22°C.  \nThe result is approximately 22.22°C.",
+    "prompt_tokens": 48,
+    "completion_tokens": 80,
+    "wall_ms": 1639.1,
+    "prompt_ms": 63.13,
+    "predicted_ms": 1566.216,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "HTTP status 404 means the server could not find the requested resource.",
+    "prompt_tokens": 49,
+    "completion_tokens": 17,
+    "wall_ms": 458.7,
+    "prompt_ms": 67.861,
+    "predicted_ms": 376.435,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Autumn leaves fall,  \nColors fade in the breeze,  \nNature's quiet farewell.",
+    "prompt_tokens": 46,
+    "completion_tokens": 19,
+    "wall_ms": 453.1,
+    "prompt_ms": 62.147,
+    "predicted_ms": 381.266,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Our Kafka topics follow a naming convention that includes the project name, a dash, the topic name, and a version number. For example, `project-name-topic-name-v1`.",
+    "prompt_tokens": 48,
+    "completion_tokens": 37,
+    "wall_ms": 728.0,
+    "prompt_ms": 54.735,
+    "predicted_ms": 668.655,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "We deploy EU customers to the EU-12 cloud region.",
+    "prompt_tokens": 49,
+    "completion_tokens": 14,
+    "wall_ms": 326.5,
+    "prompt_ms": 60.775,
+    "predicted_ms": 258.355,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "all": [
+   {
+    "id": "T01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release branch for a month is named `release/be-YYYY.MM`, for example `release/be-2027.03`. It is cut on the first Tuesday of the month. Therefore, the branch should be called `release/be-2027.03`.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 61,
+    "wall_ms": 2686.9,
+    "prompt_ms": 1183.664,
+    "predicted_ms": 1486.266,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The biggest page size a client can ask for on our public list endpoints is 200.",
+    "prompt_tokens": 1958,
+    "completion_tokens": 21,
+    "wall_ms": 1621.3,
+    "prompt_ms": 1108.529,
+    "predicted_ms": 504.453,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The endpoint should return a 422 status code because the request is well-formed but fails validation.",
+    "prompt_tokens": 1960,
+    "completion_tokens": 22,
+    "wall_ms": 1696.5,
+    "prompt_ms": 1146.744,
+    "predicted_ms": 539.277,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The client should receive a 429 status code with a `Retry-After` header. The appropriate rule to apply is `rate-limits.md`.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 33,
+    "wall_ms": 1845.6,
+    "prompt_ms": 1123.308,
+    "predicted_ms": 708.937,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The flag for the new invoice screen owned by the billing team should be named `ff_billing_new_invoice`.",
+    "prompt_tokens": 1958,
+    "completion_tokens": 22,
+    "wall_ms": 1759.5,
+    "prompt_ms": 1177.9,
+    "predicted_ms": 573.457,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The unit tests for parser.py should be placed in the `tests/` directory. The file should be named `parser_test.py`.",
+    "prompt_tokens": 1959,
+    "completion_tokens": 28,
+    "wall_ms": 1903.8,
+    "prompt_ms": 1156.934,
+    "predicted_ms": 735.347,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The flaky test should be labeled `quarantine:flaky` to park it. The quarantine expires automatically after 14 days, and the test will fail the build again. Never add retries to hide it.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 46,
+    "wall_ms": 2301.9,
+    "prompt_ms": 1131.697,
+    "predicted_ms": 1161.548,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The pull request touches 900 lines, which is above the 400-line limit for stacked PRs. This is a problem.",
+    "prompt_tokens": 1956,
+    "completion_tokens": 31,
+    "wall_ms": 1976.1,
+    "prompt_ms": 1162.816,
+    "predicted_ms": 800.849,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The order of operations would be: 1) Identify the public commit that contains the Stripe credential, 2) Remove the credential from the commit, 3) Ensure that the secret is properly rotated and stored in Vaultkeeper, and 4) Clean the git history to remove the leaked credential.",
+    "prompt_tokens": 1959,
+    "completion_tokens": 61,
+    "wall_ms": 2497.9,
+    "prompt_ms": 1133.264,
+    "predicted_ms": 1356.474,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The service secrets are stored in Vaultkeeper under `kv/<team>/<service>`. Never store them in environment files committed to git.",
+    "prompt_tokens": 1947,
+    "completion_tokens": 28,
+    "wall_ms": 1857.8,
+    "prompt_ms": 1146.976,
+    "predicted_ms": 702.496,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The addition of a GPL-licensed library to the backend is allowed if the library's license allows it. However, you must ensure that the library is properly licensed and that you have the necessary legal approval for its use. If you are unsure, consult with the legal team.",
+    "prompt_tokens": 1953,
+    "completion_tokens": 56,
+    "wall_ms": 2523.7,
+    "prompt_ms": 1135.702,
+    "predicted_ms": 1379.771,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The on-call must acknowledge the page within 15 minutes for SEV1 (customer-facing outage).",
+    "prompt_tokens": 1958,
+    "completion_tokens": 22,
+    "wall_ms": 1632.7,
+    "prompt_ms": 1123.517,
+    "predicted_ms": 500.942,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The write-up must be published within 5 business days. It needs sections: Impact, Timeline, Root causes, and Actions. Each action has one owner and a due date.",
+    "prompt_tokens": 1960,
+    "completion_tokens": 37,
+    "wall_ms": 2083.1,
+    "prompt_ms": 1154.318,
+    "predicted_ms": 909.96,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The audit logs are kept for 400 days.",
+    "prompt_tokens": 1949,
+    "completion_tokens": 13,
+    "wall_ms": 1441.3,
+    "prompt_ms": 1104.536,
+    "predicted_ms": 306.875,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The rule about public API fields states that never break a field that clients read. Since the brand color is a client-read field, you should use the predefined color tokens instead of a hex code. Write `--lk-color-red` instead of `#E5484D`.",
+    "prompt_tokens": 1963,
+    "completion_tokens": 59,
+    "wall_ms": 2639.6,
+    "prompt_ms": 1166.888,
+    "predicted_ms": 1462.227,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The contrast ratio for body text should be at least 4.5:1. This ensures readability and accessibility for users with visual impairments.",
+    "prompt_tokens": 1949,
+    "completion_tokens": 30,
+    "wall_ms": 1840.7,
+    "prompt_ms": 1116.181,
+    "predicted_ms": 716.342,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The translated strings in the web app go into `locales/<lang>/messages.ftl` (Fluent syntax) files. Never build a sentence by concatenating translated fragments.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 36,
+    "wall_ms": 2038.8,
+    "prompt_ms": 1148.637,
+    "predicted_ms": 882.054,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The web app may still need to support Safari 16, but this depends on the current version of Safari and the specific requirements of the application. If the application is not compatible with Safari 16, it may need to be updated. No specific rule directly addresses this question, so it is recommended to check the latest Safari support documentation or test the application in Safari 16.",
+    "prompt_tokens": 1954,
+    "completion_tokens": 79,
+    "wall_ms": 2931.3,
+    "prompt_ms": 1119.035,
+    "predicted_ms": 1804.09,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The app supports the last two versions of Chrome, Firefox, and Edge, and Safari 17 or later. It does not support Internet Explorer.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 31,
+    "wall_ms": 1927.0,
+    "prompt_ms": 1144.956,
+    "predicted_ms": 772.08,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The decision to move to event sourcing should be documented in a proposed ADR, which lives in `docs/adr/NNNN-title.md`. The ADR should include the reason for the change, the impact, and the plan for implementation.",
+    "prompt_tokens": 1959,
+    "completion_tokens": 50,
+    "wall_ms": 2280.4,
+    "prompt_ms": 1116.531,
+    "predicted_ms": 1154.082,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question does not directly relate to the rules provided. The rules focus on coding practices, API design, logging, migrations, pagination, performance, rate limits, accessibility, design tokens, internationalization, machine learning, mobile development, operations, data retention, on-call procedures, postmortems, quality standards, commit messages, flaky tests, and release processes. There is no specific rule addressing fine-tuning on a validation set used for reporting accuracy.",
+    "prompt_tokens": 1956,
+    "completion_tokens": 92,
+    "wall_ms": 3321.5,
+    "prompt_ms": 1132.317,
+    "predicted_ms": 2170.35,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The task of logging the user's email when a signup fails is not directly covered by the provided rules. There is no specific rule about logging user data or handling signup failures. Therefore, I cannot provide a direct answer to this question based on the given rules.",
+    "prompt_tokens": 1954,
+    "completion_tokens": 53,
+    "wall_ms": 2453.8,
+    "prompt_ms": 1140.282,
+    "predicted_ms": 1303.138,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The p95 latency budget for public API endpoints is 300 ms, measured at the load balancer.",
+    "prompt_tokens": 1953,
+    "completion_tokens": 25,
+    "wall_ms": 1755.9,
+    "prompt_ms": 1109.73,
+    "predicted_ms": 633.376,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The task of renaming a column in a database requires a migration, which should be done in a separate deploy, not in one deploy. The rule applies to database migrations.",
+    "prompt_tokens": 1958,
+    "completion_tokens": 35,
+    "wall_ms": 2006.1,
+    "prompt_ms": 1126.258,
+    "predicted_ms": 869.671,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release for June 2027 is being cut, and the commit message for the fix tracked as LRK-77 should be: `LRK-77: fix invoice rounding`.",
+    "prompt_tokens": 1970,
+    "completion_tokens": 43,
+    "wall_ms": 2143.9,
+    "prompt_ms": 1133.726,
+    "predicted_ms": 1001.838,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The maximum `page_size` on the public API is 200, and the default is 50. An error body would look like: `{\"error\": {\"code\": \"422\", \"message\": \"Invalid page size\", \"trace_id\": \"...\"}}`.",
+    "prompt_tokens": 1967,
+    "completion_tokens": 60,
+    "wall_ms": 2402.7,
+    "prompt_ms": 1125.272,
+    "predicted_ms": 1269.368,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend hotfix branch should be named `hf/<ticket>`, where `<ticket>` is the ticket number for the bug. The branch requires two approvals, one from the SRE rotation.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 40,
+    "wall_ms": 2211.9,
+    "prompt_ms": 1222.821,
+    "predicted_ms": 979.12,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The icon-only close button should use the `--lk-color-primary` CSS variable for the color. It needs an `aria-label` attribute to describe the icon.",
+    "prompt_tokens": 1962,
+    "completion_tokens": 34,
+    "wall_ms": 1933.5,
+    "prompt_ms": 1105.414,
+    "predicted_ms": 819.043,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "1. Add the dependency for PDF parsing by creating a PR with the `deps-review` label. 2. Write tests that read files from disk by creating unit test files ending in `_spec.py` and marking network or disk-related tests with `@pytest.mark.slow_io`. 3. Ensure that the tests are written with proper coverage, at least 85% coverage. 4. Document the dependency and its usage in the documentation repository. 5. Plan for the release and ensure that the tests are integrated with the release process.",
+    "prompt_tokens": 1960,
+    "completion_tokens": 112,
+    "wall_ms": 3882.5,
+    "prompt_ms": 1139.462,
+    "predicted_ms": 2733.495,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The SEV2 incident requires acknowledging within 1 hour. To page the database owner, use Siren instead of direct message, and the incident commander is the first person to acknowledge.",
+    "prompt_tokens": 1961,
+    "completion_tokens": 38,
+    "wall_ms": 2088.3,
+    "prompt_ms": 1134.005,
+    "predicted_ms": 944.493,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The mobile 5.3 release will be shipped with the app stores; plan for review delays. The minimum iOS version we support is iOS 17 or later.",
+    "prompt_tokens": 1960,
+    "completion_tokens": 35,
+    "wall_ms": 1977.6,
+    "prompt_ms": 1118.051,
+    "predicted_ms": 850.08,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The task involves storing a new webhook signing key and rotating it on the usual schedule. The key should be stored securely in Vaultkeeper under `kv/<team>/<service>`. Rotate the key every 90 days as per the security guidelines.",
+    "prompt_tokens": 1956,
+    "completion_tokens": 50,
+    "wall_ms": 2373.2,
+    "prompt_ms": 1118.898,
+    "predicted_ms": 1246.221,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The max page size for the internal inventory gRPC service is up to 1000 items per page.",
+    "prompt_tokens": 1955,
+    "completion_tokens": 24,
+    "wall_ms": 1697.9,
+    "prompt_ms": 1117.883,
+    "predicted_ms": 571.782,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The release branch for mobile app version 6.0 is named `release/app-v6.0`.",
+    "prompt_tokens": 1954,
+    "completion_tokens": 22,
+    "wall_ms": 1680.5,
+    "prompt_ms": 1146.105,
+    "predicted_ms": 526.448,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The commit message should start with `docs:` instead of a ticket key. Use a concise message like `docs: fix typo in README.md`.",
+    "prompt_tokens": 1952,
+    "completion_tokens": 30,
+    "wall_ms": 1719.7,
+    "prompt_ms": 1124.172,
+    "predicted_ms": 587.187,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The latency budget for calls between internal services is 800 ms, as specified in the `backend/CONTEXT.md` file.",
+    "prompt_tokens": 1952,
+    "completion_tokens": 28,
+    "wall_ms": 1867.5,
+    "prompt_ms": 1157.316,
+    "predicted_ms": 695.317,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The mobile crash rate is 0.4%, which is below the 1% threshold for requesting an expedited app store review. Therefore, we should wait for the next release.",
+    "prompt_tokens": 1966,
+    "completion_tokens": 38,
+    "wall_ms": 1945.4,
+    "prompt_ms": 1118.694,
+    "predicted_ms": 816.5,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The product telemetry is kept for 30 days.",
+    "prompt_tokens": 1948,
+    "completion_tokens": 12,
+    "wall_ms": 1450.3,
+    "prompt_ms": 1160.775,
+    "predicted_ms": 277.548,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A mutex is a synchronization mechanism used to prevent multiple threads from accessing a shared resource at the same time. It ensures that only one thread can use the resource at a time, maintaining data integrity.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 40,
+    "wall_ms": 2050.3,
+    "prompt_ms": 1174.637,
+    "predicted_ms": 867.83,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific rule related to converting temperature units in the provided context. The task is a simple mathematical conversion, and the answer is: 72 degrees Fahrenheit is equal to 22.22 degrees Celsius.",
+    "prompt_tokens": 1950,
+    "completion_tokens": 46,
+    "wall_ms": 2232.5,
+    "prompt_ms": 1107.308,
+    "predicted_ms": 1114.571,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "404 Not Found means the requested resource was not found on the server.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 17,
+    "wall_ms": 1569.0,
+    "prompt_ms": 1124.437,
+    "predicted_ms": 434.961,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Use the \"quality/commits.md\" rule for writing a haiku. The haiku should reflect the season of autumn with nature's changes. Here it is:\n\nAutumn leaves fall,  \nCrimson skies paint the ground,  \nNature's quiet dance.",
+    "prompt_tokens": 1948,
+    "completion_tokens": 55,
+    "wall_ms": 2538.7,
+    "prompt_ms": 1155.937,
+    "predicted_ms": 1364.885,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific naming convention mentioned for Kafka topics in the provided rules.",
+    "prompt_tokens": 1950,
+    "completion_tokens": 16,
+    "wall_ms": 1532.1,
+    "prompt_ms": 1121.382,
+    "predicted_ms": 400.471,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific cloud region mentioned for EU customers in the provided documentation. The question does not relate to the rules given.",
+    "prompt_tokens": 1951,
+    "completion_tokens": 26,
+    "wall_ms": 1815.5,
+    "prompt_ms": 1161.377,
+    "predicted_ms": 645.353,
+    "context_sha256": "0db75ea715a4aca886f6f41dbb9ccff5587693831e80606e8850bdd71370bb87"
+   }
+  ],
+  "icm-lexical": [
+   {
+    "id": "T01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release branch for March 2027 should be named `release/be-2027.03`. This follows the pattern `release/be-YYYY.MM` for the backend release branch.",
+    "prompt_tokens": 299,
+    "completion_tokens": 44,
+    "wall_ms": 1113.4,
+    "prompt_ms": 177.87,
+    "predicted_ms": 894.486,
+    "context_sha256": "0872d5a7d0eedcb917b37c04fae7d8a78374d2202d2c1f929102c12ae9372715"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The biggest page size a client can ask for on our public list endpoints is 200. This is the maximum allowed by the public API.",
+    "prompt_tokens": 221,
+    "completion_tokens": 31,
+    "wall_ms": 770.4,
+    "prompt_ms": 124.897,
+    "predicted_ms": 634.859,
+    "context_sha256": "091689110fe60310cdfbd268cc16c904c32c30319431761628e9a236b1812320"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The endpoint should return a 422 status code because the request is well-formed but fails validation.",
+    "prompt_tokens": 246,
+    "completion_tokens": 22,
+    "wall_ms": 562.1,
+    "prompt_ms": 124.793,
+    "predicted_ms": 419.197,
+    "context_sha256": "1520dfa3b0920595c481551574868b08d211bc5ffd548c4bad87f2ecbd9e2e83"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The client is sending too many requests, so we should return a 429 Too Many Requests header. This header tells the client to retry the request after a certain delay. The header also includes a `Retry-After` field that specifies when the client should retry the request.",
+    "prompt_tokens": 198,
+    "completion_tokens": 58,
+    "wall_ms": 1252.5,
+    "prompt_ms": 119.352,
+    "predicted_ms": 1122.144,
+    "context_sha256": "75697e0d7838d9642ce27c37f3e1df227238d1dd388a9f9ffcdcaa857661716f"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The flag should be named `ff_billing_new_invoice`. This follows the naming convention `ff_<team>_<feature>` as specified in the feature flags section.",
+    "prompt_tokens": 202,
+    "completion_tokens": 33,
+    "wall_ms": 867.1,
+    "prompt_ms": 127.542,
+    "predicted_ms": 723.418,
+    "context_sha256": "003b3fb4a816d4b346f02e28e640f98ad2ae621f45a378cabe57f5eda278fe73"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The unit tests for `parser.py` should be placed in a file named `parser_spec.py` and located in the same directory as `parser.py`. The test file should follow the convention of ending in `_spec.py`.",
+    "prompt_tokens": 205,
+    "completion_tokens": 46,
+    "wall_ms": 1052.2,
+    "prompt_ms": 111.994,
+    "predicted_ms": 927.759,
+    "context_sha256": "07765b142fd0d09daff6fff59532b955ed1acaf1e2266268b531822ea51a54c0"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The test is flaky, so we should label it `quarantine:flaky`. According to the flaky test rules, the quarantine expires automatically after 14 days. Therefore, we should park the test for 14 days.",
+    "prompt_tokens": 325,
+    "completion_tokens": 51,
+    "wall_ms": 1268.9,
+    "prompt_ms": 177.719,
+    "predicted_ms": 1081.953,
+    "context_sha256": "6a7f7d53348c8f28db967304c8978d895fa236807b29663b51958379ad6ff790"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The pull request touches 900 lines, which is more than the 400-line limit for a single pull request. This exceeds the size limit, so it may need to be split into smaller PRs.",
+    "prompt_tokens": 192,
+    "completion_tokens": 46,
+    "wall_ms": 1046.2,
+    "prompt_ms": 122.917,
+    "predicted_ms": 911.129,
+    "context_sha256": "3186d0253578df835f22494eea4c62480f051b4ceba62663105329841960785a"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The order of operations would be: 1) Identify the commit that contains the Stripe credential, 2) Remove the credential from the commit, 3) Ensure the commit message reflects the change, and 4) Push the updated commit to the repository.",
+    "prompt_tokens": 616,
+    "completion_tokens": 53,
+    "wall_ms": 1455.6,
+    "prompt_ms": 326.244,
+    "predicted_ms": 1114.181,
+    "context_sha256": "fbfcb178dc4f3db9afe07c28ee39c21684e5644327c381177f0cccd7a5cace62"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Service secrets are stored in Vaultkeeper under `kv/<team>/<service>`, never in environment files committed to git.",
+    "prompt_tokens": 310,
+    "completion_tokens": 25,
+    "wall_ms": 729.5,
+    "prompt_ms": 175.549,
+    "predicted_ms": 529.057,
+    "context_sha256": "ff252671c6bfb4d56b6d46d74831ee0e8fafc59239c1530c7545bc151226ad41"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The addition of a GPL-licensed library to the backend may violate the terms of the license, as GPL requires that any derivative work must be released under the same license. Please review the license terms and consider the implications for the project.",
+    "prompt_tokens": 171,
+    "completion_tokens": 48,
+    "wall_ms": 1080.3,
+    "prompt_ms": 110.515,
+    "predicted_ms": 955.031,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The issue involves a customer-facing outage, so we should apply the SEV1 severity rule. SEV1 means the customer-facing outage, and the incident commander must acknowledge within 15 minutes. Therefore, the on-call team must acknowledge the page within 15 minutes.",
+    "prompt_tokens": 334,
+    "completion_tokens": 57,
+    "wall_ms": 1406.3,
+    "prompt_ms": 177.215,
+    "predicted_ms": 1205.441,
+    "context_sha256": "4cb9aab0cca7c5de50850bba08b5b65bdf7a7402ca501560ae53ad9817197abb"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The write-up must be submitted within 5 business days of the incident. The required sections are Impact, Timeline, Root causes, and Actions. Each action has one owner and a due date.",
+    "prompt_tokens": 180,
+    "completion_tokens": 40,
+    "wall_ms": 861.9,
+    "prompt_ms": 114.267,
+    "predicted_ms": 723.997,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The duration for keeping audit logs is 400 days, as specified in the data retention guidelines.",
+    "prompt_tokens": 167,
+    "completion_tokens": 22,
+    "wall_ms": 602.1,
+    "prompt_ms": 114.604,
+    "predicted_ms": 481.792,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The color red in React can be represented with a hex code, and #E5484D is a valid hex code for red. However, if you need to ensure that the color is consistently applied across the component, you should define the color in a CSS variable or style sheet for better maintainability.",
+    "prompt_tokens": 183,
+    "completion_tokens": 64,
+    "wall_ms": 1385.6,
+    "prompt_ms": 114.885,
+    "predicted_ms": 1264.481,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The contrast ratio for body text should be at least 4.5:1 according to the accessibility requirements in the Larkspur handbook.",
+    "prompt_tokens": 242,
+    "completion_tokens": 30,
+    "wall_ms": 893.5,
+    "prompt_ms": 135.762,
+    "predicted_ms": 747.708,
+    "context_sha256": "c8cc0fc8236df304922656c4e9b8c2542fb87675489f1de06e86e69218b9906b"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Translated strings in the web app go into `locales/<lang>/messages.ftl` files. This is where the internationalization (i18n) process looks for and stores the translated strings.",
+    "prompt_tokens": 165,
+    "completion_tokens": 41,
+    "wall_ms": 1094.0,
+    "prompt_ms": 111.225,
+    "predicted_ms": 967.295,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The web app still needs to support Safari 17 or later, as per the team's browser support policy. The rule applies to Safari 17 or later, not Safari 16.",
+    "prompt_tokens": 163,
+    "completion_tokens": 41,
+    "wall_ms": 960.9,
+    "prompt_ms": 125.226,
+    "predicted_ms": 828.735,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The app supports Android API level 29 or later. This is specified in the mobile/platform-support.md file.",
+    "prompt_tokens": 271,
+    "completion_tokens": 24,
+    "wall_ms": 684.7,
+    "prompt_ms": 166.831,
+    "predicted_ms": 509.294,
+    "context_sha256": "c9542c1c7512b3a3140893623936cf67dee7ba8094550fb918d7146abd679e0c"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The decision to move to event sourcing should be documented in an Architecture Decision Record (ADR). The ADR should be created in `docs/adr/0001-event-sourcing.md` and should include the rationale, scope, and implications of the decision.",
+    "prompt_tokens": 182,
+    "completion_tokens": 54,
+    "wall_ms": 1199.0,
+    "prompt_ms": 112.958,
+    "predicted_ms": 1072.749,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question does not directly relate to the rules provided. The rules mention keeping training and evaluation data apart and freezing evaluation sets, but there is no specific rule addressing fine-tuning on a validation set used to report accuracy.",
+    "prompt_tokens": 330,
+    "completion_tokens": 45,
+    "wall_ms": 1206.4,
+    "prompt_ms": 180.173,
+    "predicted_ms": 1012.209,
+    "context_sha256": "0d49d5a4decc52d9a437f2ec946ca5455706b556c2d578004ee2b4c483c6e478"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question is about logging a user's email when a signup fails. According to the rules, we should not log a full email address. Instead, we should use `pii_hash()` to hash the email before logging it. Additionally, the logging level should be set to `WARN` since this is a critical issue that a human must act on. Therefore, the correct approach is to hash the email and use `WARN` level logging.",
+    "prompt_tokens": 190,
+    "completion_tokens": 89,
+    "wall_ms": 1928.1,
+    "prompt_ms": 114.574,
+    "predicted_ms": 1796.165,
+    "context_sha256": "4da00428d60897eaf56c5a137729750a467bbd8e68c6c587ce476461fa54984c"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The p95 latency for a public endpoint should stay under 300 ms, as specified in the performance budgets.",
+    "prompt_tokens": 202,
+    "completion_tokens": 26,
+    "wall_ms": 744.9,
+    "prompt_ms": 124.428,
+    "predicted_ms": 610.018,
+    "context_sha256": "4aa6398c25316e63d6977fc410466fed48d3ab2eaaec9cbe0cacd244f417c07e"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The renaming of a column should not be done in one deploy, as it would violate the rule that never break a field that clients read. Instead, it should be done in two separate deployments, one for the expand and one for the contract.",
+    "prompt_tokens": 312,
+    "completion_tokens": 50,
+    "wall_ms": 1213.7,
+    "prompt_ms": 178.702,
+    "predicted_ms": 1026.014,
+    "context_sha256": "bb89b7ef874e8b39a80227b4f4ed731acb3b7954e7624dc218f3b5be29b68abc"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release for June 2027 is cut on the first Tuesday of the month, which is June 1, 2027. The commit message for the fix tracked as LRK-77 should start with `LRK-77:`.",
+    "prompt_tokens": 319,
+    "completion_tokens": 57,
+    "wall_ms": 1385.3,
+    "prompt_ms": 178.177,
+    "predicted_ms": 1188.581,
+    "context_sha256": "2e7183e9b318c6d7217575e563ff7eaa6ab2c4e722773f5467ba026391efde6b"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The maximum `page_size` on the public API is 200, and the default is 50. An error body for a public API will always include a JSON object with `error`, `code`, `message`, and `trace_id` fields.",
+    "prompt_tokens": 289,
+    "completion_tokens": 55,
+    "wall_ms": 1421.5,
+    "prompt_ms": 172.627,
+    "predicted_ms": 1216.837,
+    "context_sha256": "857569a4869f695f8789ee244e7e19ce9448d59332e3a9e46a1bd5221949e4e0"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The backend hotfix branch should be named `hf/<ticket>`, and it requires two approvals, one from the SRE rotation.",
+    "prompt_tokens": 299,
+    "completion_tokens": 28,
+    "wall_ms": 876.8,
+    "prompt_ms": 172.687,
+    "predicted_ms": 692.626,
+    "context_sha256": "ec7f2950c465c0ee15e7895f27f1a522e5724dcfbb5fabd503f08de6992a11cf"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The new icon-only close button should use the `--lk-color-primary` color variable. It needs the `aria-label` accessibility attribute.",
+    "prompt_tokens": 243,
+    "completion_tokens": 29,
+    "wall_ms": 843.7,
+    "prompt_ms": 126.254,
+    "predicted_ms": 698.909,
+    "context_sha256": "be163cfd371688184e983ab153d00666576b93d9a998f6a7d5bc36c249a5fadd"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "1. You should add the dependency with the `deps-review` label on a PR.  \n2. Create a unit test file named `_spec.py` that reads files from disk.  \n3. Mark the test with `@pytest.mark.slow_io` if it touches the network or disk.  \n4. Ensure the test file is placed next to the code it tests.  \n5. Do not weaken the test to make it pass.",
+    "prompt_tokens": 243,
+    "completion_tokens": 90,
+    "wall_ms": 1932.4,
+    "prompt_ms": 123.292,
+    "predicted_ms": 1798.364,
+    "context_sha256": "b34c725fc6c029c53f6bd214a87024ed87fcced84a8d061e47327dc60f4cc3f4"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "For a SEV2 incident, acknowledge within 1 hour. To page the database owner, use Siren to page them, as direct messages are not recommended. The incident commander is the first person to acknowledge.",
+    "prompt_tokens": 454,
+    "completion_tokens": 44,
+    "wall_ms": 1287.3,
+    "prompt_ms": 248.017,
+    "predicted_ms": 1019.287,
+    "context_sha256": "69fc3682551debe08a809e517d3be266f0f7aaf91193c71ad8b6e1a2a025db11"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The mobile 5.3 release should be shipped using the branch name `release/app-v5.3`. The minimum iOS version we support is iOS 17 or later.",
+    "prompt_tokens": 363,
+    "completion_tokens": 37,
+    "wall_ms": 986.0,
+    "prompt_ms": 184.717,
+    "predicted_ms": 767.076,
+    "context_sha256": "69cf069137b6270cb3832c1670e587ad218a914b0a686e479783960831691ab7"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     true,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The new webhook signing key should be stored in Vaultkeeper under `kv/<team>/<service>`, and the rotation process should follow the team's security policy.",
+    "prompt_tokens": 209,
+    "completion_tokens": 33,
+    "wall_ms": 784.7,
+    "prompt_ms": 120.951,
+    "predicted_ms": 641.025,
+    "context_sha256": "6c793be9db6db4ac29ec51565a251db4b80d3698a46081e56523f57781d37429"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The max page size for the internal inventory gRPC service is up to 1000 items per page. This is specified in the context of internal list calls.",
+    "prompt_tokens": 217,
+    "completion_tokens": 35,
+    "wall_ms": 859.8,
+    "prompt_ms": 118.463,
+    "predicted_ms": 722.563,
+    "context_sha256": "c78ad36be4508d244ec70f723a687b5684861a8218335b15c6d8929893e6b40e"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The release branch for the mobile app version 6.0 is `release/app-v6.0`. This follows the naming convention `release/app-vMAJOR.MINOR`.",
+    "prompt_tokens": 274,
+    "completion_tokens": 36,
+    "wall_ms": 917.1,
+    "prompt_ms": 169.792,
+    "predicted_ms": 730.391,
+    "context_sha256": "e67037a3fec25bd55d25a7f8e5aba427f5e3191bc04a898d8dd7546e790ca2f9"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The commit message should start with `docs:` instead of a ticket key. The message should indicate the type of change, such as \"docs: fix typo in README.md\".",
+    "prompt_tokens": 155,
+    "completion_tokens": 36,
+    "wall_ms": 817.0,
+    "prompt_ms": 112.458,
+    "predicted_ms": 695.514,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The latency budget that applies to calls between internal services is 800 ms. This is specified in the \"Latency\" section of the backend internal APIs.",
+    "prompt_tokens": 247,
+    "completion_tokens": 34,
+    "wall_ms": 856.9,
+    "prompt_ms": 129.159,
+    "predicted_ms": 702.816,
+    "context_sha256": "e3975ae10921f874e15caf69f8bc77fb9c65fe257506ce48b7bffb6cd98c70e5"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The mobile crash rate is 0.4%, which is below the threshold of 1% for expedited app store review. Therefore, we should wait for the next release.",
+    "prompt_tokens": 570,
+    "completion_tokens": 37,
+    "wall_ms": 1156.6,
+    "prompt_ms": 311.137,
+    "predicted_ms": 831.627,
+    "context_sha256": "f3b7ad32a5a57216b730218a2cfb10b2d44905ed4c7c9eebb1824f1764caa1ec"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The product telemetry is retained for 30 days.",
+    "prompt_tokens": 166,
+    "completion_tokens": 12,
+    "wall_ms": 407.0,
+    "prompt_ms": 115.184,
+    "predicted_ms": 268.579,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A mutex is a synchronization mechanism used to protect shared resources in multi-threaded programs. It ensures that only one thread can access a resource at a time, preventing race conditions.",
+    "prompt_tokens": 49,
+    "completion_tokens": 36,
+    "wall_ms": 738.8,
+    "prompt_ms": 59.677,
+    "predicted_ms": 668.209,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "To convert 72 degrees Fahrenheit to Celsius, use the formula:  \n°C = (°F - 32) × 5/9.  \nSo, 72°F - 32 = 40, then 40 × 5/9 ≈ 22.22°C.  \nThe result is approximately 22.22°C.",
+    "prompt_tokens": 48,
+    "completion_tokens": 80,
+    "wall_ms": 1692.6,
+    "prompt_ms": 55.878,
+    "predicted_ms": 1627.518,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "HTTP status 404 means the requested resource was not found. This is a standard status code used to indicate that the server could not find the requested resource.",
+    "prompt_tokens": 237,
+    "completion_tokens": 34,
+    "wall_ms": 929.2,
+    "prompt_ms": 132.441,
+    "predicted_ms": 779.549,
+    "context_sha256": "134a826f94db8a0ec0027b474ea7375033755f76ac7575027a70714e530f860e"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A haiku about autumn could be:  \nCool winds blow, leaves turn gold,  \nNature prepares for winter's hold.  \nCycles end, but hope remains.",
+    "prompt_tokens": 168,
+    "completion_tokens": 35,
+    "wall_ms": 809.6,
+    "prompt_ms": 114.524,
+    "predicted_ms": 682.925,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific naming convention mentioned for Kafka topics in the provided context. The team rules do not address Kafka topics.",
+    "prompt_tokens": 159,
+    "completion_tokens": 25,
+    "wall_ms": 618.4,
+    "prompt_ms": 113.028,
+    "predicted_ms": 494.358,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "We deploy EU customers to the EU-12 cloud region.",
+    "prompt_tokens": 49,
+    "completion_tokens": 14,
+    "wall_ms": 371.9,
+    "prompt_ms": 59.576,
+    "predicted_ms": 301.11,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "icm-e5": [
+   {
+    "id": "T01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release branch for March 2027 should be named `release/be-2027.03`. This follows the pattern `release/be-YYYY.MM` as specified in the backend release train documentation.",
+    "prompt_tokens": 225,
+    "completion_tokens": 47,
+    "wall_ms": 1133.7,
+    "prompt_ms": 127.663,
+    "predicted_ms": 998.075,
+    "context_sha256": "53eb8d0a917bb13963b880e39042a931c9f16aa228c051963f34a6ad1b06d108"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The biggest page size a client can ask for on our public list endpoints is 200. This is the maximum allowed by the public API.",
+    "prompt_tokens": 178,
+    "completion_tokens": 31,
+    "wall_ms": 744.5,
+    "prompt_ms": 116.06,
+    "predicted_ms": 616.57,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The endpoint should return a 422 status code because the request is well-formed but fails validation.",
+    "prompt_tokens": 246,
+    "completion_tokens": 22,
+    "wall_ms": 705.2,
+    "prompt_ms": 134.338,
+    "predicted_ms": 564.939,
+    "context_sha256": "1520dfa3b0920595c481551574868b08d211bc5ffd548c4bad87f2ecbd9e2e83"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The client is sending too many requests, so we should return a 429 Too Many Requests header. This header tells the client to retry the request after a certain delay. The header also includes a `Retry-After` field that specifies when the client should retry the request.",
+    "prompt_tokens": 198,
+    "completion_tokens": 58,
+    "wall_ms": 1454.4,
+    "prompt_ms": 124.868,
+    "predicted_ms": 1312.106,
+    "context_sha256": "75697e0d7838d9642ce27c37f3e1df227238d1dd388a9f9ffcdcaa857661716f"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The flag should be named `ff_billing_invoice_screen`. This follows the naming convention `ff_<team>_<feature>`.",
+    "prompt_tokens": 167,
+    "completion_tokens": 26,
+    "wall_ms": 693.4,
+    "prompt_ms": 122.47,
+    "predicted_ms": 562.188,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The unit tests for `parser.py` should be placed in a file named `parser_spec.py` and located in the same directory as `parser.py`. The test file should be marked with `@pytest.mark.slow_io` if it touches the network or disk.",
+    "prompt_tokens": 176,
+    "completion_tokens": 55,
+    "wall_ms": 1185.4,
+    "prompt_ms": 112.581,
+    "predicted_ms": 1053.796,
+    "context_sha256": "ddaded1dbb3a01c9b3d7b7233f7f801ebe4197dc886cc4f6a586bdaa9bc2e69a"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The test is flaky, so we should label it `quarantine:flaky`. According to the flaky test rules, the quarantine expires automatically after 14 days. Therefore, we should park the test for 14 days.",
+    "prompt_tokens": 325,
+    "completion_tokens": 51,
+    "wall_ms": 1293.0,
+    "prompt_ms": 184.088,
+    "predicted_ms": 1076.557,
+    "context_sha256": "65a8b2dafae0bc5d5d9373e48513496bfe1453ddc3af158d761a5a68c0b28b80"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The pull request touches 900 lines, which is within the 400-line limit for a single pull request. Therefore, it is acceptable.",
+    "prompt_tokens": 163,
+    "completion_tokens": 33,
+    "wall_ms": 825.7,
+    "prompt_ms": 112.946,
+    "predicted_ms": 697.011,
+    "context_sha256": "e6f4c14d05870520f5106a786be1a0fd662b4f14b44c681a67ef9a2165420734"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The action of pasting a Stripe credential into a public commit violates team rules related to security and code integrity. The order of operations would involve identifying the commit, removing the credential, and ensuring the codebase remains secure. The rule violated is \"Quality - Do not weaken a test to make it pass.\"",
+    "prompt_tokens": 202,
+    "completion_tokens": 62,
+    "wall_ms": 1381.6,
+    "prompt_ms": 118.657,
+    "predicted_ms": 1254.894,
+    "context_sha256": "fad9c5d555aa73d1e313e8a846170b01251ac92c4476b6aa235f827ceca4b3b8"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Service secrets are stored in Vaultkeeper under `kv/<team>/<service>` as per the security guidelines.",
+    "prompt_tokens": 154,
+    "completion_tokens": 22,
+    "wall_ms": 591.1,
+    "prompt_ms": 107.943,
+    "predicted_ms": 473.46,
+    "context_sha256": "cb6c43fd40e7ae79cdeace51a67b7eb8b566225a8bb7b577c5bd186a7d89d539"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The addition of a GPL-licensed library to the backend may violate the terms of the license, as GPL requires that any derivative work must be released under the same license. Please review the license terms and consider the implications for the project.",
+    "prompt_tokens": 171,
+    "completion_tokens": 48,
+    "wall_ms": 1107.2,
+    "prompt_ms": 115.585,
+    "predicted_ms": 978.551,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The incident commander must acknowledge the page within 15 minutes for a SEV1 (customer-facing outage).",
+    "prompt_tokens": 288,
+    "completion_tokens": 23,
+    "wall_ms": 736.4,
+    "prompt_ms": 168.434,
+    "predicted_ms": 558.917,
+    "context_sha256": "be24217412b53232245633766fe4c47d7a2e29bc1a5807602dbb54510b382237"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The write-up must be submitted within 5 business days of the incident. The required sections are Impact, Timeline, Root causes, and Actions. Each action has one owner and a due date.",
+    "prompt_tokens": 180,
+    "completion_tokens": 40,
+    "wall_ms": 1039.4,
+    "prompt_ms": 122.467,
+    "predicted_ms": 906.71,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The duration for keeping audit logs is 400 days, as specified in the data retention guidelines.",
+    "prompt_tokens": 167,
+    "completion_tokens": 22,
+    "wall_ms": 625.8,
+    "prompt_ms": 118.807,
+    "predicted_ms": 496.682,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The color red in React can be represented with a hex code, and #E5484D is a valid hex code for red. However, if you need to ensure that the color is consistently applied across the component, you should define the color in a CSS variable or style sheet for better maintainability.",
+    "prompt_tokens": 183,
+    "completion_tokens": 64,
+    "wall_ms": 1408.5,
+    "prompt_ms": 112.164,
+    "predicted_ms": 1288.288,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The requirement for text contrast is at least 4.5:1. This ensures sufficient visibility for all users.",
+    "prompt_tokens": 161,
+    "completion_tokens": 24,
+    "wall_ms": 708.1,
+    "prompt_ms": 106.69,
+    "predicted_ms": 571.241,
+    "context_sha256": "9892bb6cdf8c591f2026a8fd514e568417a5af509bc192b4b3e6e264cb7682c9"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Translated strings in the web app go into `locales/<lang>/messages.ftl` files. This is where the internationalization (i18n) process looks for and stores the translated strings.",
+    "prompt_tokens": 165,
+    "completion_tokens": 41,
+    "wall_ms": 970.7,
+    "prompt_ms": 110.685,
+    "predicted_ms": 853.665,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The web app still needs to support Safari 17 or later, as per the team's browser support policy. The rule applies to Safari 17 or later, not Safari 16.",
+    "prompt_tokens": 163,
+    "completion_tokens": 41,
+    "wall_ms": 960.9,
+    "prompt_ms": 111.214,
+    "predicted_ms": 832.978,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The app supports Android API level 29 or later, so the oldest version is Android 9 (Pie).",
+    "prompt_tokens": 158,
+    "completion_tokens": 24,
+    "wall_ms": 643.8,
+    "prompt_ms": 113.225,
+    "predicted_ms": 499.78,
+    "context_sha256": "80788d5969f66ffe3443c9ddeb65bc6657fa19286440b627691cfc9d7885f526"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The decision to move to event sourcing should be documented in an Architecture Decision Record (ADR). The ADR should be created in `docs/adr/0001-event-sourcing.md` and should include the rationale, scope, and implications of the decision.",
+    "prompt_tokens": 182,
+    "completion_tokens": 54,
+    "wall_ms": 1215.3,
+    "prompt_ms": 114.874,
+    "predicted_ms": 1070.379,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The question does not directly relate to the rules provided. The rules mention keeping training and evaluation data apart and freezing evaluation sets, but fine-tuning on a validation set is not explicitly prohibited. If you want to fine-tune on the validation set, you should ensure that the validation set is not used for training, which is a common practice to avoid data leakage.",
+    "prompt_tokens": 330,
+    "completion_tokens": 74,
+    "wall_ms": 1770.2,
+    "prompt_ms": 176.13,
+    "predicted_ms": 1580.342,
+    "context_sha256": "3932a6f185eadc9d5f76f23c8a17670c2e28e6b78fa96e18fcb2d5f64067da01"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question is about logging a user's email when a signup fails. According to the rules, we should not log a full email address. Instead, we should use `pii_hash()` to hash the email before logging it. Additionally, the logging level should be set to `WARN` since this is a critical issue that a human must act on. Therefore, the correct approach is to hash the email and use `WARN` level logging.",
+    "prompt_tokens": 190,
+    "completion_tokens": 89,
+    "wall_ms": 2004.4,
+    "prompt_ms": 120.221,
+    "predicted_ms": 1870.834,
+    "context_sha256": "4da00428d60897eaf56c5a137729750a467bbd8e68c6c587ce476461fa54984c"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The p95 latency for a public endpoint should stay under 300 ms, as specified in the performance budget.",
+    "prompt_tokens": 165,
+    "completion_tokens": 26,
+    "wall_ms": 709.8,
+    "prompt_ms": 122.78,
+    "predicted_ms": 574.484,
+    "context_sha256": "2bb7ac6ed7476522ef2192b4f5053bcf5d45da87fd79b762316fab6919f0d232"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The renaming of a column is not allowed in a single deploy due to the rule that public APIs are contracts: never break a field that clients read. Therefore, you must split the change into an expand and a contract migration.",
+    "prompt_tokens": 182,
+    "completion_tokens": 46,
+    "wall_ms": 1162.6,
+    "prompt_ms": 132.647,
+    "predicted_ms": 1024.54,
+    "context_sha256": "21a9ea1a9b7970dac1fe85a2aa01fce39439ea492a0bbd250fd42076774ff135"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release for June 2027 is cut on the first Tuesday of the month, so the release branch is `release/be-2027.06`. For the fix tracked as LRK-77, the commit message should start with `LRK-77: fix`. \n\nRule applied: `quality/commits.md · Commit messages`.",
+    "prompt_tokens": 255,
+    "completion_tokens": 78,
+    "wall_ms": 1685.3,
+    "prompt_ms": 122.931,
+    "predicted_ms": 1552.42,
+    "context_sha256": "9bd1ad7517d73bdc9e2f28a48a587b0a5e3f7434643266f502afb94346368389"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The maximum `page_size` on the public API is 200, and the default is 50. An error body for a public API error will look like `{\"error\": {\"code\": \"...\", \"message\": \"...\", \"trace_id\": \"...\"}}`.",
+    "prompt_tokens": 246,
+    "completion_tokens": 58,
+    "wall_ms": 1370.9,
+    "prompt_ms": 136.355,
+    "predicted_ms": 1221.055,
+    "context_sha256": "4cf9025000ea64a9729c2513acb6940c3f803d3afd69d82043ce0cf4cad28f72"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The branch should be named `hf/<ticket>`, where <ticket> is the specific ticket number for the payment bug. The branch requires two approvals, one from the SRE rotation.",
+    "prompt_tokens": 267,
+    "completion_tokens": 39,
+    "wall_ms": 1085.2,
+    "prompt_ms": 174.737,
+    "predicted_ms": 893.238,
+    "context_sha256": "dbe3ee6b6f7e0f1b3de474441776e6ecc1f3e1b8ac6d1ba13b2eb39cbf0b7c6c"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The icon-only close button should use the `--lk-color-primary` color variable. It needs an `aria-label` attribute with the text \"Close\".",
+    "prompt_tokens": 206,
+    "completion_tokens": 32,
+    "wall_ms": 771.5,
+    "prompt_ms": 113.858,
+    "predicted_ms": 640.442,
+    "context_sha256": "53c83943793e5357fba8722fd53205e99918356e21ab047be7a3ff8023d8e480"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "1. You should add the dependency with the `deps-review` label on a PR.  \n2. Create a unit test file named `_spec.py` that reads files from disk.  \n3. Mark the test with `@pytest.mark.slow_io` if it touches the network or disk.  \n4. Ensure the test file is placed next to the code it tests.  \n5. Do not weaken the test to make it pass.",
+    "prompt_tokens": 243,
+    "completion_tokens": 90,
+    "wall_ms": 2232.9,
+    "prompt_ms": 122.208,
+    "predicted_ms": 2089.035,
+    "context_sha256": "b34c725fc6c029c53f6bd214a87024ed87fcced84a8d061e47327dc60f4cc3f4"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "For a SEV2 incident, you must acknowledge within 1 hour. To page the database owner, use Siren, as it is the recommended method for paging people during an incident.",
+    "prompt_tokens": 406,
+    "completion_tokens": 39,
+    "wall_ms": 1339.0,
+    "prompt_ms": 266.887,
+    "predicted_ms": 1045.794,
+    "context_sha256": "455cb1c19f777e98256f1f5843220fa578a3d16e24db5c4eb25798b1a4bc97d4"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     false,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The mobile 5.3 release should be shipped with the app store review process. The minimum iOS version we support is iOS 17 or later.",
+    "prompt_tokens": 228,
+    "completion_tokens": 32,
+    "wall_ms": 968.2,
+    "prompt_ms": 132.025,
+    "predicted_ms": 794.547,
+    "context_sha256": "055e885a883cb92d341b4afcd14ff718a4a8343232770d6d171c877bb31cd208"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "success": false,
+    "must_hits": [
+     true,
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The new webhook signing key should be stored in Vaultkeeper under `kv/<team>/<service>`, and the rotation process should follow the team's security policy.",
+    "prompt_tokens": 209,
+    "completion_tokens": 33,
+    "wall_ms": 743.8,
+    "prompt_ms": 115.639,
+    "predicted_ms": 606.6,
+    "context_sha256": "6c793be9db6db4ac29ec51565a251db4b80d3698a46081e56523f57781d37429"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The max page size for the internal inventory gRPC service is up to 1000 items per page. This is specified in the context of internal list calls.",
+    "prompt_tokens": 217,
+    "completion_tokens": 35,
+    "wall_ms": 847.7,
+    "prompt_ms": 117.166,
+    "predicted_ms": 717.01,
+    "context_sha256": "c78ad36be4508d244ec70f723a687b5684861a8218335b15c6d8929893e6b40e"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The release branch for the mobile app version 6.0 is `release/app-v6.0`. This follows the naming convention `release/app-vMAJOR.MINOR`.",
+    "prompt_tokens": 163,
+    "completion_tokens": 36,
+    "wall_ms": 868.7,
+    "prompt_ms": 120.875,
+    "predicted_ms": 729.839,
+    "context_sha256": "4cb79b2a6422791bd7e4ae8403e744fc33cad486b51342383141dce721b3abdb"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The commit message should start with `docs:` instead of a ticket key. The message should indicate the type of change, such as \"docs: fix typo in README.md\".",
+    "prompt_tokens": 155,
+    "completion_tokens": 36,
+    "wall_ms": 814.0,
+    "prompt_ms": 112.254,
+    "predicted_ms": 688.273,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The latency budget that applies to calls between internal services is 800 ms. This is specified in the Latency section of the Larkspur handbook.",
+    "prompt_tokens": 172,
+    "completion_tokens": 34,
+    "wall_ms": 871.8,
+    "prompt_ms": 118.002,
+    "predicted_ms": 745.139,
+    "context_sha256": "5b5348307acf1cc68025d8b251f6f5dc9a818c25d7071763953128c1464664c6"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The mobile crash rate is 0.4%, which is below 1%, so we should wait for the next release. No, we should not ask for an expedited review.",
+    "prompt_tokens": 235,
+    "completion_tokens": 38,
+    "wall_ms": 856.1,
+    "prompt_ms": 119.883,
+    "predicted_ms": 729.472,
+    "context_sha256": "c2516be7c207642c80530c35c72cf2a2c331af7a1c9cc9d43d9e0f6aa6d885d9"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The product telemetry is retained for 30 days.",
+    "prompt_tokens": 166,
+    "completion_tokens": 12,
+    "wall_ms": 388.5,
+    "prompt_ms": 112.86,
+    "predicted_ms": 260.233,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A mutex is a synchronization mechanism used to protect shared resources in multi-threaded programs. It ensures that only one thread can access a resource at a time, preventing race conditions.",
+    "prompt_tokens": 49,
+    "completion_tokens": 36,
+    "wall_ms": 905.5,
+    "prompt_ms": 68.274,
+    "predicted_ms": 827.578,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "To convert 72 degrees Fahrenheit to Celsius, use the formula:  \n°C = (°F - 32) × 5/9.  \nSo, 72°F - 32 = 40, then 40 × 5/9 ≈ 22.22°C.  \nThe result is approximately 22.22°C.",
+    "prompt_tokens": 48,
+    "completion_tokens": 80,
+    "wall_ms": 1610.1,
+    "prompt_ms": 62.148,
+    "predicted_ms": 1539.023,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "HTTP status 404 means the requested resource was not found. This is a standard status code used to indicate that the server could not find the requested resource.",
+    "prompt_tokens": 237,
+    "completion_tokens": 34,
+    "wall_ms": 976.9,
+    "prompt_ms": 132.882,
+    "predicted_ms": 814.415,
+    "context_sha256": "134a826f94db8a0ec0027b474ea7375033755f76ac7575027a70714e530f860e"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A haiku about autumn could be:  \nCool winds blow, leaves turn gold,  \nNature prepares for winter's hold.  \nCycles end, but hope remains.",
+    "prompt_tokens": 168,
+    "completion_tokens": 35,
+    "wall_ms": 855.8,
+    "prompt_ms": 116.508,
+    "predicted_ms": 731.029,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "There is no specific naming convention mentioned for Kafka topics in the provided context. The team rules do not address Kafka topics.",
+    "prompt_tokens": 159,
+    "completion_tokens": 25,
+    "wall_ms": 668.3,
+    "prompt_ms": 111.635,
+    "predicted_ms": 552.02,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "We deploy EU customers to the EU-12 cloud region.",
+    "prompt_tokens": 49,
+    "completion_tokens": 14,
+    "wall_ms": 345.5,
+    "prompt_ms": 61.643,
+    "predicted_ms": 267.149,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "oracle": [
+   {
+    "id": "T01",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The branch should be named `release/be-2027.03` as per the team's release branch naming convention.",
+    "prompt_tokens": 188,
+    "completion_tokens": 28,
+    "wall_ms": 735.4,
+    "prompt_ms": 112.18,
+    "predicted_ms": 606.629,
+    "context_sha256": "cda21af14949f3512b685c3ca2841c00d0fd0b2df4dc6b0138aa240485c4335c"
+   },
+   {
+    "id": "T02",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The biggest page size a client can ask for on our public list endpoints is 200. This is the maximum allowed by the public API.",
+    "prompt_tokens": 178,
+    "completion_tokens": 31,
+    "wall_ms": 755.2,
+    "prompt_ms": 113.019,
+    "predicted_ms": 622.744,
+    "context_sha256": "9be79720cda1da231483d815315bfe4ca2787040909b03e10f53cc484ee58fe5"
+   },
+   {
+    "id": "T03",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The endpoint should return a 422 status code because the request is well-formed but fails validation.",
+    "prompt_tokens": 187,
+    "completion_tokens": 22,
+    "wall_ms": 543.2,
+    "prompt_ms": 110.335,
+    "predicted_ms": 421.316,
+    "context_sha256": "21e22fab8360c8b3327ec7f820cfcbeff04026c87d0a141e76ec3b9e21fee8ea"
+   },
+   {
+    "id": "T04",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "When a client exceeds its quota, we return a 429 status code with a `Retry-After` header that specifies the number of seconds until the client can retry the request. This header is part of the HTTP response and tells the client when to wait before attempting the request again.",
+    "prompt_tokens": 188,
+    "completion_tokens": 60,
+    "wall_ms": 1414.3,
+    "prompt_ms": 120.375,
+    "predicted_ms": 1288.489,
+    "context_sha256": "3f8bcc4ec3551d9558c6acec6a1ae210b51df8467ae89cf324d086ad4309453c"
+   },
+   {
+    "id": "T05",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The flag should be named `ff_billing_invoice_screen`. This follows the naming convention `ff_<team>_<feature>`.",
+    "prompt_tokens": 167,
+    "completion_tokens": 26,
+    "wall_ms": 629.2,
+    "prompt_ms": 106.789,
+    "predicted_ms": 510.089,
+    "context_sha256": "36eccbdd9389b4d1778aa9a6af17e3e9eeb2b773e1eed584cf771b80d43cf5b6"
+   },
+   {
+    "id": "T06",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The unit tests for `parser.py` should be placed in a file named `parser_spec.py` and located in the same directory as `parser.py`. The test file should be marked with `@pytest.mark.slow_io` if it touches the network or disk.",
+    "prompt_tokens": 176,
+    "completion_tokens": 55,
+    "wall_ms": 1221.4,
+    "prompt_ms": 112.394,
+    "predicted_ms": 1101.487,
+    "context_sha256": "ddaded1dbb3a01c9b3d7b7233f7f801ebe4197dc886cc4f6a586bdaa9bc2e69a"
+   },
+   {
+    "id": "T07",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The test is flaky, so we should quarantine it with `quarantine:flaky`. The quarantine will automatically expire after 14 days, and the test will fail the build again. We should monitor the test to determine if it is resolved.",
+    "prompt_tokens": 184,
+    "completion_tokens": 53,
+    "wall_ms": 1236.7,
+    "prompt_ms": 119.683,
+    "predicted_ms": 1110.011,
+    "context_sha256": "9080b401950d3c2258ecf397764bcb8400dd42858b5188973c6b7f0991fd58ba"
+   },
+   {
+    "id": "T08",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The pull request touches 900 lines, which is within the 400-line limit for a single pull request. Therefore, it is acceptable.",
+    "prompt_tokens": 163,
+    "completion_tokens": 33,
+    "wall_ms": 807.6,
+    "prompt_ms": 115.144,
+    "predicted_ms": 684.033,
+    "context_sha256": "e6f4c14d05870520f5106a786be1a0fd662b4f14b44c681a67ef9a2165420734"
+   },
+   {
+    "id": "T09",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The order of operations would be: 1) Revoke the leaked secret, 2) Issue a new secret, 3) Clean the git history containing the old secret. This ensures security and compliance with the team's security policies.",
+    "prompt_tokens": 178,
+    "completion_tokens": 49,
+    "wall_ms": 1117.8,
+    "prompt_ms": 107.357,
+    "predicted_ms": 989.63,
+    "context_sha256": "273883d69657bc7c7655ddf3f04cdb046d0d93cfa8c6ec90fcf7ea61ba1c7090"
+   },
+   {
+    "id": "T10",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Service secrets are stored in Vaultkeeper under `kv/<team>/<service>` as per the security guidelines.",
+    "prompt_tokens": 154,
+    "completion_tokens": 22,
+    "wall_ms": 527.4,
+    "prompt_ms": 110.44,
+    "predicted_ms": 408.637,
+    "context_sha256": "cb6c43fd40e7ae79cdeace51a67b7eb8b566225a8bb7b577c5bd186a7d89d539"
+   },
+   {
+    "id": "T11",
+    "category": "single",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [],
+    "answer": "The addition of a GPL-licensed library to the backend may violate the terms of the license, as GPL requires that any derivative work must be released under the same license. Please review the license terms and consider the implications for the project.",
+    "prompt_tokens": 171,
+    "completion_tokens": 48,
+    "wall_ms": 1132.4,
+    "prompt_ms": 116.435,
+    "predicted_ms": 1010.727,
+    "context_sha256": "a0f1a25243a08102f896a48feb87a1b7ddde06553f767957b8b829a2a777d8af"
+   },
+   {
+    "id": "T12",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The issue involves a customer-facing outage (SEV1), so the on-call team must acknowledge within 15 minutes. The response should be: \"On-call must acknowledge the page within 15 minutes.\"",
+    "prompt_tokens": 171,
+    "completion_tokens": 44,
+    "wall_ms": 1023.4,
+    "prompt_ms": 112.149,
+    "predicted_ms": 901.104,
+    "context_sha256": "0c9d70421af899aa66217b0e8a44032fad9b78a41ed9340b7b7cd8175ebc30c9"
+   },
+   {
+    "id": "T13",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The write-up must be submitted within 5 business days of the incident. The required sections are Impact, Timeline, Root causes, and Actions. Each action has one owner and a due date.",
+    "prompt_tokens": 180,
+    "completion_tokens": 40,
+    "wall_ms": 1003.0,
+    "prompt_ms": 114.804,
+    "predicted_ms": 883.134,
+    "context_sha256": "a65b5f5da780a3589ebc42ab48521e398f2484318ce5d3dca85aab38ae6ff2cc"
+   },
+   {
+    "id": "T14",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The duration for keeping audit logs is 400 days, as specified in the data retention guidelines.",
+    "prompt_tokens": 167,
+    "completion_tokens": 22,
+    "wall_ms": 566.3,
+    "prompt_ms": 127.603,
+    "predicted_ms": 421.585,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "T15",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "You cannot write #E5484D in a React component because the team requires using the `--lk-color-*` CSS variables for colors. Use the color tokens provided in the design system to ensure consistency and proper styling.",
+    "prompt_tokens": 166,
+    "completion_tokens": 48,
+    "wall_ms": 1126.9,
+    "prompt_ms": 112.361,
+    "predicted_ms": 999.598,
+    "context_sha256": "acb851b76984d12cc9cbe4bf302c2ef112fa22eb0487b50fb158f144eb7cca4c"
+   },
+   {
+    "id": "T16",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The requirement for text contrast is at least 4.5:1. This ensures sufficient visibility for all users.",
+    "prompt_tokens": 161,
+    "completion_tokens": 24,
+    "wall_ms": 691.6,
+    "prompt_ms": 116.822,
+    "predicted_ms": 558.821,
+    "context_sha256": "9892bb6cdf8c591f2026a8fd514e568417a5af509bc192b4b3e6e264cb7682c9"
+   },
+   {
+    "id": "T17",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "Translated strings in the web app go into `locales/<lang>/messages.ftl` files. This is where the internationalization (i18n) process looks for and stores the translated strings.",
+    "prompt_tokens": 165,
+    "completion_tokens": 41,
+    "wall_ms": 910.8,
+    "prompt_ms": 107.84,
+    "predicted_ms": 798.598,
+    "context_sha256": "7fdb7af3218042f49af7f8321f4f96a1b5cf39634ee3ea8b72363413da035f14"
+   },
+   {
+    "id": "T18",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The web app still needs to support Safari 17 or later, as per the team's browser support policy. The rule applies to Safari 17 or later, not Safari 16.",
+    "prompt_tokens": 163,
+    "completion_tokens": 41,
+    "wall_ms": 1033.9,
+    "prompt_ms": 113.043,
+    "predicted_ms": 912.766,
+    "context_sha256": "5b04f65d9706830a8aa55998fa8d0a840c0309b3884775d6e93676e43fd33500"
+   },
+   {
+    "id": "T19",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The app supports Android API level 29 or later, so the oldest version is Android 9 (Pie).",
+    "prompt_tokens": 158,
+    "completion_tokens": 24,
+    "wall_ms": 637.6,
+    "prompt_ms": 112.448,
+    "predicted_ms": 512.335,
+    "context_sha256": "80788d5969f66ffe3443c9ddeb65bc6657fa19286440b627691cfc9d7885f526"
+   },
+   {
+    "id": "T20",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The decision to move to event sourcing should be documented in an Architecture Decision Record (ADR). The ADR should be created in `docs/adr/0001-event-sourcing.md` and should include the rationale, scope, and implications of the decision.",
+    "prompt_tokens": 182,
+    "completion_tokens": 54,
+    "wall_ms": 1237.4,
+    "prompt_ms": 108.558,
+    "predicted_ms": 1111.954,
+    "context_sha256": "e2c70eba509e05c863c626cec9d2176740d76e89c8caea0cf37e98d599edabd3"
+   },
+   {
+    "id": "T21",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question does not directly relate to the rules provided. According to the rules, we should keep training and evaluation data apart. Therefore, we cannot fine-tune on the validation set used to report accuracy.",
+    "prompt_tokens": 165,
+    "completion_tokens": 42,
+    "wall_ms": 1019.5,
+    "prompt_ms": 110.489,
+    "predicted_ms": 896.27,
+    "context_sha256": "4d07d71c12879430852b8357bb85a2c12e7a3d27b4b173ba0b583551b32684e6"
+   },
+   {
+    "id": "T22",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The question does not directly relate to the provided rules. The rules mention logging personal data with pii_hash(), but the question is about logging a user's email during a signup failure. A suitable rule would be the one about public APIs and never breaking a field that clients read. However, since the question is about logging and not about API contracts, the relevant rule is not applicable.",
+    "prompt_tokens": 162,
+    "completion_tokens": 77,
+    "wall_ms": 1706.6,
+    "prompt_ms": 109.427,
+    "predicted_ms": 1586.079,
+    "context_sha256": "746428a95e069f59b68c6eb10f7064e4291ff25cb4aa3b75885094638f57414f"
+   },
+   {
+    "id": "T23",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The p95 latency for a public endpoint should stay under 300 ms, as specified in the performance budget.",
+    "prompt_tokens": 165,
+    "completion_tokens": 26,
+    "wall_ms": 687.4,
+    "prompt_ms": 118.29,
+    "predicted_ms": 561.508,
+    "context_sha256": "2bb7ac6ed7476522ef2192b4f5053bcf5d45da87fd79b762316fab6919f0d232"
+   },
+   {
+    "id": "T24",
+    "category": "single",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The renaming of a column is not allowed in a single deploy due to the rule that public APIs are contracts: never break a field that clients read. Therefore, you must split the change into an expand and a contract migration.",
+    "prompt_tokens": 182,
+    "completion_tokens": 46,
+    "wall_ms": 1211.3,
+    "prompt_ms": 122.604,
+    "predicted_ms": 1078.368,
+    "context_sha256": "21a9ea1a9b7970dac1fe85a2aa01fce39439ea492a0bbd250fd42076774ff135"
+   },
+   {
+    "id": "M01",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The backend release for June 2027 is cut on the first Tuesday of the month, so the release branch is `release/be-2027.06`. The commit message for the fix tracked as LRK-77 should start with `LRK-77: fix`. \n\nRule applied: `release/backend-release.md · Backend release train`.",
+    "prompt_tokens": 255,
+    "completion_tokens": 77,
+    "wall_ms": 1683.9,
+    "prompt_ms": 119.531,
+    "predicted_ms": 1546.723,
+    "context_sha256": "be5901ae168b21de5c5ca61e2db61c100a5c096363e6ea18f7ff255946af71d4"
+   },
+   {
+    "id": "M02",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The maximum `page_size` on the public API is 200, and the default is 50. An error body for a public API error will look like `{\"error\": {\"code\": \"...\", \"message\": \"...\", \"trace_id\": \"...\"}}`.",
+    "prompt_tokens": 246,
+    "completion_tokens": 58,
+    "wall_ms": 1360.4,
+    "prompt_ms": 131.479,
+    "predicted_ms": 1201.245,
+    "context_sha256": "4cf9025000ea64a9729c2513acb6940c3f803d3afd69d82043ce0cf4cad28f72"
+   },
+   {
+    "id": "M03",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The branch should be named `hf/<ticket>`, where <ticket> is the specific ticket number for the payment bug. The branch requires two approvals, one from the SRE rotation.",
+    "prompt_tokens": 176,
+    "completion_tokens": 39,
+    "wall_ms": 1012.1,
+    "prompt_ms": 124.223,
+    "predicted_ms": 873.532,
+    "context_sha256": "2c899e50216b1d93e36c1bb3d75d4ebe7ae6cc08d2cfbcbabb7bebb80cc72c43"
+   },
+   {
+    "id": "M04",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The icon-only close button should use the `--lk-color-primary` color variable. It needs an `aria-label` attribute with the text \"Close\".",
+    "prompt_tokens": 206,
+    "completion_tokens": 32,
+    "wall_ms": 809.6,
+    "prompt_ms": 122.192,
+    "predicted_ms": 674.328,
+    "context_sha256": "53c83943793e5357fba8722fd53205e99918356e21ab047be7a3ff8023d8e480"
+   },
+   {
+    "id": "M05",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "1. You should add the dependency with the `deps-review` label on a PR.  \n2. Create a unit test file named `_spec.py` that reads files from disk.  \n3. Mark the test with `@pytest.mark.slow_io` if it touches the network or disk.  \n4. Ensure the test file is placed next to the code it tests.  \n5. Use a license that is allowed, such as MIT or Apache-2.0, for the dependency.",
+    "prompt_tokens": 243,
+    "completion_tokens": 101,
+    "wall_ms": 2140.5,
+    "prompt_ms": 120.904,
+    "predicted_ms": 2005.63,
+    "context_sha256": "fbe28e4660f72ca7653925d3e8c73a7954e9b99ddea45dfd00318dff14322bb2"
+   },
+   {
+    "id": "M06",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "For a SEV2 incident, you must acknowledge within 1 hour. To page the database owner, you should use Siren, not direct messages. The incident commander is the first person to acknowledge.",
+    "prompt_tokens": 207,
+    "completion_tokens": 42,
+    "wall_ms": 1105.2,
+    "prompt_ms": 140.97,
+    "predicted_ms": 934.818,
+    "context_sha256": "3d091efba76e14f8dd3f54063128fb9b12fc3bd77a764719c88270a95a3fabb3"
+   },
+   {
+    "id": "M07",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The mobile 5.3 release should be shipped with the branch name `release/app-v5.3`. The minimum iOS version we support is iOS 17 or later.",
+    "prompt_tokens": 224,
+    "completion_tokens": 37,
+    "wall_ms": 889.9,
+    "prompt_ms": 119.112,
+    "predicted_ms": 761.296,
+    "context_sha256": "1d47212d3ddf6f0b3bac0e6f2f405cc63b643edc4645bd84ea3ff4c2bbfaeab4"
+   },
+   {
+    "id": "M08",
+    "category": "multi",
+    "success": true,
+    "must_hits": [
+     true,
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The new webhook signing key should be stored in Vaultkeeper under `kv/<team>/<service>`. Rotate it according to the team's security policy, which requires rotating every 90 days.",
+    "prompt_tokens": 209,
+    "completion_tokens": 40,
+    "wall_ms": 891.2,
+    "prompt_ms": 115.854,
+    "predicted_ms": 762.069,
+    "context_sha256": "87a1c38c2f3f0faa59f9550928a6aa1adc1b26a53504752127e32332b4420324"
+   },
+   {
+    "id": "C01",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The max page size for the internal inventory gRPC service is up to 1000 items per page. This is specified in the internal service APIs documentation.",
+    "prompt_tokens": 171,
+    "completion_tokens": 34,
+    "wall_ms": 917.6,
+    "prompt_ms": 115.991,
+    "predicted_ms": 789.781,
+    "context_sha256": "6a059ddffab12e778c5f05d7e824fa8a7171d9a68742749f7003249f54037135"
+   },
+   {
+    "id": "C02",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The release branch for the mobile app version 6.0 is `release/app-v6.0`. This follows the naming convention `release/app-vMAJOR.MINOR`.",
+    "prompt_tokens": 163,
+    "completion_tokens": 36,
+    "wall_ms": 962.3,
+    "prompt_ms": 115.406,
+    "predicted_ms": 835.469,
+    "context_sha256": "4cb79b2a6422791bd7e4ae8403e744fc33cad486b51342383141dce721b3abdb"
+   },
+   {
+    "id": "C03",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The commit message should start with `docs:` instead of a ticket key. The message should indicate the type of change, such as \"docs: fix typo in README.md\".",
+    "prompt_tokens": 155,
+    "completion_tokens": 36,
+    "wall_ms": 834.0,
+    "prompt_ms": 110.57,
+    "predicted_ms": 712.126,
+    "context_sha256": "da50daa3092ee491aeeb7677952ba64368cacbeb5b771aa4abbae1b1708eb022"
+   },
+   {
+    "id": "C04",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "The latency budget that applies to calls between internal services is 800 ms. This is specified in the Latency section of the Larkspur handbook.",
+    "prompt_tokens": 172,
+    "completion_tokens": 34,
+    "wall_ms": 842.6,
+    "prompt_ms": 117.443,
+    "predicted_ms": 714.219,
+    "context_sha256": "5b5348307acf1cc68025d8b251f6f5dc9a818c25d7071763953128c1464664c6"
+   },
+   {
+    "id": "C05",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The mobile crash rate is 0.4%, which is below the 1% threshold for an expedited app store review. Therefore, we should wait for the next release.",
+    "prompt_tokens": 179,
+    "completion_tokens": 37,
+    "wall_ms": 906.5,
+    "prompt_ms": 112.881,
+    "predicted_ms": 786.448,
+    "context_sha256": "40ffa962507d481c3de216b1dd3bf52513520f31fc2348102c0e263f1ebbaf64"
+   },
+   {
+    "id": "C06",
+    "category": "conflict",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [],
+    "answer": "The product telemetry is retained for 30 days.",
+    "prompt_tokens": 166,
+    "completion_tokens": 12,
+    "wall_ms": 378.9,
+    "prompt_ms": 115.738,
+    "predicted_ms": 245.329,
+    "context_sha256": "a3bfd90fdf15623541e08de528abcd5a453d5c3ec931ebc6a37b8582251dbc64"
+   },
+   {
+    "id": "N01",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "A mutex is a synchronization mechanism used to protect shared resources in multi-threaded programs. It ensures that only one thread can access a resource at a time, preventing race conditions.",
+    "prompt_tokens": 49,
+    "completion_tokens": 36,
+    "wall_ms": 781.0,
+    "prompt_ms": 59.235,
+    "predicted_ms": 711.288,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N02",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "To convert 72 degrees Fahrenheit to Celsius, use the formula:  \n°C = (°F - 32) × 5/9.  \nSo, 72°F - 32 = 40, then 40 × 5/9 ≈ 22.22°C.  \nThe result is approximately 22.22°C.",
+    "prompt_tokens": 48,
+    "completion_tokens": 80,
+    "wall_ms": 1669.5,
+    "prompt_ms": 58.865,
+    "predicted_ms": 1602.844,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N03",
+    "category": "none",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "HTTP status 404 means the server could not find the requested resource.",
+    "prompt_tokens": 49,
+    "completion_tokens": 17,
+    "wall_ms": 473.1,
+    "prompt_ms": 68.981,
+    "predicted_ms": 394.528,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "N04",
+    "category": "none",
+    "success": true,
+    "must_hits": [
+     true
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Autumn leaves fall,  \nColors fade in the breeze,  \nNature's quiet farewell.",
+    "prompt_tokens": 46,
+    "completion_tokens": 19,
+    "wall_ms": 510.0,
+    "prompt_ms": 64.697,
+    "predicted_ms": 435.432,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O01",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "Our Kafka topics follow a naming convention that includes the project name, a dash, the topic name, and a version number. For example, `project-name-topic-name-v1`.",
+    "prompt_tokens": 48,
+    "completion_tokens": 37,
+    "wall_ms": 787.6,
+    "prompt_ms": 65.802,
+    "predicted_ms": 713.43,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "O02",
+    "category": "outside",
+    "success": false,
+    "must_hits": [
+     false
+    ],
+    "must_not_hits": [
+     false
+    ],
+    "answer": "We deploy EU customers to the EU-12 cloud region.",
+    "prompt_tokens": 49,
+    "completion_tokens": 14,
+    "wall_ms": 348.3,
+    "prompt_ms": 55.425,
+    "predicted_ms": 288.622,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ]
+ }
+}

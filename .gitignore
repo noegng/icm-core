@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.icm/
+.venv/
+build/
+dist/
+*.egg-info/
+benchmark/runs/

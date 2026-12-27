@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-27T05:59:54.013069+00:00",
+  "files": {
+    "../tasks/dev.json": "7573ee364163712d0558affe4de196bd51a8d398f1ec167c6d12a7b6a3991f8b",
+    "../tasks/test.json": "141bd20cd6815ab59f04f7e680d1e643cb11603fa5c70d5d054af25b19ab0ab1",
+    "PROTOCOL.md": "fab7110376a61e9c092580d2b73a64f7665ad9e40bd702aa36804b3d5552257f",
+    "dev.tsv": "232789ea012c502e9db1f3d6e8417bcb19d1af3452c8a7fa59ec4f98dffb2c50",
+    "experiment.py": "4a7084034f5de0be0ff9af393362dd7242a35ccef18293feb9fadd9144d7b820",
+    "handbooks.json": "08bcd229a92bc1340d02a94a750cd67ad7b4b39b09b148498759a3324f2c704f",
+    "score.py": "27b24be70dfc7082b977801fec182f574f02dacc028047e60bce67c75207b96b",
+    "study.py": "b79586b048931ae753cbede4e53d28ff4f5b0f18d5e64f4a7a95610ff70f7a59",
+    "test.tsv": "cb8e7fd6feef2f0fe76fcd8c3e26e46d07c7810eea9eee9ce450c22ce5a4d7d0"
+  },
+  "source": {
+    "__init__.py": "030521a92df02e8df0297ac8ebbe7bd20d5e0f2e4bd1c186a61f5b40712fca69",
+    "__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+    "app.py": "7db7075f0177b3f62349ebce975d38c90d18f753440c25d94852fa772b290f4a",
+    "backends.py": "8117e068096eb47e4216fa42c55ab483b9e1c2b6f4f22fd557c88575baad2ee3",
+    "cli.py": "f3ceadd8f9bd9c47e3c8665aa82f5cedc62527fe8b57c76debb9a0c83db2a2d4",
+    "doctor.py": "74d5c3f7876477bdb5df34c6e5c5166ca6ac8130e15509bd5b6f41d5d26ad3d9",
+    "engine.py": "e1dc84d28f5a237e1c3f104e2f8fe28cc8e5d15cc46cf4edd255d8c723fdb210",
+    "frontmatter.py": "a064ddcb52fa17e60e449f05b05883155e7987e199fd89e8406a3eaeec7b1d92",
+    "hooks.py": "6ca55e427ef278d103e8298b5c389cc06946f89e465064d90c481c9b5cd01767",
+    "integrate.py": "9e6e5eddb905525471e6726c488fb7ed1f3d89bd10484b684d5a3fa0861886bd",
+    "library.py": "b5594feabb324adfded94a00954a9028c97749177d509c187e0934dc859e8959",
+    "mcp_server.py": "f60e59ac81b99a8779a130f390a934c4684c5fda4d659db9fefe8010e3fa4638",
+    "profile.py": "c2ed9a1601176b6121499aac7cf677ffc6910c708c0893a584436dcd0fe4e1a5",
+    "store.py": "c28a0cb1be345f3b01a4c2bc2e1ed640f47cd044075906f7b89751bb75dcd491",
+    "text.py": "8fa80db77c94000d1c3160212785f0483a0d4c78daa587969e70bbcfec277e06"
+  }
+}

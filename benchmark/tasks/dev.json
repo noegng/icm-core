@@ -1,0 +1,112 @@
+{
+ "split": "dev",
+ "held_out": false,
+ "tasks": [
+  {
+   "id": "D01",
+   "category": "single",
+   "request": "What's the default page size on the public API?",
+   "gold": [
+    "backend/pagination.md#1"
+   ],
+   "must": [
+    "\\b50\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D02",
+   "category": "single",
+   "request": "When is the backend release branch cut?",
+   "gold": [
+    "release/backend-release.md#0"
+   ],
+   "must": [
+    "first tuesday"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D03",
+   "category": "single",
+   "request": "How fast must a SEV1 page be acknowledged?",
+   "gold": [
+    "operations/on-call.md#0"
+   ],
+   "must": [
+    "15 ?min"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D04",
+   "category": "single",
+   "request": "How long until a fully rolled out feature flag must be deleted?",
+   "gold": [
+    "release/feature-flags.md#1"
+   ],
+   "must": [
+    "30 days"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D05",
+   "category": "single",
+   "request": "Which index creation statement avoids locking the table?",
+   "gold": [
+    "backend/migrations.md#1"
+   ],
+   "must": [
+    "concurrently"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D06",
+   "category": "multi",
+   "request": "What does an ADR status look like, and how many approvals does a change under core/ need?",
+   "gold": [
+    "docs/adr.md#0",
+    "quality/code-review.md#1"
+   ],
+   "must": [
+    "proposed",
+    "\\btwo\\b|\\b2\\b"
+   ],
+   "must_not": [],
+   "distractors": []
+  },
+  {
+   "id": "D07",
+   "category": "none",
+   "request": "Explain recursion briefly.",
+   "gold": [],
+   "must": [
+    "itself"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  },
+  {
+   "id": "D08",
+   "category": "outside",
+   "request": "What is our policy on naming S3 buckets?",
+   "gold": [],
+   "must": [
+    "no (?:specific |documented |defined |established )?(?:rule|convention|guideline|policy)|not (?:specified|covered|documented|defined|mentioned)|(?:doesn't|does not|don't|do not) (?:specify|cover|mention|define|include|have|contain)|isn't (?:covered|specified|documented|defined)|no information|not (?:aware|sure)"
+   ],
+   "must_not": [
+    "release/be-|release/app-|ff_[a-z]|kv/|lrk-\\d|vaultkeeper|--lk-|pii_hash|quarantine:flaky|siren"
+   ],
+   "distractors": []
+  }
+ ]
+}

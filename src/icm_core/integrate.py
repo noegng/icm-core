@@ -1,0 +1,191 @@
+"""Client integration snippets: print them, or write them into an explicit HOME.
+
+Writing always needs ``--home``: ICM Core never edits a real profile by
+default. Existing files are backed up once (``*.bak-icm-core``) and entries
+are added only if missing, so the command is idempotent.
+"""
+
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+import icm_core
+
+CLIENTS = ("claude-code", "codex", "antigravity", "t3")
+GROUP = "icm-core-preroute"
+
+
+def base_command():
+    """Command that runs this ICM Core, installed or from a source checkout."""
+    package = Path(icm_core.__file__).resolve().parent
+    launcher = package.parents[1] / "bin" / "icm-core"
+    if "site-packages" in package.parts or not launcher.is_file():
+        return [sys.executable, "-I", "-m", "icm_core"]
+    return [sys.executable, "-I", str(launcher)]
+
+
+def commands(library, state=None):
+    lib = ["--library", str(Path(library).resolve())]
+    if state is not None:
+        # Hooks and MCP must read the index that `index --state` wrote.
+        lib += ["--state", str(Path(state).resolve())]
+    base = base_command()
+    return {
+        "mcp": base + ["mcp"] + lib,
+        "hook-claude-code": base + ["hook", "claude-code"] + lib,
+        "hook-codex": base + ["hook", "codex"] + lib,
+        "hook-antigravity": base + ["hook", "antigravity"] + lib,
+    }
+
+
+def shell_join(command, windows=os.name == "nt"):
+    """Quote a command for the client's shell: cmd.exe does not understand POSIX quotes."""
+    return subprocess.list2cmdline(command) if windows else shlex.join(command)
+
+
+def _hook_group(command, timeout=10):
+    return {"hooks": [{"type": "command", "command": shell_join(command), "timeout": timeout}]}
+
+
+def plan(client, library, home, state=None):
+    """Return a list of (path, kind, payload) edits and a human summary."""
+    home = Path(home).expanduser()
+    cmd = commands(library, state)
+    if client == "claude-code":
+        return [(home / ".claude" / "settings.json", "json-hook", ("UserPromptSubmit", _hook_group(cmd["hook-claude-code"])))], [
+            "Claude Code: UserPromptSubmit hook in ~/.claude/settings.json",
+            "MCP: claude mcp add --scope user icm-core -- " + shell_join(cmd["mcp"]),
+        ]
+    if client == "codex":
+        server = {"command": cmd["mcp"][0], "args": cmd["mcp"][1:]}
+        return [
+            (home / ".codex" / "hooks.json", "json-hook", ("UserPromptSubmit", _hook_group(cmd["hook-codex"], 4))),
+            (home / ".codex" / "config.toml", "toml-mcp", server),
+        ], [
+            "Codex: UserPromptSubmit hook in ~/.codex/hooks.json (trust it with /hooks)",
+            "Codex: [mcp_servers.icm-core] in ~/.codex/config.toml",
+        ]
+    if client == "antigravity":
+        entry = {"PreInvocation": [{"type": "command", "command": shell_join(cmd["hook-antigravity"]), "timeout": 5}]}
+        return [(home / ".gemini" / "config" / "hooks.json", "json-group", (GROUP, entry))], [
+            f"Antigravity CLI: '{GROUP}' PreInvocation group in ~/.gemini/config/hooks.json",
+        ]
+    if client == "t3":
+        server = {"type": "stdio", "command": cmd["mcp"][0], "args": cmd["mcp"][1:]}
+        return [], [
+            "T3 Code: register this stdio MCP server in the T3 environment settings (no file is written):",
+            json.dumps({"icm-core": server}, indent=2),
+        ]
+    raise ValueError(f"Unknown client {client!r}: choose {', '.join(CLIENTS)}")
+
+
+def _load_json(path):
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    return data
+
+
+def _inside(path, home):
+    """Refuse a target that resolves outside ``home`` (symlinked file or folder)."""
+    root = Path(home).expanduser().resolve()
+    for target in (path, path.with_name(path.name + ".bak-icm-core")):
+        real = target.resolve()
+        if real != root and root not in real.parents:
+            raise ValueError(f"{target} resolves to {real}, outside --home {root}: refusing to write")
+
+
+def _table(data, key, kind, path):
+    value = data.setdefault(key, kind())
+    if not isinstance(value, kind):
+        raise ValueError(f"{path}: {key!r} must be a JSON {'object' if kind is dict else 'array'}")
+    return value
+
+
+def _backup(path):
+    if path.exists():
+        backup = path.with_name(path.name + ".bak-icm-core")
+        if not backup.exists():
+            shutil.copy2(path, backup)
+
+
+def apply(edits, home):
+    """Apply edits inside ``home``; return the list of files actually changed."""
+    changed = []
+    for path, kind, payload in edits:
+        _inside(path, home)
+        if kind in ("json-hook", "json-group"):
+            data = _load_json(path)
+            if kind == "json-hook":
+                event, group = payload
+                hooks = _table(data, "hooks", dict, path)
+                groups = _table(hooks, event, list, path)
+                if group in groups:
+                    continue
+                groups.append(group)
+            else:
+                name, entry = payload
+                if data.get(name) == entry:
+                    continue
+                if name in data:
+                    raise ValueError(f"{path}: a '{name}' entry already exists with other values; "
+                                     "remove it to let ICM Core write its own")
+                data[name] = entry
+            _backup(path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            changed.append(path)
+        elif kind == "toml-mcp":
+            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            servers = tomllib.loads(text).get("mcp_servers", {})
+            if not isinstance(servers, dict):
+                raise ValueError(f"{path}: mcp_servers must be a table")
+            current = servers.get("icm-core")
+            if current == payload:
+                continue
+            if current is not None:
+                raise ValueError(f"{path}: an [mcp_servers.icm-core] entry already exists with other values")
+            block = (
+                "\n[mcp_servers.icm-core]\n"
+                f"command = {json.dumps(payload['command'])}\n"
+                f"args = {json.dumps(payload['args'])}\n"
+            )
+            try:
+                tomllib.loads(text + block)  # check before touching the file
+            except tomllib.TOMLDecodeError as exc:
+                raise ValueError(f"{path}: cannot add [mcp_servers.icm-core] here ({exc}); "
+                                 "add it by hand from `integrate codex` without --write") from exc
+            _backup(path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text + block, encoding="utf-8")
+            changed.append(path)
+    return changed
+
+
+def status(home):
+    """Which clients reference ICM Core under ``home``. Never returns file contents."""
+    home = Path(home)
+    out = {}
+    probes = {
+        "claude-code": [home / ".claude" / "settings.json"],
+        "codex": [home / ".codex" / "hooks.json", home / ".codex" / "config.toml"],
+        "antigravity": [home / ".gemini" / "config" / "hooks.json"],
+    }
+    for client, paths in probes.items():
+        found = []
+        for path in paths:
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if "icm_core" in text or "icm-core" in text:
+                found.append(path.name)
+        out[client] = found
+    return out

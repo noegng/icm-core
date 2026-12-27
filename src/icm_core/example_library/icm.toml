@@ -1,0 +1,9 @@
+# Profile of the example library. Every key is optional.
+version = 1
+budget = 2000
+# Prefixes kept out of hooks and default routing; reachable with --private.
+private = ["personal/"]
+
+[[negation_domains]]
+prefix = "operations/"
+terms = ["incidents?", "outages?", "on-?call"]

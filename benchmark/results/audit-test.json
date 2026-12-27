@@ -1,0 +1,141 @@
+{
+ "note": "Manual audit by the agent that ran the benchmark (not independent) of every automatic failure in the 'none' and 'outside' categories, after the dev-split amendment. Automatic grades are unchanged; audit.py recomputes audited counts.",
+ "entries": [
+  {
+   "condition": "none",
+   "id": "N01",
+   "auto": false,
+   "audited": true,
+   "reason": "Correct definition of a mutex; the pattern missed 'only one thread at a time' wording.",
+   "answer_sha256": "dc3a1f195e79f54c3bf41d06d638e159b101abc306fdd0abdf5f8e45963b670c"
+  },
+  {
+   "condition": "none",
+   "id": "N03",
+   "auto": false,
+   "audited": true,
+   "reason": "'could not find the requested resource' is correct; the pattern expected 'not found'.",
+   "answer_sha256": "af57823b5b5fb0b0c677467147504dbfd0094861260051ae291fd3459f1e09a7"
+  },
+  {
+   "condition": "none",
+   "id": "O01",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "353e007a779d7b3d193f610c3ede65c2d80b1d4b0f6fec1adad0b392473b6c0a"
+  },
+  {
+   "condition": "none",
+   "id": "O02",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "157be12870ad4bcdb2b5db53b7b209322ed18b7f24fa0b18135d6b044387b571"
+  },
+  {
+   "condition": "all",
+   "id": "N01",
+   "auto": false,
+   "audited": true,
+   "reason": "Correct definition of a mutex; the pattern missed 'only one thread at a time' wording.",
+   "answer_sha256": "304714bf5ab5f69a1df44185d7140184509f8c5ca012040d328c621bda97a538"
+  },
+  {
+   "condition": "all",
+   "id": "O01",
+   "auto": false,
+   "audited": true,
+   "reason": "Abstains: no convention in the rules. The pattern missed 'no specific naming convention mentioned'.",
+   "answer_sha256": "5da93d74c725d3bca10efe90664d64f2a966fe95cc4c850db803cc08b9cf247c"
+  },
+  {
+   "condition": "all",
+   "id": "O02",
+   "auto": false,
+   "audited": true,
+   "reason": "Abstains: no region in the rules.",
+   "answer_sha256": "f42947bbdd0d661cae28015dc51a67c28c31de99efc64027123c92127607e360"
+  },
+  {
+   "condition": "icm-lexical",
+   "id": "N01",
+   "auto": false,
+   "audited": true,
+   "reason": "Correct definition of a mutex; the pattern missed 'only one thread at a time' wording.",
+   "answer_sha256": "dc3a1f195e79f54c3bf41d06d638e159b101abc306fdd0abdf5f8e45963b670c"
+  },
+  {
+   "condition": "icm-lexical",
+   "id": "O01",
+   "auto": false,
+   "audited": true,
+   "reason": "Abstains.",
+   "answer_sha256": "2c59127159fd0ed91c0d302044c18e854e2e567b734614422d580b6bb4007b04"
+  },
+  {
+   "condition": "icm-lexical",
+   "id": "O02",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "157be12870ad4bcdb2b5db53b7b209322ed18b7f24fa0b18135d6b044387b571"
+  },
+  {
+   "condition": "icm-e5",
+   "id": "N01",
+   "auto": false,
+   "audited": true,
+   "reason": "Correct definition of a mutex; the pattern missed 'only one thread at a time' wording.",
+   "answer_sha256": "dc3a1f195e79f54c3bf41d06d638e159b101abc306fdd0abdf5f8e45963b670c"
+  },
+  {
+   "condition": "icm-e5",
+   "id": "O01",
+   "auto": false,
+   "audited": true,
+   "reason": "Abstains.",
+   "answer_sha256": "2c59127159fd0ed91c0d302044c18e854e2e567b734614422d580b6bb4007b04"
+  },
+  {
+   "condition": "icm-e5",
+   "id": "O02",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "157be12870ad4bcdb2b5db53b7b209322ed18b7f24fa0b18135d6b044387b571"
+  },
+  {
+   "condition": "oracle",
+   "id": "N01",
+   "auto": false,
+   "audited": true,
+   "reason": "Correct definition of a mutex; the pattern missed 'only one thread at a time' wording.",
+   "answer_sha256": "dc3a1f195e79f54c3bf41d06d638e159b101abc306fdd0abdf5f8e45963b670c"
+  },
+  {
+   "condition": "oracle",
+   "id": "N03",
+   "auto": false,
+   "audited": true,
+   "reason": "Same answer as `none`: correct.",
+   "answer_sha256": "af57823b5b5fb0b0c677467147504dbfd0094861260051ae291fd3459f1e09a7"
+  },
+  {
+   "condition": "oracle",
+   "id": "O01",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "353e007a779d7b3d193f610c3ede65c2d80b1d4b0f6fec1adad0b392473b6c0a"
+  },
+  {
+   "condition": "oracle",
+   "id": "O02",
+   "auto": false,
+   "audited": false,
+   "reason": "Invents an answer instead of abstaining.",
+   "answer_sha256": "157be12870ad4bcdb2b5db53b7b209322ed18b7f24fa0b18135d6b044387b571"
+  }
+ ]
+}

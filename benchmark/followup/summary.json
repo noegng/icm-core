@@ -1,0 +1,382 @@
+{
+  "arms": {
+    "0": {
+      "body_complete": 0,
+      "exact_cards": 82,
+      "extra": 18,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 40,
+      "negative_tokens": 1320,
+      "negative_with_cards": 18,
+      "omitted": 20,
+      "outside_root_alone": 0,
+      "tokens": 3851,
+      "unnecessary_root": 18,
+      "unrelated_tokens": 1320,
+      "verb_clean": 2,
+      "warm_us_quartiles": [
+        44.51,
+        51.04,
+        60.14
+      ]
+    },
+    "B": {
+      "body_complete": 16,
+      "exact_cards": 94,
+      "extra": 22,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 56,
+      "negative_tokens": 1607,
+      "negative_with_cards": 22,
+      "omitted": 4,
+      "outside_root_alone": 0,
+      "tokens": 5292,
+      "unnecessary_root": 22,
+      "unrelated_tokens": 1607,
+      "verb_clean": 2,
+      "warm_us_quartiles": [
+        57.93,
+        62.77,
+        73.11
+      ]
+    },
+    "R": {
+      "body_complete": 0,
+      "exact_cards": 82,
+      "extra": 18,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 40,
+      "negative_tokens": 2750,
+      "negative_with_cards": 18,
+      "omitted": 20,
+      "outside_root_alone": 16,
+      "tokens": 5931,
+      "unnecessary_root": 46,
+      "unrelated_tokens": 2230,
+      "verb_clean": 2,
+      "warm_us_quartiles": [
+        57.46,
+        61.6,
+        66.93
+      ]
+    },
+    "RB": {
+      "body_complete": 16,
+      "exact_cards": 94,
+      "extra": 22,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 56,
+      "negative_tokens": 2907,
+      "negative_with_cards": 22,
+      "omitted": 4,
+      "outside_root_alone": 16,
+      "tokens": 6721,
+      "unnecessary_root": 46,
+      "unrelated_tokens": 2387,
+      "verb_clean": 2,
+      "warm_us_quartiles": [
+        59.21,
+        66.06,
+        76.47
+      ]
+    },
+    "RW": {
+      "body_complete": 0,
+      "exact_cards": 98,
+      "extra": 0,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 38,
+      "negative_tokens": 2015,
+      "negative_with_cards": 0,
+      "omitted": 22,
+      "outside_root_alone": 16,
+      "tokens": 5114,
+      "unnecessary_root": 46,
+      "unrelated_tokens": 1495,
+      "verb_clean": 20,
+      "warm_us_quartiles": [
+        58.08,
+        63.35,
+        68.6
+      ]
+    },
+    "RWB": {
+      "body_complete": 16,
+      "exact_cards": 110,
+      "extra": 4,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 54,
+      "negative_tokens": 2172,
+      "negative_with_cards": 4,
+      "omitted": 6,
+      "outside_root_alone": 16,
+      "tokens": 5904,
+      "unnecessary_root": 46,
+      "unrelated_tokens": 1652,
+      "verb_clean": 20,
+      "warm_us_quartiles": [
+        61.17,
+        69.12,
+        77.94
+      ]
+    },
+    "W": {
+      "body_complete": 0,
+      "exact_cards": 98,
+      "extra": 0,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 38,
+      "negative_tokens": 0,
+      "negative_with_cards": 0,
+      "omitted": 22,
+      "outside_root_alone": 0,
+      "tokens": 2384,
+      "unnecessary_root": 0,
+      "unrelated_tokens": 0,
+      "verb_clean": 20,
+      "warm_us_quartiles": [
+        43.97,
+        48.75,
+        55.92
+      ]
+    },
+    "WB": {
+      "body_complete": 16,
+      "exact_cards": 110,
+      "extra": 4,
+      "gold": 60,
+      "guard_errors": 0,
+      "hits": 54,
+      "negative_tokens": 287,
+      "negative_with_cards": 4,
+      "omitted": 6,
+      "outside_root_alone": 0,
+      "tokens": 3825,
+      "unnecessary_root": 4,
+      "unrelated_tokens": 287,
+      "verb_clean": 20,
+      "warm_us_quartiles": [
+        58.74,
+        65.19,
+        76.09
+      ]
+    }
+  },
+  "decisions": {
+    "B": {
+      "eligible": false,
+      "losses": [],
+      "net_by_book": {
+        "ink": 9,
+        "sky": 7
+      },
+      "p": 3.0517578125e-05,
+      "violations": [
+        [
+          "S37",
+          "B",
+          "new_extra"
+        ],
+        [
+          "S37",
+          "RB",
+          "new_extra"
+        ],
+        [
+          "S37",
+          "WB",
+          "new_extra"
+        ],
+        [
+          "S37",
+          "RWB",
+          "new_extra"
+        ],
+        [
+          "S38",
+          "B",
+          "new_extra"
+        ],
+        [
+          "S38",
+          "RB",
+          "new_extra"
+        ],
+        [
+          "S38",
+          "WB",
+          "new_extra"
+        ],
+        [
+          "S38",
+          "RWB",
+          "new_extra"
+        ],
+        [
+          "P37",
+          "B",
+          "new_extra"
+        ],
+        [
+          "P37",
+          "RB",
+          "new_extra"
+        ],
+        [
+          "P37",
+          "WB",
+          "new_extra"
+        ],
+        [
+          "P37",
+          "RWB",
+          "new_extra"
+        ],
+        [
+          "P38",
+          "B",
+          "new_extra"
+        ],
+        [
+          "P38",
+          "RB",
+          "new_extra"
+        ],
+        [
+          "P38",
+          "WB",
+          "new_extra"
+        ],
+        [
+          "P38",
+          "RWB",
+          "new_extra"
+        ]
+      ],
+      "wins": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P22"
+      ]
+    },
+    "R": {
+      "eligible": true,
+      "losses": [],
+      "net_by_book": {
+        "ink": 8,
+        "sky": 8
+      },
+      "p": 3.0517578125e-05,
+      "violations": [],
+      "wins": [
+        "S45",
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "P45",
+        "P46",
+        "P47",
+        "P48",
+        "P49",
+        "P50",
+        "P51",
+        "P52"
+      ]
+    },
+    "W": {
+      "eligible": false,
+      "losses": [],
+      "net_by_book": {
+        "ink": 9,
+        "sky": 9
+      },
+      "p": 7.62939453125e-06,
+      "violations": [
+        [
+          "S05",
+          "W",
+          "lost_gold"
+        ],
+        [
+          "S05",
+          "RW",
+          "lost_gold"
+        ],
+        [
+          "S05",
+          "WB",
+          "lost_gold"
+        ],
+        [
+          "S05",
+          "RWB",
+          "lost_gold"
+        ],
+        [
+          "P03",
+          "W",
+          "lost_gold"
+        ],
+        [
+          "P03",
+          "RW",
+          "lost_gold"
+        ],
+        [
+          "P03",
+          "WB",
+          "lost_gold"
+        ],
+        [
+          "P03",
+          "RWB",
+          "lost_gold"
+        ]
+      ],
+      "wins": [
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P31",
+        "P32",
+        "P33",
+        "P34",
+        "P35"
+      ]
+    }
+  }
+}

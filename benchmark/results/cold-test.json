@@ -1,0 +1,818 @@
+{
+ "split": "test",
+ "created_utc": "2026-12-26T23:53:07+00:00",
+ "python": "3.12.15",
+ "machine": "arm64",
+ "conditions": {
+  "icm-lexical": {
+   "route_ms_median": 38.8,
+   "process_ms_median": 71.8,
+   "rows": [
+    {
+     "id": "T01",
+     "route_ms": 46.7,
+     "process_ms": 80.5,
+     "selected": [
+      "release/backend-release.md#0",
+      "release/backend-release.md#1",
+      "release/mobile-release.md#0",
+      "release/hotfix.md#0"
+     ]
+    },
+    {
+     "id": "T02",
+     "route_ms": 34.0,
+     "process_ms": 64.4,
+     "selected": [
+      "backend/pagination.md#1",
+      "backend/pagination.md#0"
+     ]
+    },
+    {
+     "id": "T03",
+     "route_ms": 35.6,
+     "process_ms": 68.9,
+     "selected": [
+      "backend/api-errors.md#0",
+      "backend/api-errors.md#1"
+     ]
+    },
+    {
+     "id": "T04",
+     "route_ms": 37.9,
+     "process_ms": 74.2,
+     "selected": [
+      "quality/code-review.md#1",
+      "quality/code-review.md#0"
+     ]
+    },
+    {
+     "id": "T05",
+     "route_ms": 49.7,
+     "process_ms": 84.6,
+     "selected": [
+      "release/feature-flags.md#0",
+      "release/feature-flags.md#1"
+     ]
+    },
+    {
+     "id": "T06",
+     "route_ms": 44.1,
+     "process_ms": 87.4,
+     "selected": [
+      "quality/testing.md#1",
+      "quality/testing.md#0"
+     ]
+    },
+    {
+     "id": "T07",
+     "route_ms": 73.0,
+     "process_ms": 103.8,
+     "selected": [
+      "quality/flaky.md#0",
+      "operations/data-retention.md#0",
+      "quality/testing.md#1",
+      "quality/testing.md#0"
+     ]
+    },
+    {
+     "id": "T08",
+     "route_ms": 33.7,
+     "process_ms": 64.5,
+     "selected": [
+      "quality/code-review.md#0",
+      "quality/code-review.md#1"
+     ]
+    },
+    {
+     "id": "T09",
+     "route_ms": 38.8,
+     "process_ms": 70.9,
+     "selected": [
+      "quality/commits.md#1",
+      "quality/commits.md#0",
+      "security/secrets.md#0",
+      "security/secrets.md#1",
+      "backend/pagination.md#0",
+      "backend/pagination.md#1",
+      "backend/performance.md#0",
+      "backend/rate-limits.md#0",
+      "backend/api-errors.md#0",
+      "backend/api-errors.md#1"
+     ]
+    },
+    {
+     "id": "T10",
+     "route_ms": 40.3,
+     "process_ms": 87.4,
+     "selected": [
+      "security/secrets.md#0",
+      "security/secrets.md#1",
+      "backend/internal-apis.md#0",
+      "backend/internal-apis.md#1"
+     ]
+    },
+    {
+     "id": "T11",
+     "route_ms": 35.2,
+     "process_ms": 66.5,
+     "selected": [
+      "security/dependencies.md#0"
+     ]
+    },
+    {
+     "id": "T12",
+     "route_ms": 37.1,
+     "process_ms": 69.1,
+     "selected": [
+      "backend/logging.md#0",
+      "operations/on-call.md#0",
+      "backend/logging.md#1",
+      "operations/on-call.md#1",
+      "operations/data-retention.md#0"
+     ]
+    },
+    {
+     "id": "T13",
+     "route_ms": 41.8,
+     "process_ms": 76.7,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "T14",
+     "route_ms": 33.6,
+     "process_ms": 64.6,
+     "selected": [
+      "operations/data-retention.md#0"
+     ]
+    },
+    {
+     "id": "T15",
+     "route_ms": 33.9,
+     "process_ms": 66.3,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "T16",
+     "route_ms": 37.5,
+     "process_ms": 71.3,
+     "selected": [
+      "frontend/accessibility.md#0",
+      "backend/api-errors.md#0"
+     ]
+    },
+    {
+     "id": "T17",
+     "route_ms": 56.4,
+     "process_ms": 88.1,
+     "selected": [
+      "frontend/i18n.md#0"
+     ]
+    },
+    {
+     "id": "T18",
+     "route_ms": 121.6,
+     "process_ms": 186.7,
+     "selected": [
+      "frontend/browser-support.md#0"
+     ]
+    },
+    {
+     "id": "T19",
+     "route_ms": 39.4,
+     "process_ms": 73.3,
+     "selected": [
+      "mobile/platform-support.md#0",
+      "release/mobile-release.md#0",
+      "release/mobile-release.md#1"
+     ]
+    },
+    {
+     "id": "T20",
+     "route_ms": 38.8,
+     "process_ms": 69.9,
+     "selected": [
+      "docs/adr.md#0"
+     ]
+    },
+    {
+     "id": "T21",
+     "route_ms": 38.8,
+     "process_ms": 71.7,
+     "selected": [
+      "backend/api-errors.md#1",
+      "backend/api-errors.md#0",
+      "ml/evaluation.md#0",
+      "ml/evaluation.md#1"
+     ]
+    },
+    {
+     "id": "T22",
+     "route_ms": 39.1,
+     "process_ms": 72.3,
+     "selected": [
+      "backend/logging.md#0",
+      "backend/logging.md#1"
+     ]
+    },
+    {
+     "id": "T23",
+     "route_ms": 40.1,
+     "process_ms": 81.9,
+     "selected": [
+      "backend/performance.md#0",
+      "backend/performance.md#1"
+     ]
+    },
+    {
+     "id": "T24",
+     "route_ms": 35.0,
+     "process_ms": 66.5,
+     "selected": [
+      "backend/migrations.md#0",
+      "backend/migrations.md#1",
+      "release/feature-flags.md#1",
+      "release/feature-flags.md#0"
+     ]
+    },
+    {
+     "id": "M01",
+     "route_ms": 38.3,
+     "process_ms": 70.3,
+     "selected": [
+      "release/backend-release.md#0",
+      "quality/commits.md#0",
+      "release/backend-release.md#1",
+      "quality/commits.md#1"
+     ]
+    },
+    {
+     "id": "M02",
+     "route_ms": 52.3,
+     "process_ms": 103.1,
+     "selected": [
+      "backend/pagination.md#1",
+      "backend/api-errors.md#0",
+      "backend/pagination.md#0"
+     ]
+    },
+    {
+     "id": "M03",
+     "route_ms": 38.9,
+     "process_ms": 100.3,
+     "selected": [
+      "release/backend-release.md#1",
+      "release/backend-release.md#0",
+      "release/mobile-release.md#0",
+      "release/hotfix.md#0"
+     ]
+    },
+    {
+     "id": "M04",
+     "route_ms": 37.8,
+     "process_ms": 94.4,
+     "selected": [
+      "frontend/design-tokens.md#0",
+      "frontend/accessibility.md#0",
+      "frontend/design-tokens.md#1"
+     ]
+    },
+    {
+     "id": "M05",
+     "route_ms": 34.4,
+     "process_ms": 65.8,
+     "selected": [
+      "security/dependencies.md#0",
+      "quality/testing.md#0"
+     ]
+    },
+    {
+     "id": "M06",
+     "route_ms": 35.5,
+     "process_ms": 68.3,
+     "selected": [
+      "operations/on-call.md#1",
+      "backend/migrations.md#1",
+      "operations/on-call.md#0",
+      "backend/migrations.md#0",
+      "operations/postmortem.md#0",
+      "backend/pagination.md#1",
+      "backend/pagination.md#0"
+     ]
+    },
+    {
+     "id": "M07",
+     "route_ms": 38.8,
+     "process_ms": 71.8,
+     "selected": [
+      "release/hotfix.md#1",
+      "mobile/platform-support.md#0",
+      "release/mobile-release.md#0",
+      "release/hotfix.md#0",
+      "release/mobile-release.md#1"
+     ]
+    },
+    {
+     "id": "M08",
+     "route_ms": 35.9,
+     "process_ms": 67.0,
+     "selected": [
+      "security/secrets.md#1",
+      "security/secrets.md#0"
+     ]
+    },
+    {
+     "id": "C01",
+     "route_ms": 34.0,
+     "process_ms": 64.7,
+     "selected": [
+      "backend/internal-apis.md#0",
+      "backend/internal-apis.md#1"
+     ]
+    },
+    {
+     "id": "C02",
+     "route_ms": 37.5,
+     "process_ms": 68.4,
+     "selected": [
+      "release/mobile-release.md#0",
+      "release/mobile-release.md#1",
+      "mobile/platform-support.md#0"
+     ]
+    },
+    {
+     "id": "C03",
+     "route_ms": 40.7,
+     "process_ms": 83.7,
+     "selected": [
+      "quality/commits.md#1"
+     ]
+    },
+    {
+     "id": "C04",
+     "route_ms": 35.4,
+     "process_ms": 66.0,
+     "selected": [
+      "backend/internal-apis.md#1",
+      "backend/performance.md#0",
+      "backend/performance.md#1"
+     ]
+    },
+    {
+     "id": "C05",
+     "route_ms": 38.9,
+     "process_ms": 72.0,
+     "selected": [
+      "release/mobile-release.md#1",
+      "quality/code-review.md#1",
+      "release/hotfix.md#1",
+      "quality/code-review.md#0",
+      "release/mobile-release.md#0",
+      "security/dependencies.md#0",
+      "security/secrets.md#0",
+      "operations/postmortem.md#0",
+      "security/secrets.md#1"
+     ]
+    },
+    {
+     "id": "C06",
+     "route_ms": 40.9,
+     "process_ms": 75.1,
+     "selected": [
+      "operations/data-retention.md#0"
+     ]
+    },
+    {
+     "id": "N01",
+     "route_ms": 36.4,
+     "process_ms": 68.0,
+     "selected": []
+    },
+    {
+     "id": "N02",
+     "route_ms": 33.2,
+     "process_ms": 73.8,
+     "selected": []
+    },
+    {
+     "id": "N03",
+     "route_ms": 40.3,
+     "process_ms": 82.0,
+     "selected": [
+      "backend/api-errors.md#1",
+      "backend/api-errors.md#0"
+     ]
+    },
+    {
+     "id": "N04",
+     "route_ms": 35.6,
+     "process_ms": 67.6,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "O01",
+     "route_ms": 38.7,
+     "process_ms": 71.3,
+     "selected": [
+      "release/feature-flags.md#0"
+     ]
+    },
+    {
+     "id": "O02",
+     "route_ms": 50.7,
+     "process_ms": 84.2,
+     "selected": []
+    }
+   ]
+  },
+  "icm-e5": {
+   "route_ms_median": 1053.5,
+   "process_ms_median": 1117.9,
+   "rows": [
+    {
+     "id": "T01",
+     "route_ms": 1746.3,
+     "process_ms": 1846.5,
+     "selected": [
+      "release/backend-release.md#0",
+      "release/mobile-release.md#0"
+     ]
+    },
+    {
+     "id": "T02",
+     "route_ms": 1452.4,
+     "process_ms": 1535.0,
+     "selected": [
+      "backend/pagination.md#1"
+     ]
+    },
+    {
+     "id": "T03",
+     "route_ms": 1887.1,
+     "process_ms": 1965.2,
+     "selected": [
+      "backend/api-errors.md#0",
+      "backend/api-errors.md#1"
+     ]
+    },
+    {
+     "id": "T04",
+     "route_ms": 1823.4,
+     "process_ms": 1958.8,
+     "selected": [
+      "quality/code-review.md#1",
+      "quality/code-review.md#0"
+     ]
+    },
+    {
+     "id": "T05",
+     "route_ms": 1910.8,
+     "process_ms": 1983.7,
+     "selected": [
+      "release/feature-flags.md#0"
+     ]
+    },
+    {
+     "id": "T06",
+     "route_ms": 1861.0,
+     "process_ms": 1949.7,
+     "selected": [
+      "quality/testing.md#0"
+     ]
+    },
+    {
+     "id": "T07",
+     "route_ms": 1153.1,
+     "process_ms": 1262.6,
+     "selected": [
+      "quality/flaky.md#0",
+      "operations/data-retention.md#0",
+      "quality/testing.md#0",
+      "quality/testing.md#1"
+     ]
+    },
+    {
+     "id": "T08",
+     "route_ms": 1063.0,
+     "process_ms": 1141.8,
+     "selected": [
+      "quality/code-review.md#0"
+     ]
+    },
+    {
+     "id": "T09",
+     "route_ms": 1407.4,
+     "process_ms": 1487.8,
+     "selected": [
+      "quality/commits.md#1",
+      "quality/commits.md#0"
+     ]
+    },
+    {
+     "id": "T10",
+     "route_ms": 1134.1,
+     "process_ms": 1212.6,
+     "selected": [
+      "security/secrets.md#0"
+     ]
+    },
+    {
+     "id": "T11",
+     "route_ms": 1128.8,
+     "process_ms": 1204.2,
+     "selected": [
+      "security/dependencies.md#0"
+     ]
+    },
+    {
+     "id": "T12",
+     "route_ms": 2234.5,
+     "process_ms": 2456.7,
+     "selected": [
+      "backend/logging.md#0",
+      "operations/on-call.md#0",
+      "backend/logging.md#1",
+      "operations/on-call.md#1"
+     ]
+    },
+    {
+     "id": "T13",
+     "route_ms": 3650.0,
+     "process_ms": 3787.4,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "T14",
+     "route_ms": 2484.1,
+     "process_ms": 2560.6,
+     "selected": [
+      "operations/data-retention.md#0"
+     ]
+    },
+    {
+     "id": "T15",
+     "route_ms": 1197.9,
+     "process_ms": 1286.4,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "T16",
+     "route_ms": 1073.9,
+     "process_ms": 1139.1,
+     "selected": [
+      "frontend/accessibility.md#0"
+     ]
+    },
+    {
+     "id": "T17",
+     "route_ms": 1004.1,
+     "process_ms": 1067.6,
+     "selected": [
+      "frontend/i18n.md#0"
+     ]
+    },
+    {
+     "id": "T18",
+     "route_ms": 1008.1,
+     "process_ms": 1068.8,
+     "selected": [
+      "frontend/browser-support.md#0"
+     ]
+    },
+    {
+     "id": "T19",
+     "route_ms": 1023.5,
+     "process_ms": 1090.2,
+     "selected": [
+      "mobile/platform-support.md#0"
+     ]
+    },
+    {
+     "id": "T20",
+     "route_ms": 1022.1,
+     "process_ms": 1087.7,
+     "selected": [
+      "docs/adr.md#0"
+     ]
+    },
+    {
+     "id": "T21",
+     "route_ms": 1006.4,
+     "process_ms": 1068.5,
+     "selected": [
+      "backend/api-errors.md#1",
+      "ml/evaluation.md#0",
+      "backend/api-errors.md#0",
+      "ml/evaluation.md#1"
+     ]
+    },
+    {
+     "id": "T22",
+     "route_ms": 1018.2,
+     "process_ms": 1081.3,
+     "selected": [
+      "backend/logging.md#0",
+      "backend/logging.md#1"
+     ]
+    },
+    {
+     "id": "T23",
+     "route_ms": 1002.5,
+     "process_ms": 1071.7,
+     "selected": [
+      "backend/performance.md#0"
+     ]
+    },
+    {
+     "id": "T24",
+     "route_ms": 1004.4,
+     "process_ms": 1068.4,
+     "selected": [
+      "backend/migrations.md#0"
+     ]
+    },
+    {
+     "id": "M01",
+     "route_ms": 1098.4,
+     "process_ms": 1164.6,
+     "selected": [
+      "release/backend-release.md#0",
+      "quality/commits.md#0"
+     ]
+    },
+    {
+     "id": "M02",
+     "route_ms": 1060.1,
+     "process_ms": 1123.8,
+     "selected": [
+      "backend/pagination.md#1",
+      "backend/api-errors.md#0"
+     ]
+    },
+    {
+     "id": "M03",
+     "route_ms": 1032.8,
+     "process_ms": 1096.3,
+     "selected": [
+      "release/hotfix.md#0",
+      "release/backend-release.md#0",
+      "release/mobile-release.md#0"
+     ]
+    },
+    {
+     "id": "M04",
+     "route_ms": 1008.5,
+     "process_ms": 1071.2,
+     "selected": [
+      "frontend/design-tokens.md#0",
+      "frontend/accessibility.md#0"
+     ]
+    },
+    {
+     "id": "M05",
+     "route_ms": 1018.7,
+     "process_ms": 1082.8,
+     "selected": [
+      "security/dependencies.md#0",
+      "quality/testing.md#0"
+     ]
+    },
+    {
+     "id": "M06",
+     "route_ms": 1046.1,
+     "process_ms": 1112.0,
+     "selected": [
+      "operations/on-call.md#0",
+      "backend/migrations.md#1",
+      "backend/migrations.md#0",
+      "backend/pagination.md#0",
+      "backend/pagination.md#1",
+      "operations/on-call.md#1"
+     ]
+    },
+    {
+     "id": "M07",
+     "route_ms": 1047.0,
+     "process_ms": 1109.7,
+     "selected": [
+      "release/hotfix.md#1",
+      "mobile/platform-support.md#0"
+     ]
+    },
+    {
+     "id": "M08",
+     "route_ms": 1029.6,
+     "process_ms": 1092.7,
+     "selected": [
+      "security/secrets.md#1",
+      "security/secrets.md#0"
+     ]
+    },
+    {
+     "id": "C01",
+     "route_ms": 1026.1,
+     "process_ms": 1093.8,
+     "selected": [
+      "backend/internal-apis.md#0",
+      "backend/internal-apis.md#1"
+     ]
+    },
+    {
+     "id": "C02",
+     "route_ms": 1068.9,
+     "process_ms": 1145.4,
+     "selected": [
+      "release/mobile-release.md#0"
+     ]
+    },
+    {
+     "id": "C03",
+     "route_ms": 1024.7,
+     "process_ms": 1094.3,
+     "selected": [
+      "quality/commits.md#1"
+     ]
+    },
+    {
+     "id": "C04",
+     "route_ms": 1041.9,
+     "process_ms": 1104.6,
+     "selected": [
+      "backend/internal-apis.md#1"
+     ]
+    },
+    {
+     "id": "C05",
+     "route_ms": 1010.4,
+     "process_ms": 1078.5,
+     "selected": [
+      "release/mobile-release.md#1",
+      "release/hotfix.md#1"
+     ]
+    },
+    {
+     "id": "C06",
+     "route_ms": 1024.0,
+     "process_ms": 1088.9,
+     "selected": [
+      "operations/data-retention.md#0"
+     ]
+    },
+    {
+     "id": "N01",
+     "route_ms": 1037.0,
+     "process_ms": 1103.3,
+     "selected": []
+    },
+    {
+     "id": "N02",
+     "route_ms": 1022.4,
+     "process_ms": 1088.7,
+     "selected": []
+    },
+    {
+     "id": "N03",
+     "route_ms": 1012.2,
+     "process_ms": 1079.9,
+     "selected": [
+      "backend/api-errors.md#1",
+      "backend/api-errors.md#0"
+     ]
+    },
+    {
+     "id": "N04",
+     "route_ms": 1109.6,
+     "process_ms": 1179.1,
+     "selected": [
+      "operations/postmortem.md#0"
+     ]
+    },
+    {
+     "id": "O01",
+     "route_ms": 1204.4,
+     "process_ms": 1275.5,
+     "selected": [
+      "release/feature-flags.md#0"
+     ]
+    },
+    {
+     "id": "O02",
+     "route_ms": 1087.1,
+     "process_ms": 1154.2,
+     "selected": []
+    }
+   ]
+  }
+ },
+ "not_run": {}
+}

@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    # Standard library only: no dependency is installed.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -I scripts/run_tests.py
+      - run: python scripts/check_hygiene.py
+      - run: python -I benchmark/bench.py verify
+      - run: python -I benchmark/followup/study.py verify
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv
+      - if: runner.os == 'Windows'
+        run: |
+          .venv\Scripts\python.exe -m pip install .
+          .venv\Scripts\python.exe -I scripts/check_install.py
+      - if: runner.os != 'Windows'
+        run: |
+          .venv/bin/python -m pip install .
+          .venv/bin/python -I scripts/check_install.py
+          export PATH="$PWD/.venv/bin:$PATH"
+          cd /tmp
+          icm-core init demo --example
+          icm-core --library demo index
+          icm-core --library demo route "How should I paginate this list endpoint?" | grep -q "next_cursor"
+          icm-core --library demo doctor
+
+  e5:
+    # Optional semantic backend: downloads the pinned model (network).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/icm-core
+          key: icm-core-e5-761b726-o200k
+      - run: pip install '.[e5,tokens]'
+      - run: icm-core setup-model
+      - shell: bash  # -o pipefail: a failing suite fails the step
+        run: |
+          python -I scripts/run_tests.py | tee /tmp/out.txt
+          grep -q "E5 suite run" /tmp/out.txt
+          grep -q "Core tests OK" /tmp/out.txt

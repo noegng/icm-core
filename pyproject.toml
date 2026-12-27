@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icm-core"
+version = "0.1.0.dev0"
+description = "Route only the rules an AI coding agent needs for the current request, locally."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["ai-agents", "coding-agents", "mcp", "context", "prompt", "claude-code", "codex"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Pinned versions, tested together. Optional: lexical routing needs none of them.
+e5 = ["numpy==2.5.5", "onnxruntime==1.32.0", "tokenizers==0.23.3"]
+tokens = ["tiktoken==0.14.0"]
+
+[project.urls]
+Homepage = "https://github.com/noegng/icm-core"
+Repository = "https://github.com/noegng/icm-core"
+Issues = "https://github.com/noegng/icm-core/issues"
+Changelog = "https://github.com/noegng/icm-core/blob/main/CHANGELOG.md"
+
+[project.scripts]
+icm-core = "icm_core.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+icm_core = ["example_library/icm.toml", "example_library/*.md", "example_library/**/*.md"]
