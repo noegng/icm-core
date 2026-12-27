@@ -19,8 +19,33 @@ PATTERNS = {
                         r"AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|hf_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{35})"),
     "assigned secret": re.compile(r"(?i)\b(?:api[_-]?key|secret|password|passwd|token)\b\s*[:=]\s*['\"][^'\"\s]{12,}['\"]"),
 }
+# PNG images are the one binary format admitted, and only when they hold pixels and
+# nothing else: no text, EXIF, ICC or timestamp chunk that could carry a name or a path.
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PNG_CHUNKS = {b"IHDR", b"PLTE", b"IDAT", b"IEND"}
+PNG_MAX_BYTES = 1_000_000
 ALLOW = {"home path": {"scripts/check_hygiene.py"}, "token": {"scripts/check_hygiene.py"},
          "private key": {"scripts/check_hygiene.py"}, "assigned secret": {"scripts/check_hygiene.py"}}
+
+
+def png_problem(data):
+    """Why this PNG is refused, or None if it only holds image data."""
+    if len(data) > PNG_MAX_BYTES:
+        return f"PNG over {PNG_MAX_BYTES} bytes"
+    if not data.startswith(PNG_SIGNATURE):
+        return "not a PNG file"
+    pos, seen = len(PNG_SIGNATURE), []
+    while pos + 8 <= len(data):
+        size, kind = int.from_bytes(data[pos:pos + 4], "big"), data[pos + 4:pos + 8]
+        if kind not in PNG_CHUNKS:
+            return f"PNG metadata chunk {kind.decode('latin-1')!r} (strip it)"
+        seen.append(kind)
+        pos += 12 + size
+        if kind == b"IEND":
+            break
+    if seen[:1] != [b"IHDR"] or seen[-1:] != [b"IEND"] or pos != len(data):
+        return "malformed PNG or data after IEND"
+    return None
 
 
 def scan(root, *, pristine=False):
@@ -41,6 +66,11 @@ def scan(root, *, pristine=False):
         if (path.suffix.lower() in BAD_SUFFIXES or path.name.lower() in BAD_SUFFIXES
                 or path.name.lower().startswith(".env.")):
             problems.append(f"{rel}: cache, log, key or binary file")
+            continue
+        if path.suffix.lower() == ".png":
+            reason = png_problem(path.read_bytes())
+            if reason:
+                problems.append(f"{rel}: {reason}")
             continue
         try:
             text = path.read_text(encoding="utf-8")

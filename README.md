@@ -1,3 +1,5 @@
+![ICM Core: route only the rules a request needs](https://github.com/noegng/icm-core/raw/main/docs/banner.png)
+
 # ICM Core
 
 ICM Core selects Markdown guidance for an AI coding agent's current request.

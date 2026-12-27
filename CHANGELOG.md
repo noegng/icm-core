@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* README banner (`docs/banner.png`).
+* `check_hygiene.py` admits PNG images that hold only pixel data; text, EXIF,
+  ICC or timestamp chunks, trailing data and files over 1 MB are refused.
+
 ## 0.1.0 (2026-12-27)
 
 * `integrate codex --write` checks the TOML before writing and leaves an
