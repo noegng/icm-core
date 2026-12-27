@@ -7,7 +7,7 @@ rules, keeps the result under a token budget, and hands it to the client through
 a hook or an MCP server. It runs locally: no network call at run time and no
 request log.
 
-> Status: `0.1.0.dev0`, a first local release. Interfaces may still change.
+> Status: `0.1.0`, first public release. Interfaces may still change.
 > Licensed under [Apache-2.0](LICENSE). Method credits: [Origins](#origins).
 
 ## Why
@@ -30,8 +30,20 @@ body matching passed the negative controls.
 
 ## Quickstart
 
-Use Python 3.11+ with SQLite FTS5. For a fully offline first try, unpack the
-source archive, enter its `icm-core` directory and run
+Use Python 3.11+ with SQLite FTS5. Lexical routing has no runtime
+dependencies.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install icm-core
+icm-core init my-library --example  # fictional example library
+icm-core --library my-library index
+icm-core --library my-library route "How should I paginate this list endpoint?"
+```
+
+To try it without installing, clone the repository or unpack a source
+archive, then run the launcher from its root:
 
 ```sh
 python3 -I bin/icm-core init "demo library" --example
@@ -40,18 +52,8 @@ python3 -I bin/icm-core --library "demo library" route "How should I paginate th
 python3 -I bin/icm-core --library "demo library" doctor
 ```
 
-For the installed CLI, start from a clean copy. Building the wheel requires
-setuptools 77+ in the build environment. A fresh pip cache may require network
-access at installation time. Lexical routing has no runtime dependencies.
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install .
-icm-core init my-library --example  # fictional example library
-icm-core --library my-library index
-icm-core --library my-library route "How should I paginate this list endpoint?"
-```
+`python -m pip install .` from a clone builds the package locally. It requires
+setuptools 77+ in the build environment.
 
 On Windows, use `py -3` for Python and activate with
 `.venv\Scripts\Activate.ps1` in PowerShell. Use forward slashes inside
@@ -241,7 +243,7 @@ for example `ICM /help`. Details: [docs/clients.md](docs/clients.md).
 ## Semantic routing (optional)
 
 ```bash
-pip install '.[e5,tokens]'
+pip install 'icm-core[e5,tokens]'
 icm-core setup-model      # downloads the pinned multilingual E5 small model and o200k vocabulary
 icm-core --library my-library index --backend e5
 ```

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0.dev0 (unreleased)
+## 0.1.0 (2026-12-27)
 
 * `integrate codex --write` checks the TOML before writing and leaves an
   incompatible `config.toml` untouched; `--state` is passed to hooks and MCP.
