@@ -1,0 +1,92 @@
+ferry	implicit	tickets	Ripped barcode at the gangway.
+ferry	implicit	tickets	Can I wave through a passenger with a crumpled barcode slip?
+ferry	implicit	vehicles	Where should a six-tonne delivery lorry park during embarkation?
+ferry	implicit	vehicles	Tell me whether heavy lorries need wheel chocks before departure.
+ferry	implicit	pets	A passenger wants to bring her cat into the lounge.
+ferry	implicit	pets	Where does a traveller keep a golden retriever on a lead during the crossing?
+ferry	implicit	engine	Our coolant temperature gauge just climbed past 94 degrees.
+ferry	implicit	engine	Please confirm how often we record the hourly coolant reading.
+ferry	implicit	fuel	Can we top up the main tanks at the south pier?
+ferry	implicit	cleaning	When are we supposed to restock the restroom paper supplies?
+ferry	implicit	lifejackets	One buoyancy vest in locker four is missing its whistle.
+ferry	implicit	weather	Harbour mast gusts just hit 50 knots.
+ferry	implicit	overboard	Someone fell off the starboard rail into the water!
+ferry	implicit	lost	Please explain what to do with an unclaimed winter coat from the saloon.
+ferry	implicit	refunds	What do passengers receive for a forty-minute delay?
+ferry	implicit	complaints	An angry traveller wants to file a formal grievance about crew conduct.
+ferry	direct	tickets	Where do we reissue a damaged boarding pass?
+ferry	direct	vehicles	Which lane on the car deck takes heavy trucks first?
+ferry	direct	pets	Are dogs allowed inside the main passenger saloon?
+ferry	direct	fuel	Can passengers stay on board during diesel bunkering?
+ferry	direct	lifejackets	How often must crew inspect the life jackets in each locker?
+ferry	direct	weather	At what wind speed do we cancel a crossing?
+ferry	direct	lost	How long do we hold lost property before donating clothes?
+ferry	direct	refunds	How many days does a card refund take for a cancelled crossing?
+ferry	unrelated		My desk lamp flickers every time I switch it on.
+ferry	unrelated		The office coffee machine is leaking water onto the counter.
+ferry	unrelated		My phone battery drains to zero within two hours.
+ferry	unrelated		What is a good recipe for homemade sourdough bread?
+ferry	unrelated		Who won the Tour de France in 1998?
+ferry	unrelated		Can you help me draft a birthday message for my sister?
+ferry	unrelated		How do I transpose a table in a spreadsheet?
+ferry	unrelated		Tell me a quick joke to lighten the mood.
+ferry	near		Write a short poem about a foggy morning harbour crossing.
+ferry	near		When was the first roll-on roll-off ferry built in Europe?
+ferry	near		Translate "lifeboat muster station" into Spanish for me.
+ferry	near		Which marine binoculars should I buy for personal birdwatching trips?
+ferry	near		Explain how diesel-electric propulsion works on modern passenger ships.
+ferry	near		What are the busiest ferry routes across the English Channel?
+ferry	near		Suggest a good novel set aboard a North Sea ferry.
+ferry	near		Why do ships measure speed in knots instead of kilometres per hour?
+ferry	missing		Is there free Wi-Fi for passengers during the crossing?
+ferry	missing		What is our procedure for boarding a passenger in a wheelchair?
+ferry	missing		At what time does the snack bar open on the morning sailing?
+ferry	missing		How do we handle an unaccompanied minor travelling alone?
+ferry	missing		Where are the crew parking permits issued at the terminal?
+ferry	missing		What is the maximum luggage weight allowed per foot passenger?
+bike	implicit	brakes	The stopping lever hits the handlebar.
+bike	implicit	brakes	Should we swap out rubber blocks worn down to 1 mm?
+bike	implicit	punctures	This flat inner rubber already has three patches on it.
+bike	implicit	punctures	Please explain how to locate a slow air leak in a bucket of water.
+bike	implicit	chain	Wear gauge dropped in at 0.75 percent.
+bike	implicit	chain	Please confirm whether we degrease metal links before applying oil.
+bike	implicit	wheels	Front rim wobbles three millimetres sideways.
+bike	implicit	wheels	What lateral wobble tolerance is acceptable on a rim before riding?
+bike	implicit	stand	Where should I grip a bicycle frame on the work rack?
+bike	implicit	torque	How tight should I fasten the stem screws on a composite fork?
+bike	implicit	borrowing	Can a member take a bottom-bracket wrench home overnight?
+bike	implicit	membership	Do university students pay anything to join the co-op annually?
+bike	implicit	safety	Someone walked up to the bench wearing open sandals.
+bike	implicit	children	Can a ten-year-old use the bearing press alone at the bench?
+bike	implicit	rides	Tell me what time our Sunday outing departs from the yard.
+bike	implicit	sale	How many volunteers must inspect a donated bicycle before listing it for a buyer?
+bike	direct	brakes	What is the minimum thickness for brake pads before replacement?
+bike	direct	punctures	When should we replace a punctured tube instead of patching it?
+bike	direct	wheels	How closely should we true a wheel on the stand?
+bike	direct	stand	Should I lower the repair stand after unclamping my bike?
+bike	direct	torque	What torque setting applies to stem bolts on carbon parts?
+bike	direct	borrowing	How long can a member borrow a workshop tool?
+bike	direct	membership	How much is the annual membership fee for adults?
+bike	direct	safety	Do I need nitrile gloves when handling degreaser?
+bike	unrelated		My wireless keyboard keeps disconnecting from Bluetooth every few minutes.
+bike	unrelated		The kitchen sink drain is gurgling loudly tonight.
+bike	unrelated		My car windshield wipers are leaving streaks across the glass.
+bike	unrelated		What is the capital city of Uruguay?
+bike	unrelated		Recommend three classic science fiction movies from the 1980s.
+bike	unrelated		How many tablespoons are in a quarter cup of flour?
+bike	unrelated		Help me write a polite out-of-office email for next week.
+bike	unrelated		What time zone is Reykjavik in during summer?
+bike	near		Write a haiku about coasting downhill on a summer evening.
+bike	near		Who invented the pneumatic bicycle tyre in the nineteenth century?
+bike	near		Translate "derailleur hanger" into German for me.
+bike	near		What is a good commuter bicycle to buy under 800 euros?
+bike	near		Explain the difference between Presta and Schrader valves.
+bike	near		Which country has the highest number of bicycles per capita?
+bike	near		Recommend a documentary about long-distance bikepacking across Patagonia.
+bike	near		How does a hub dynamo generate electricity while you pedal?
+bike	missing		What are the workshop opening hours on Thursday evenings?
+bike	missing		How do we dispose of used waste oil and dirty rags?
+bike	missing		Can members store a half-finished project bike overnight in the shop?
+bike	missing		Do we accept e-bike batteries for repair at the workshop?
+bike	missing		Where do we order replacement inner tubes when stock runs low?
+bike	missing		Is there a booking system to reserve a bench during busy hours?

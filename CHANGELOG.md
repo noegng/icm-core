@@ -2,9 +2,25 @@
 
 ## Unreleased
 
+* Opt-in help for intents that select nothing; defaults are unchanged:
+  `intents` in front matter (E5 or stem overlap, cosine floor, negative
+  anchors), `auto_weak` from local label frequency, `hint_on_miss` candidate
+  menu, and a `[fallback]` second stage (local ONNX cross-encoder or external
+  classifier limited to public, non-negated candidates or none).
+* `icm-core enrich` writes a versioned `icm.compiled.json` keyed by content
+  digest (local heuristic or external command); `icm-core distill` records a
+  validated routing; `index`, `check` and `doctor` report stale entries.
+* `icm-core doctor --routing`: unreachable cards, lexical and semantic
+  collisions, shared intents, `auto_weak` candidates.
+* Frozen implicit-request benchmark (`benchmark/implicit/`): 92 held-out
+  requests, 11 arms; no arm met the decision rule.
 * README banner (`docs/banner.png`).
 * `check_hygiene.py` admits PNG images that hold only pixel data; text, EXIF,
   ICC or timestamp chunks, trailing data and files over 1 MB are refused.
+* `check_hygiene.py` also checks PNG structure: chunk CRCs and order, a valid
+  IHDR, one palette for indexed colour only, consecutive IDAT chunks whose zlib
+  stream decodes to exactly the size IHDR announces, and an empty IEND, so no
+  bytes can hide outside the pixel values.
 
 ## 0.1.0 (2026-12-27)
 

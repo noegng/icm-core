@@ -7,6 +7,9 @@ is optional and unknown keys are refused.
 version = 1
 budget = 2000                     # default token budget
 root_on_miss = false              # optional public root on lexical misses
+hint_on_miss = false              # list (never load) candidate cards for uncertain clauses
+hint_count = 3                    # 1 to 5 candidates in that menu
+compiled = "icm.compiled.json"    # metadata written by icm-core enrich
 private = ["personal/", "todo/"]  # never injected by hooks or default routing
 continuations = ["ok", "continue"]  # short replies that mean "resume", no routing
 
@@ -44,6 +47,24 @@ pattern = ' readme '
 id = "tools/browser.md#0"
 commands = ["/extract"]
 
+[intents]                         # implicit phrasings (see docs/library.md)
+default_anchors = true            # generic chit-chat prototypes an intent must beat
+negative_anchors = ["order lunch for the team"]   # added to the defaults
+
+[auto_weak]                       # demote label words spread over many folders
+enabled = false
+share = 0.5                       # share of the library's folders
+min_folders = 3
+
+[fallback]                        # optional second stage, uncertain clauses only
+kind = "none"                     # none, command or cross-encoder
+command = []                      # kind = "command": program and arguments
+model_dir = ""                    # kind = "cross-encoder": model.onnx + tokenizer.json
+top_k = 5
+timeout = 2.0
+min_score = 0.5                   # cross-encoder only
+margin = 0.1                      # cross-encoder only
+
 [[cwd_hints]]                     # hooks: add a word when the client runs in a folder
 path = "../events"                # relative to the library
 append = " event"
@@ -69,6 +90,35 @@ explicit domain negation or result with omitted cards. Existing scope and
 selection rules take precedence. E5 routing is unchanged. An unrelated
 question can still receive this root. Keep it short and public. See the
 [matched measurements](../benchmark/followup/RESULTS.md).
+
+## Transverse words (`auto_weak`)
+
+At index time Core counts, for each label word, the public folders whose cards
+use it. With `[auto_weak] enabled = true`, a word found in at least
+`max(min_folders, share × folders)` folders can no longer select a card alone,
+like a word in that card's `weak` list. Words a card lists in `tags`,
+`triggers` or `required_for` are never demoted. The option is off by default;
+`icm-core doctor --routing` lists the candidates either way. Measure with
+`icm-core eval` before enabling it.
+
+## Uncertain clauses: menu and second stage
+
+Both apply only to a clause that ends in `incertain` with no selection, never
+to a continuation, a negated domain, a clause where a private card won, or a
+clause already routed.
+
+* `hint_on_miss = true` adds `suggestions` (ids and descriptions of up to
+  `hint_count` public candidates) and `suggestions_text` to the result, within
+  the budget left. They are listed, never loaded: the calling agent decides
+  whether to call `icm_read_section`. Hooks do not inject the menu.
+* `[fallback]` hands at most `top_k` public, non-negated candidates to a second
+  stage. `command` runs your program with `{"query", "candidates", "allowed"}`
+  on stdin (titles and descriptions only) and expects `{"choice": "<id>"}` or
+  `{"choice": "NONE"}`. `cross-encoder` scores the candidates with a local ONNX
+  reranker (needs the `e5` extra). The engine rebuilds parents and enforces the
+  budget; the choice is marked `"via": "fallback"` and listed in `fallback`.
+  Any error, timeout or answer outside the list leaves the clause uncertain.
+  Use `icm-core distill` to turn a choice you validated into an intent.
 
 ## State and privacy
 

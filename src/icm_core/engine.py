@@ -4,6 +4,17 @@ Scoring combines a semantic similarity (E5, optional), label overlap, a BM25
 lexical score, triggers and dated lessons. Without an encoder the router runs
 in lexical mode: every section gets the same base similarity and only the
 lexical evidence decides. Library-specific behaviour comes from the profile.
+
+Three later stages run only for a clause that would otherwise end uncertain,
+so a clause the deterministic path already routes is never changed:
+
+1. intents: implicit phrasings of a card (front matter ``intents`` or
+   ``icm.compiled.json``), compared query-to-query; a pure intent match needs a
+   floor, a margin over the closest negative anchor and a margin over the
+   next card;
+2. the optional fallback stage (``fallback.py``), restricted to public,
+   non-negated candidates;
+3. the optional menu of candidates (``hint_on_miss``), never loaded.
 """
 
 import json
@@ -11,7 +22,7 @@ import re
 
 from .library import command_index, fold, phrase
 from .profile import Profile
-from .text import SPLIT, WEAK, words
+from .text import SPLIT, WEAK, stems, words
 
 # Base similarity used when no encoder is configured. With it, a section needs
 # at least one strong label hit or a BM25 match to clear the 0.81 floor.
@@ -21,6 +32,16 @@ WINDOW = 0.028
 SOLO_COSINE = 0.885
 SOLO_MARGIN = 0.015
 LESSON = 0.935
+
+# Intent matching (implicit requests). Fixed on the development split of
+# benchmark/implicit before its freeze; never tuned on its test split.
+INTENT_COSINE = 0.9       # E5 query-to-query floor
+ANCHOR_MARGIN = 0.02      # over the closest negative anchor
+INTENT_MARGIN = 0.01      # over the best intent of another card
+INTENT_MIN_STEMS = 2      # lexical: shared informative stems
+INTENT_DICE = 0.6         # lexical: Dice overlap of clause and intent stems
+INTENT_LEAD = 0.2         # lexical: Dice lead over another card
+LESSON_HEADING = re.compile(r"\(\d{4}-\d{2}-\d{2}\)$")  # dated lessons never answer an intent
 
 
 def strip_negations(text, domains):
@@ -53,9 +74,26 @@ def strip_negations(text, domains):
     return cleaned, negated
 
 
+def protected_words(doc):
+    """Words an author asked for explicitly: tags, triggers and required_for are never demoted."""
+    base = words(" ".join([doc["title"], doc["heading"], doc.get("description", "")]))
+    tags = words(doc["label"]) - base
+    asked = words(" ".join(doc.get("triggers", []) + doc.get("required_for", [])))
+    return tags | asked
+
+
+def auto_weak_words(label_df, settings):
+    """Label words spread over too many folders of this library to justify a card alone."""
+    if not label_df:
+        return frozenset()
+    data = json.loads(label_df)
+    need = max(settings["min_folders"], -(-int(settings["share"] * 1000) * data["folders"] // 1000))
+    return frozenset(w for w, (_, folders) in data["words"].items() if folders >= need)
+
+
 class Router:
-    def __init__(self, db, encode=None, profile=None):
-        self.db, self.encode = db, encode
+    def __init__(self, db, encode=None, profile=None, fallback=None):
+        self.db, self.encode, self.fallback = db, encode, fallback
         self.profile = profile or Profile()
         self.msg = self.profile.messages
         rows = db.execute("SELECT id,data,vector FROM docs ORDER BY id").fetchall()
@@ -96,6 +134,28 @@ class Router:
         self.by_path = {}
         for k, r in self.docs.items():
             self.by_path.setdefault(r["path"], []).append(k)
+        meta = dict(db.execute("SELECT key,value FROM meta")) if self._has("meta") else {}
+        self.auto_weak = auto_weak_words(meta.get("label_df"), self.profile.auto_weak)
+        if self.profile.auto_weak["enabled"]:
+            for k, doc in self.docs.items():
+                self.weak[k] = self.weak[k] | (self.auto_weak & self.labels[k]) - protected_words(doc)
+        self.intents = {}
+        if self._has("intents"):
+            for key, text, vec in db.execute("SELECT id,text,vector FROM intents ORDER BY id,n"):
+                if key in self.docs:
+                    vector = self._np.frombuffer(vec, dtype=self._np.float32) if self.semantic and vec else None
+                    self.intents.setdefault(key, []).append((text, stems(text), vector))
+        if self.semantic and any(v is None for items in self.intents.values() for *_, v in items):
+            self.intents = {}  # built by another backend: wait for the next index
+        self.anchor_vecs = None
+        if self.semantic and self._has("anchors"):
+            rows = [v for (v,) in db.execute("SELECT vector FROM anchors ORDER BY n") if v]
+            if rows:
+                self.anchor_vecs = self._np.stack([self._np.frombuffer(v, dtype=self._np.float32) for v in rows])
+        self.anchor_stems = [s for s in (stems(a) for a in self.profile.anchors) if s]
+
+    def _has(self, table):
+        return self.db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone() is not None
 
     # -- scoring -----------------------------------------------------------
     def _bm25(self, q):
@@ -192,6 +252,76 @@ class Router:
             filtered.append(r)
         return filtered
 
+    # -- implicit intents ----------------------------------------------------
+    def _eligible(self, key, normalized_part, part_excluded, exclude):
+        """Private, negated, manual, lesson, ambiguous and trigger-gated cards never qualify."""
+        if key in self.manual or key in self.examples or LESSON_HEADING.search(self.docs[key]["heading"]):
+            return False
+        if (exclude and key.startswith(exclude)) or (part_excluded and key.startswith(part_excluded)):
+            return False
+        if any(key.startswith(prefix) and pattern.search(normalized_part) for prefix, pattern in self.profile.ambiguous):
+            return False
+        return not self.triggers[key] or any(t in normalized_part for t in self.triggers[key])
+
+    def _intent_match(self, part, vector, normalized_part, part_excluded, exclude):
+        keys = [k for k in self.intents if self._eligible(k, normalized_part, part_excluded, exclude)]
+        if not keys:
+            return None
+        q = stems(part)
+        best = {}
+        for k in keys:
+            for text, istems, ivec in self.intents[k]:
+                if self.semantic:
+                    value = float(ivec @ vector)
+                else:
+                    hits = q & istems
+                    if len(hits) < INTENT_MIN_STEMS:
+                        continue
+                    value = 2 * len(hits) / (len(q) + len(istems))
+                if value > best.get(k, (-1.0,))[0]:
+                    best[k] = (value, text)
+        if not best:
+            return None
+        ranked = sorted(best.items(), key=lambda kv: (-kv[1][0], kv[0]))
+        key, (value, text) = ranked[0]
+        path = self.docs[key]["path"]
+        second = max((v for k, (v, _) in ranked[1:] if self.docs[k]["path"] != path), default=None)
+        if self.semantic:
+            anchor = float((self.anchor_vecs @ vector).max()) if self.anchor_vecs is not None else -1.0
+            if value < INTENT_COSINE or value - anchor < ANCHOR_MARGIN:
+                return None
+            if second is not None and value - second < INTENT_MARGIN:
+                return None
+        else:
+            if value < INTENT_DICE:
+                return None
+            if second is not None and value - second < INTENT_LEAD:
+                return None
+            if any(2 * len(q & a) / (len(q) + len(a)) >= value for a in self.anchor_stems):
+                return None
+        return {
+            "id": key, "score": round(value, 4), "cosine": round(value, 4) if self.semantic else 0.0,
+            "indices": sorted(words(text) & words(part)), "example": 0.0, "via": "intent", "intent": text,
+            "bundle": self.docs[key].get("intent_scope") == "card",
+        }
+
+    def _evidence(self, ranked):
+        """Ranked public candidates with some evidence (lexical mode: above the flat base)."""
+        if self.semantic:
+            return [r for r in ranked if r["score"] >= FLOOR]
+        return [r for r in ranked if r["score"] > LEXICAL_BASE]
+
+    def _menu(self, ids, room, count):
+        lines, kept = [self.msg["hint_header"]], []
+        for k in ids:
+            doc = self.docs[k]
+            line = f"- {k} — {doc.get('description') or doc['title']}"
+            if count("\n".join(lines + [line])) > room:
+                break
+            lines.append(line)
+            kept.append({"id": k, "description": doc.get("description") or doc["title"]})
+        return kept, ("\n".join(lines) if kept else "")
+
     # -- routing -----------------------------------------------------------
     def _visible_commands(self, exclude):
         """Command aliases whose card is not under an excluded (private) prefix."""
@@ -285,7 +415,7 @@ class Router:
                 "tokens": 0, "budget": budget, "selection": [], "contexte": "",
                 "incertain": [self.msg["scope_over_budget"]], "hors_budget": list(blocks),
             }
-        groups, uncertain = [], []
+        groups, uncertain, misses = [], [], []
         private_blocked = False
         excluded_candidates, positive_candidates = set(), set()
         if query.strip() and not command and not cleaned_parts:
@@ -348,19 +478,48 @@ class Router:
                     )
                     if ranked[0]["cosine"] >= SOLO_COSINE and (ranked[0]["cosine"] - second_cos) >= SOLO_MARGIN:
                         selected = [ranked[0]]
+            # Only a clause with no selection at all: an E5 solo or lesson choice stays as it is.
+            if not selected and self.intents:
+                hit = self._intent_match(part, vector, normalized_part, part_excluded, exclude)
+                if hit:
+                    selected = [hit]
+            part_blocked = False
             if exclude:
                 priv_ranked = self._score_docs(terms, normalized_part, vector, scores, bm, only_prefix=exclude)
                 priv = self._filter_part(priv_ranked, terms, normalized_part, part_excluded)
                 priv_sel = [r for r in priv if (r["indices"] or r["example"] >= LESSON) and r["score"] >= FLOOR]
-                if priv_sel and (not selected or priv_sel[0]["score"] > selected[0]["score"]):
-                    private_blocked = True
-            if not selected or not selected[0]["indices"]:
+                if priv_sel and (not selected or selected[0].get("via") == "intent"
+                                 or priv_sel[0]["score"] > selected[0]["score"]):
+                    private_blocked = part_blocked = True
+            if not selected or (not selected[0]["indices"] and selected[0].get("via") != "intent"):
                 uncertain.append(part)
+                if not part_blocked and not selected:
+                    misses.append({"part": part, "selected": selected, "excluded": bool(part_excluded),
+                                   "candidates": [r for r in self._evidence(ranked)
+                                                  if self._eligible(r["id"], normalized_part, part_excluded, exclude)]})
             elif part_excluded:
                 excluded_candidates.update(r["id"] for r in selected)
             else:
                 positive_candidates.update(r["id"] for r in selected)
             groups.append(selected)
+            if misses and misses[-1]["selected"] is selected:
+                misses[-1]["group"] = len(groups) - 1
+        trace = []
+        if self.fallback is not None:
+            for miss in misses:
+                pool = miss["candidates"][: self.profile.fallback["top_k"]]
+                if not pool:
+                    continue
+                choice, status = self.fallback.choose(
+                    miss["part"], [{**self.docs[r["id"]], "id": r["id"]} for r in pool])
+                trace.append({"clause": miss["part"], "status": status, "choice": choice})
+                if choice is None:
+                    continue
+                entry = next(r for r in pool if r["id"] == choice)
+                groups[miss["group"]] = [{**entry, "via": "fallback"}]
+                uncertain.remove(miss["part"])
+                miss["resolved"] = True
+                (excluded_candidates if miss["excluded"] else positive_candidates).add(choice)
         if private_blocked:
             uncertain.append(self.msg["private_note"])
         candidates = {}
@@ -409,7 +568,7 @@ class Router:
                 trial[path] = f"### {path}\n{rules}"
             # For targeted cards, never separate a finding from its limits and sources.
             bundle = [k]
-            if self.triggers[k] or "command" in r or r.get("required"):
+            if self.triggers[k] or "command" in r or r.get("required") or r.get("bundle"):
                 bundle = [ref for ref in self.by_path[doc["path"]] if ref == k or ref not in self.examples]
             heading = f"### {doc['path']} · {doc['title']}\n"
             for ref in sorted(bundle, key=lambda x: int(x.rsplit("#", 1)[1])):
@@ -423,7 +582,7 @@ class Router:
                     break
                 continue
             blocks = trial
-            chosen.append({**r, "sections": bundle})
+            chosen.append({**{k: v for k, v in r.items() if k != "bundle"}, "sections": bundle})
         # A miss can still need the handbook's general guidance. Never override
         # an explicit exclusion, an active scope or a card that did not fit.
         if (prof.root_on_miss and not self.semantic and not blocks and not skipped
@@ -438,7 +597,7 @@ class Router:
                 else:
                     skipped.append("CONTEXT.md")
         text = "\n\n".join(blocks.values())
-        return {
+        result = {
             "tokens": count(text),
             "budget": budget,
             "selection": chosen,
@@ -446,3 +605,19 @@ class Router:
             "hors_budget": skipped,
             "contexte": text,
         }
+        if trace:
+            result["fallback"] = trace
+        if prof.hint_on_miss:
+            taken = {s for c in chosen for s in c["sections"]}
+            ids = []
+            for miss in misses:
+                if not miss.get("resolved"):
+                    ids += [r["id"] for r in miss["candidates"][: prof.hint_count] if r["id"] not in taken]
+            ids = list(dict.fromkeys(ids))[: prof.hint_count]
+            # The menu is listed, never loaded, and only within the budget left.
+            room = budget - result["tokens"] - (2 if text else 0)
+            menu, menu_text = self._menu(ids, room, count) if ids and room > 0 else ([], "")
+            result["suggestions"] = menu
+            result["suggestions_text"] = menu_text
+            result["suggestions_tokens"] = count(menu_text) if menu_text else 0
+        return result

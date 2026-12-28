@@ -10,7 +10,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from . import __version__, backends, doctor, hooks, integrate, mcp_server
+from . import __version__, backends, doctor, enrich, hooks, integrate, mcp_server
 from .app import Session, SetupError
 from .frontmatter import FrontMatterError
 from .library import scan
@@ -81,6 +81,20 @@ def build_parser():
     s = sub.add_parser("doctor", help="diagnose the setup (read-only)")
     s.add_argument("--json", action="store_true")
     s.add_argument("--home", help="also inspect client configuration under this HOME")
+    s.add_argument("--routing", action="store_true",
+                   help="also lint routing: unreachable cards, collisions, auto_weak candidates, icm.compiled.json")
+    s = sub.add_parser("enrich", help="compile tags, weak words, intents and eval cases into icm.compiled.json")
+    s.add_argument("--provider", choices=["heuristic", "command"], default="heuristic",
+                   help="heuristic: local and deterministic (default); command: an external program you name")
+    s.add_argument("--command", dest="provider_command", nargs="+", metavar="ARG",
+                   help="program and arguments of the command provider (JSON on stdin and stdout)")
+    s.add_argument("--timeout", type=timeout_arg, default=60.0, help="seconds per section for the command provider")
+    s.add_argument("--rebuild", action="store_true", help="recompute every entry, not only stale ones")
+    s.add_argument("--dry-run", action="store_true", help="report without writing")
+    s.add_argument("--private", action="store_true", help="also enrich private sections")
+    s = sub.add_parser("distill", help="record a validated routing decision as an intent of a section")
+    s.add_argument("id")
+    s.add_argument("request", nargs="+")
     s = sub.add_parser("hook", help="run a client hook (JSON on stdin)")
     s.add_argument("client", choices=sorted(hooks.ADAPTERS))
     sub.add_parser("mcp", help="serve the read-only MCP tools over stdio")
@@ -91,6 +105,13 @@ def build_parser():
     s = sub.add_parser("setup-model", help="download the pinned E5 model and o200k vocabulary (network)")
     s.add_argument("--no-tokens", action="store_true")
     return p
+
+
+def timeout_arg(value):
+    seconds = float(value)
+    if not 0 < seconds <= 3600:  # also refuses nan
+        raise argparse.ArgumentTypeError("timeout must be between 0 and 3600 seconds")
+    return seconds
 
 
 def show_route(result, as_json, out):
@@ -106,7 +127,14 @@ def show_route(result, as_json, out):
         out.write(f"To check: {result['incertain']}\n")
     if result["hors_budget"]:
         out.write(f"Over budget: {result['hors_budget']}\n")
+    for item in result["selection"]:
+        if item.get("via") == "intent":
+            out.write(f"Via intent: {item['id']} ← {item['intent']!r}\n")
+        elif item.get("via") == "fallback":
+            out.write(f"Via fallback: {item['id']}\n")
     out.write((result["contexte"] or "No context selected.") + "\n")
+    if result.get("suggestions_text"):
+        out.write(result["suggestions_text"] + "\n")
 
 
 def init(target, example):
@@ -126,7 +154,7 @@ def init(target, example):
 def evaluate(session, cases, budget, out, as_json):
     hits = total = extra = exact = 0
     times, rows = [], []
-    db, router, backend = session.open_router()
+    db, router, backend = session.open_router(with_fallback=True)
     with closing(db):
         for query, expected in cases.items():
             start = time.perf_counter()
@@ -187,7 +215,7 @@ def main(argv=None, out=None):
         if args.command == "hook":
             return hooks.main(args.client, args.library, args.state)
         if args.command == "doctor":
-            return doctor.main(args.library, args.state, args.home, args.json, out)
+            return doctor.main(args.library, args.state, args.home, args.json, out, args.routing)
         if args.command == "setup-model":
             done = backends.setup_model(tokens=not args.no_tokens)
             out.write(("Downloaded: " + ", ".join(done) if done else "Already present.") + "\n")
@@ -197,11 +225,39 @@ def main(argv=None, out=None):
             out.write(json.dumps(session.index(write_catalogs=not args.no_catalogs)) + "\n")
             return 0
         if args.command == "check":
-            records, catalogs = scan(session.library, words, session.profile.messages["rules_label"])
+            records, catalogs = scan(session.library, words, session.profile.messages["rules_label"],
+                                     session.compiled())
             stale = [p.relative_to(session.library).as_posix() for p, s in catalogs.items()
                      if not p.exists() or p.read_text(encoding="utf-8") != s]
             out.write(f"{len(records)} sections, {len(catalogs)} catalogues. Stale: {stale}\n")
+            st = enrich.status(session.library, session.profile.compiled, session.profile.messages["rules_label"],
+                               session.profile.private)
+            if st["present"]:
+                out.write(f"{session.profile.compiled}: {st['entries']} entries, {len(st['stale'])} stale "
+                          f"(ignored until icm-core enrich), {len(st['orphans'])} orphan(s)\n")
             return int(bool(stale))
+        if args.command == "enrich":
+            if args.provider == "command":
+                if not args.provider_command:
+                    raise SetupError("--provider command needs --command PROGRAM [ARGS...]")
+                provider = enrich.Command(args.provider_command, args.timeout)
+            else:
+                provider = enrich.Heuristic()
+            report = enrich.enrich(session.library, provider, session.profile.compiled,
+                                   rules_label=session.profile.messages["rules_label"],
+                                   private=session.profile.private, include_private=args.private,
+                                   rebuild=args.rebuild, write=not args.dry_run)
+            out.write(json.dumps({k: (len(v) if isinstance(v, list) and k != "failed" else v)
+                                  for k, v in report.items()}, ensure_ascii=False) + "\n")
+            if not args.dry_run:
+                out.write("Next: icm-core index\n")
+            return 1 if report["failed"] else 0
+        if args.command == "distill":
+            entry = enrich.distill(session.library, session.profile.compiled, args.id, " ".join(args.request),
+                                   rules_label=session.profile.messages["rules_label"],
+                                   private=session.profile.private)
+            out.write(f"{args.id}: {len(entry['distilled'])} distilled intent(s). Next: icm-core index\n")
+            return 0
         if args.command == "mcp":
             return mcp_server.serve(session)
         if args.command == "integrate":

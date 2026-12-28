@@ -198,6 +198,33 @@ cases.json` scores routing against your own expected sections. Field reference
 and catalogues: [docs/library.md](docs/library.md). Library-specific rules:
 [docs/profile.md](docs/profile.md).
 
+### Requests that name no card (opt-in)
+
+Some requests describe a symptom ("the deck is slippery this morning") without
+any label word. Four mechanisms can help. All are off by default and apply only
+to an intent that selected nothing, so they never replace a confident match:
+
+* **`intents`**: phrasings written on a card, matched with E5 or by stem overlap
+  in lexical mode, behind a cosine floor and negative anchors
+  ([details](docs/library.md#implicit-intents)).
+* **`icm-core enrich`** compiles tags, weak words and intents into a versioned
+  `icm.compiled.json`, either from a local heuristic or an external command you
+  choose; front matter wins. `icm-core distill ID "request"` records a
+  validated routing as an intent
+  ([details](docs/library.md#compiled-metadata-icmcompiledjson)).
+* **`hint_on_miss`** lists a few candidate cards (titles only, within the
+  budget) without loading them.
+* **`[fallback]`** asks a local cross-encoder or your own classifier to choose
+  among public candidates or none
+  ([details](docs/profile.md#uncertain-clauses-menu-and-second-stage)).
+
+`icm-core doctor --routing` lists unreachable cards, label collisions and
+transverse words worth marking weak ([`auto_weak`](docs/profile.md#transverse-words-auto_weak)).
+On a frozen benchmark of 92 held-out requests, no mechanism met the decision
+rule: intents found 2 of 32 implicit requests with no loss, and the menu listed
+the right card for 23 of the 32 misses
+([results](benchmark/implicit/RESULTS.md)).
+
 ## Private content stays outside
 
 ICM Core ships no personal content. Point it at your library:

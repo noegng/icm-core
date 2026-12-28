@@ -1,0 +1,23 @@
+dev	implicit	watering	the seedlings are limp first thing in the morning
+dev	implicit	watering	brown spots appear on leaves that stayed wet
+dev	implicit	pests	small green insects cover the pepper stems
+dev	implicit	pests	am I allowed to use an insecticide spray
+dev	implicit	repotting	roots are poking out of the drainage holes
+dev	implicit	heating	temperatures will drop below zero tonight
+dev	implicit	vents	the glasshouse is stifling hot at midday
+dev	implicit	tools	where should the secateurs hang after use
+dev	direct	watering	what is the watering rule
+dev	direct	pests	pest control procedure
+dev	direct	heating	how do we use the heater
+dev	direct	vents	ventilation rule in summer
+dev	unrelated		tell me a joke about cats
+dev	unrelated		my car battery keeps dying overnight
+dev	unrelated		book a table for two on friday
+dev	unrelated		how do I reset my email password
+dev	near		write a poem about tomatoes in the sun
+dev	near		what is the latin name of basil
+dev	near		recommend a novel set in a garden
+dev	near		translate greenhouse into german
+dev	missing		who orders the seed catalogue
+dev	missing		can volunteers park inside the gate
+dev	missing		what are the opening hours on sunday

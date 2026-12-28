@@ -54,3 +54,16 @@ def words(text):
         for w in re.findall(r"[a-z0-9]+", folded)
         if (len(w) > 2 or w in ("qa", "ui", "ux")) and w not in STOP
     }
+
+
+def stem(word):
+    """Light English/French suffix folding for intent matching: timing/times/timed -> tim."""
+    for suffix in ("ing", "es", "ed", "s"):
+        if len(word) > len(suffix) + 3 and word.endswith(suffix):
+            return word[: -len(suffix)]
+    return word
+
+
+def stems(text):
+    """Folded stems of the informative words of ``text`` (no stop words, no weak verbs)."""
+    return {stem(w) for w in words(text) - WEAK}

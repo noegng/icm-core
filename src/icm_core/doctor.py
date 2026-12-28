@@ -12,7 +12,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import __version__, backends, integrate, store
+from . import __version__, backends, integrate, lint, store
 from .app import Session, SetupError
 from .mcp_server import Server
 
@@ -23,7 +23,7 @@ def finding(area, state, text, fix=None):
     return {"area": area, "state": state, "text": text, "fix": fix}
 
 
-def run(library=None, state=None, home=None):
+def run(library=None, state=None, home=None, routing=False):
     out = [finding("python", OK if sys.version_info >= (3, 11) else ERROR,
                    f"Python {sys.version.split()[0]}, ICM Core {__version__}",
                    None if sys.version_info >= (3, 11) else "Use Python 3.11 or newer")]
@@ -56,22 +56,30 @@ def run(library=None, state=None, home=None):
         try:
             with closing(store.connect(session.index_path, read_only=True)) as db:
                 healthy = db.execute("PRAGMA quick_check").fetchone()[0] == "ok"
-                fresh = store.freshness(session.library, db, session.stored_backend(db),
-                                        session.profile.messages["rules_label"])
+                fresh = session.freshness(db)
         except (sqlite3.Error, ValueError) as exc:
             out.append(finding("index", ERROR, f"Index unreadable or library invalid: {exc}",
                                "icm-core check, then icm-core index"))
         else:
             if not healthy:
                 out.append(finding("index", ERROR, "Index damaged", "delete the index file, then icm-core index"))
-            elif fresh["late"] or fresh["stale_catalogs"]:
-                out.append(finding("index", WARN, f"{fresh['late']} section(s) and {fresh['stale_catalogs']} "
-                                   "catalogue(s) behind the library", "icm-core index"))
+            elif fresh["late"] or fresh["stale_catalogs"] or fresh["anchors_late"]:
+                if fresh["anchors_late"]:
+                    out.append(finding("index", WARN, "Negative anchors changed since the last index",
+                                       "icm-core index"))
+                if fresh["late"] or fresh["stale_catalogs"]:
+                    out.append(finding("index", WARN, f"{fresh['late']} section(s) and {fresh['stale_catalogs']} "
+                                       "catalogue(s) behind the library", "icm-core index"))
             else:
                 out.append(finding("index", OK, f"Up to date, {fresh['sections']} sections, backend {fresh['backend']}"))
                 if fresh["backend"] == "e5" and not e5:
                     out.append(finding("index", WARN, "Index built with E5 but E5 is unavailable: lexical fallback",
                                        "Install the e5 extra, or icm-core index --backend lexical"))
+            if routing and healthy:
+                try:
+                    out.extend(lint.run(session, finding, WARN, INFO, OK))
+                except (sqlite3.Error, ValueError) as exc:
+                    out.append(finding("routing", ERROR, f"Routing lint failed: {exc}", "icm-core index"))
             # MCP self-test, in process: initialize, list tools, route /help.
             server = Server(session)
             init = server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize",
@@ -94,9 +102,9 @@ def run(library=None, state=None, home=None):
     return out
 
 
-def main(library=None, state=None, home=None, as_json=False, stream=None):
+def main(library=None, state=None, home=None, as_json=False, stream=None, routing=False):
     stream = stream or sys.stdout
-    findings = run(library, state, home)
+    findings = run(library, state, home, routing)
     if as_json:
         stream.write(json.dumps(findings, ensure_ascii=False, indent=2) + "\n")
     else:

@@ -12,7 +12,7 @@ import tomllib
 from contextlib import closing
 from pathlib import Path
 
-from . import backends, store
+from . import backends, enrich, store
 from .engine import Router
 from .profile import load as load_profile
 
@@ -81,6 +81,7 @@ class Session:
         self.requested_backend = backend
         self._encoder = None
         self._count = None
+        self._fallback = False  # not built yet (None means "no stage")
 
     def encoder_for(self, backend):
         if backend == "lexical":
@@ -104,10 +105,20 @@ class Session:
         self._check_profile()
         backend = resolve_backend(self.requested_backend)
         encoder = self.encoder_for(backend)
+        compiled = self.compiled()
         with closing(store.connect(self.index_path)) as db:
             return store.refresh(self.library, db, encoder, backend,
                                  rules_label=self.profile.messages["rules_label"],
-                                 write_catalogs=write_catalogs, private=self.profile.private)
+                                 write_catalogs=write_catalogs, private=self.profile.private,
+                                 compiled=compiled, anchors=self.profile.anchors)
+
+    def compiled(self):
+        """Entries of the library's icm.compiled.json ({} when absent)."""
+        return enrich.load(self.library / self.profile.compiled)
+
+    def freshness(self, db):
+        return store.freshness(self.library, db, self.stored_backend(db), self.profile.messages["rules_label"],
+                               self.compiled(), self.profile.anchors)
 
     def _check_profile(self):
         if self.profile.private != load_profile(self.library).private:
@@ -123,21 +134,32 @@ class Session:
             raise SetupError("Unknown index backend. Run 'icm-core index'.")
         return meta["backend"]
 
-    def open_router(self):
-        """Open the index read-only and return (db, router, backend)."""
+    def open_router(self, with_fallback=False):
+        """Open the index read-only and return (db, router, backend).
+
+        Only routing asks for the optional second stage; search, reads and lints never build it.
+        """
         db = store.connect(self.index_path, read_only=True)
         try:
             db.execute("BEGIN")  # Keep policy checks and every subsequent read on the same snapshot.
             backend = self.stored_backend(db)
             if backend == "e5" and not backends.e5_available():
                 backend = "lexical"  # vectors are ignored; lexical evidence still works
-            return db, Router(db, self.encoder_for(backend), self.profile), backend
+            stage = self.fallback() if with_fallback else None
+            return db, Router(db, self.encoder_for(backend), self.profile, fallback=stage), backend
         except Exception:
             db.close()
             raise
 
+    def fallback(self):
+        """The optional second stage for uncertain clauses, built from the profile."""
+        if self._fallback is False:
+            from .fallback import build
+            self._fallback = build(self.profile.fallback, self.library)
+        return self._fallback
+
     def route(self, query, budget=None, include_private=False):
-        db, router, backend = self.open_router()
+        db, router, backend = self.open_router(with_fallback=True)
         with closing(db):
             exclude = () if include_private else self.profile.private
             result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude)

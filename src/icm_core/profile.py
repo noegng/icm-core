@@ -5,6 +5,7 @@ the defaults are neutral English. Paths and prefixes are relative to the
 library root. Unknown keys are refused so that a typo never goes unnoticed.
 """
 
+import math
 import re
 import tomllib
 from pathlib import Path
@@ -22,6 +23,7 @@ MESSAGES = {
     "help_unknown": "Unknown mode. Available commands:",
     "help_card": "Card — ",
     "rules_label": "Rules",
+    "hint_header": "Candidates not loaded (read one with icm_read_section if it fits):",
 }
 
 HOOK = {
@@ -34,10 +36,41 @@ HOOK = {
     "force_prefix": "ICM",
 }
 
+# Generic out-of-domain prototypes. A purely implicit (intent) match must beat the
+# closest of them by a margin, so chit-chat never reaches a card through an intent.
+NEGATIVE_ANCHORS = (
+    "write a poem about the sea",
+    "tell me a joke",
+    "what is the weather like today",
+    "translate this sentence into Spanish",
+    "give me a recipe for pancakes",
+    "who won the football match last night",
+    "recommend a good movie to watch",
+    "explain how black holes form",
+    "plan a weekend trip to the mountains",
+    "what time is it in Tokyo",
+    "écris un poème sur l'automne",
+    "raconte-moi une blague",
+    "quel temps fait-il aujourd'hui",
+    "donne-moi une recette de crêpes",
+)
+
+INTENTS = {"negative_anchors": [], "default_anchors": True}
+AUTO_WEAK = {"enabled": False, "share": 0.5, "min_folders": 3}
+FALLBACK = {"kind": "none", "command": [], "model_dir": "", "top_k": 5, "timeout": 2.0, "min_score": 0.5,
+            "margin": 0.1}
+FALLBACK_KINDS = ("none", "command", "cross-encoder")
+
 DEFAULTS = {
     "version": 1,
     "budget": 2000,
     "root_on_miss": False,
+    "hint_on_miss": False,
+    "hint_count": 3,
+    "compiled": "icm.compiled.json",
+    "intents": {},
+    "auto_weak": {},
+    "fallback": {},
     "private": [],
     "messages": {},
     "hook": {},
@@ -71,6 +104,25 @@ def _strings(value, where):
     return value
 
 
+def _relative(path):
+    return (isinstance(path, str) and path.strip() == path and "\\" not in path and ":" not in path
+            and not path.startswith("/") and all(p not in {"", ".", ".."} for p in path.split("/")))
+
+
+def _table(value, defaults, source, name):
+    """Merge a table over its defaults; refuse unknown keys and wrong types (int accepted for float)."""
+    bad = set(value) - set(defaults)
+    if bad:
+        raise ProfileError(f"{source}: {name} accepts {sorted(defaults)}")
+    out = {**defaults, **value}
+    for key, default in defaults.items():
+        kind = type(default)
+        ok = (type(out[key]) is kind or (kind is float and type(out[key]) is int))
+        if not ok:
+            raise ProfileError(f"{source}: {name}.{key} must be a {kind.__name__}")
+    return out
+
+
 class Profile:
     """Validated profile. Regular expressions are compiled once."""
 
@@ -96,7 +148,7 @@ class Profile:
             raise ProfileError(f"{source}: unsupported profile version {merged['version']!r}")
         if type(merged["budget"]) is not int or merged["budget"] < 1:
             raise ProfileError(f"{source}: budget must be a positive integer")
-        for table in ("messages", "hook", "status"):
+        for table in ("messages", "hook", "status", "intents", "auto_weak", "fallback"):
             if not isinstance(merged[table], dict):
                 raise ProfileError(f"{source}: {table} must be a table")
         for table, defaults in (("messages", MESSAGES), ("hook", HOOK)):
@@ -109,6 +161,38 @@ class Profile:
         self.root_on_miss = merged["root_on_miss"]
         if type(self.root_on_miss) is not bool:
             raise ProfileError(f"{source}: root_on_miss must be a boolean")
+        self.hint_on_miss = merged["hint_on_miss"]
+        if type(self.hint_on_miss) is not bool:
+            raise ProfileError(f"{source}: hint_on_miss must be a boolean")
+        self.hint_count = merged["hint_count"]
+        if type(self.hint_count) is not int or not 1 <= self.hint_count <= 5:
+            raise ProfileError(f"{source}: hint_count must be an integer between 1 and 5")
+        self.compiled = merged["compiled"]
+        if not _relative(self.compiled) or not self.compiled.endswith(".json"):
+            raise ProfileError(f"{source}: compiled must be a relative .json path inside the library")
+        self.intents = _table(merged["intents"], INTENTS, source, "intents")
+        _strings(self.intents["negative_anchors"], "intents.negative_anchors")
+        self.anchors = tuple(dict.fromkeys(
+            (list(NEGATIVE_ANCHORS) if self.intents["default_anchors"] else []) + self.intents["negative_anchors"]))
+        self.auto_weak = _table(merged["auto_weak"], AUTO_WEAK, source, "auto_weak")
+        if not 0 < self.auto_weak["share"] <= 1 or self.auto_weak["min_folders"] < 2:
+            raise ProfileError(f"{source}: auto_weak needs 0 < share <= 1 and min_folders >= 2")
+        self.fallback = _table(merged["fallback"], FALLBACK, source, "fallback")
+        fb = self.fallback
+        if fb["kind"] not in FALLBACK_KINDS:
+            raise ProfileError(f"{source}: fallback.kind must be one of {list(FALLBACK_KINDS)}")
+        _strings(fb["command"], "fallback.command")
+        if any(not arg for arg in fb["command"]):
+            raise ProfileError(f"{source}: fallback.command entries must not be empty")
+        if not all(math.isfinite(fb[k]) for k in ("timeout", "min_score", "margin")) or \
+                not math.isfinite(self.auto_weak["share"]):
+            raise ProfileError(f"{source}: fallback and auto_weak numbers must be finite")
+        if fb["kind"] == "command" and not fb["command"]:
+            raise ProfileError(f"{source}: fallback.command is required with kind = \"command\"")
+        if fb["kind"] == "cross-encoder" and not fb["model_dir"]:
+            raise ProfileError(f"{source}: fallback.model_dir is required with kind = \"cross-encoder\"")
+        if not 1 <= fb["top_k"] <= 10 or not 0 < fb["timeout"] <= 10 or fb["margin"] < 0:
+            raise ProfileError(f"{source}: fallback needs 1 <= top_k <= 10, 0 < timeout <= 10 and margin >= 0")
         self.private = tuple(_strings(merged["private"], "private"))
         for prefix in self.private:
             if ("\\" in prefix or ":" in prefix or prefix.strip() != prefix

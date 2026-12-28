@@ -1,0 +1,505 @@
+{
+ "arms": {
+  "0": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2182,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "A": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2182,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "E0": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2128,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "EH": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 1,
+    "found": 1,
+    "n": 32,
+    "with_cards": 1
+   },
+   "intent_selections": 1,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2212,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "EI": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 2,
+    "found": 2,
+    "n": 32,
+    "with_cards": 2
+   },
+   "intent_selections": 2,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2299,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "EIn": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 2,
+    "found": 2,
+    "n": 32,
+    "with_cards": 2
+   },
+   "intent_selections": 2,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2299,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "EM": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "menu_gold_on_misses": 0,
+    "menus": 0,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "menu_gold_on_misses": 23,
+    "menus": 24,
+    "misses": 32,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 4,
+    "misses": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 3,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2128,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 2,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "H": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2182,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "I": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 2,
+    "found": 2,
+    "n": 32,
+    "with_cards": 2
+   },
+   "intent_selections": 2,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2360,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "IA": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 2,
+    "found": 2,
+    "n": 32,
+    "with_cards": 2
+   },
+   "intent_selections": 2,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2360,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  },
+  "M": {
+   "direct": {
+    "exact": 16,
+    "found": 16,
+    "menu_gold_on_misses": 0,
+    "menus": 0,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 16
+   },
+   "implicit": {
+    "exact": 0,
+    "found": 0,
+    "menu_gold_on_misses": 23,
+    "menus": 25,
+    "misses": 32,
+    "n": 32,
+    "with_cards": 0
+   },
+   "intent_selections": 0,
+   "missing": {
+    "exact": 8,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 5,
+    "misses": 0,
+    "n": 12,
+    "with_cards": 4
+   },
+   "near": {
+    "exact": 14,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 5,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 2
+   },
+   "tokens": 2182,
+   "unrelated": {
+    "exact": 16,
+    "found": 0,
+    "menu_gold_on_misses": 0,
+    "menus": 2,
+    "misses": 0,
+    "n": 16,
+    "with_cards": 0
+   }
+  }
+ },
+ "decisions": {
+  "A": {
+   "baseline": "0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 1.0,
+   "wins": []
+  },
+  "EH": {
+   "baseline": "E0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 0.5,
+   "wins": [
+    "bike-062"
+   ]
+  },
+  "EI": {
+   "baseline": "E0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 0.25,
+   "wins": [
+    "ferry-016",
+    "bike-055"
+   ]
+  },
+  "EIn": {
+   "baseline": "E0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 0.25,
+   "wins": [
+    "ferry-016",
+    "bike-055"
+   ]
+  },
+  "EM": {
+   "baseline": "E0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 1.0,
+   "wins": []
+  },
+  "H": {
+   "baseline": "0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 1.0,
+   "wins": []
+  },
+  "I": {
+   "baseline": "0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 0.25,
+   "wins": [
+    "ferry-013",
+    "bike-058"
+   ]
+  },
+  "IA": {
+   "baseline": "0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 0.25,
+   "wins": [
+    "ferry-013",
+    "bike-058"
+   ]
+  },
+  "M": {
+   "baseline": "0",
+   "eligible": false,
+   "losses": [],
+   "negative_violations": [],
+   "new_wrong_cards_on_positives": [],
+   "p_one_sided": 1.0,
+   "wins": []
+  }
+ }
+}

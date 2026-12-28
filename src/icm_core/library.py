@@ -10,6 +10,8 @@ Layout rules:
   without the generator marker is protected.
 """
 
+import hashlib
+import json
 import re
 import unicodedata
 from pathlib import Path
@@ -20,6 +22,8 @@ from .frontmatter import split
 MARK = "<!-- icm:catalogue-v1 -->"
 RESERVED_FILES = {"CONTEXT.md", "INDEX.md", "AGENTS.md", "README.md"}
 RESERVED_COMMANDS = {"/help", "/quit"}
+MAX_INTENT = 200
+MAX_INTENTS = 20
 
 
 def fold(text):
@@ -57,6 +61,10 @@ def parse(path, words):
     weak = meta.get("weak", [])
     if not isinstance(weak, list) or not all(isinstance(t, str) and words(t) for t in weak):
         raise ValueError(f"{path}: invalid weak")
+    intents = meta.get("intents", [])
+    if not valid_intents(intents, words):
+        raise ValueError(f"{path}: invalid intents (at most {MAX_INTENTS} one-line phrases of "
+                         f"{MAX_INTENT} characters, each with a content word)")
     return {
         "title": name,
         "description": desc,
@@ -66,7 +74,19 @@ def parse(path, words):
         "command": command,
         "required_for": required,
         "weak": weak,
+        "intents": intents,
     }
+
+
+def valid_intents(intents, words):
+    return (isinstance(intents, list) and len(intents) <= MAX_INTENTS
+            and all(isinstance(t, str) and words(t) and len(t) <= MAX_INTENT and "\n" not in t for t in intents))
+
+
+def content_digest(path, title, heading, description, body):
+    """Digest of what a section says, independent of metadata and backend (for icm.compiled.json)."""
+    data = json.dumps([path, title, heading, description, body], ensure_ascii=False)
+    return hashlib.sha256(data.encode()).hexdigest()
 
 
 def sections(body):
@@ -111,10 +131,17 @@ def command_index(docs):
     return commands, manual
 
 
-def scan(root, words, rules_label="Rules"):
-    """Return (records, catalogs) for the library rooted at ``root``."""
+def scan(root, words, rules_label="Rules", compiled=None):
+    """Return (records, catalogs) for the library rooted at ``root``.
+
+    ``compiled`` maps section ids to ``icm.compiled.json`` entries; stale ones are ignored. Hand-written
+    front matter always wins: compiled tags, weak words or intents only fill a card
+    whose author left that field empty. Keys are added only when non-empty, so the
+    digest of a card without intents or compiled metadata is unchanged.
+    """
     root = Path(root)
     records, catalogs = {}, {}
+    compiled = compiled or {}
 
     def visit(folder, parents, scopes):
         context = folder / "CONTEXT.md"
@@ -141,11 +168,16 @@ def scan(root, words, rules_label="Rules"):
                     raise ValueError(f"{p} is empty")
                 for i, (heading, content) in enumerate(sections(card["body"])):
                     path = p.relative_to(root).as_posix()
-                    records[f"{path}#{i}"] = {
+                    key = f"{path}#{i}"
+                    extra = compiled.get(key) or {}
+                    if extra and extra.get("source_digest") != content_digest(path, name, heading, summary, content):
+                        extra = {}  # stale: the section changed since `icm-core enrich`
+                    tags = card["tags"] or extra.get("tags", [])
+                    record = {
                         "path": path,
                         "title": name,
                         "heading": heading,
-                        "label": " ".join([name, heading, summary, *card["tags"]]),
+                        "label": " ".join([name, heading, summary, *tags]),
                         "body": content,
                         "triggers": card["triggers"],
                         "command": card["command"],
@@ -153,8 +185,18 @@ def scan(root, words, rules_label="Rules"):
                         "parents": chain,
                         "scopes": scopes,
                         "required_for": card["required_for"] if i == 0 else [],
-                        "weak": card["weak"],
+                        "weak": card["weak"] or extra.get("weak", []),
                     }
+                    # Card intents (front matter) select the whole card, like triggers;
+                    # compiled intents select their own section.
+                    if card["intents"]:
+                        if i == 0:
+                            record["intents"], record["intent_scope"] = card["intents"], "card"
+                    elif extra.get("intents"):
+                        record["intents"], record["intent_scope"] = extra["intents"], "section"
+                    if extra:
+                        record["compiled"] = True
+                    records[key] = record
             else:
                 continue
             links.append(f"- [{name}]({url}) — {summary}")

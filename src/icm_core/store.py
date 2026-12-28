@@ -1,4 +1,4 @@
-"""SQLite index: sections, optional vectors, lessons and an FTS5 table."""
+"""SQLite index: sections, optional vectors, lessons, intents, anchors and an FTS5 table."""
 
 import hashlib
 import json
@@ -49,13 +49,42 @@ def check_library(meta, root):
         raise ValueError("Index belongs to a different library. Choose a separate --state directory and index it.")
 
 
-def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=True, private=()):
-    """Bring the index in line with the library. ``encode`` may be None (lexical)."""
-    records, catalogs = scan(root, words, rules_label)
+def anchors_digest(anchors, backend):
+    return hashlib.sha256(json.dumps([schema(backend), list(anchors)], ensure_ascii=False).encode()).hexdigest()
+
+
+def label_df(records, private=()):
+    """Local document frequency of label words over public cards and their folders."""
+    cards, folders = {}, {}
+    for key, rec in records.items():
+        if private and key.startswith(private):
+            continue
+        folder = rec["path"].rpartition("/")[0]
+        for w in words(rec["label"]):
+            cards.setdefault(w, set()).add(rec["path"])
+            folders.setdefault(w, set()).add(folder)
+    public = [r for k, r in records.items() if not (private and k.startswith(private))]
+    return {
+        "cards": len({r["path"] for r in public}),
+        "folders": len({r["path"].rpartition("/")[0] for r in public}),
+        "words": {w: [len(cards[w]), len(folders[w])] for w in sorted(cards) if len(folders[w]) >= 2},
+    }
+
+
+def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=True, private=(),
+            compiled=None, anchors=()):
+    """Bring the index in line with the library. ``encode`` may be None (lexical).
+
+    ``compiled`` holds the ``icm.compiled.json`` entries; ``anchors`` the negative
+    anchor phrases of the profile (encoded only with a semantic backend).
+    """
+    records, catalogs = scan(root, words, rules_label, compiled)
     db.executescript("""
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY, digest TEXT, data TEXT, vector BLOB);
     CREATE TABLE IF NOT EXISTS examples(id TEXT PRIMARY KEY, digest TEXT, vector BLOB);
+    CREATE TABLE IF NOT EXISTS intents(id TEXT, n INTEGER, text TEXT, vector BLOB, PRIMARY KEY(id, n));
+    CREATE TABLE IF NOT EXISTS anchors(n INTEGER PRIMARY KEY, text TEXT, vector BLOB);
     CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(id UNINDEXED,label,body);
     """)
     root_rules = (next(iter(records.values()))["parents"][0][1] if records
@@ -69,17 +98,27 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
         check_library(stored, root)
         if stored.get("backend") not in (None, backend):
             # Vectors from another backend are meaningless here: rebuild.
-            for table in ("docs", "examples", "terms"):
+            for table in ("docs", "examples", "terms", "intents", "anchors"):
                 db.execute(f"DELETE FROM {table}")
+            db.execute("DELETE FROM meta WHERE key='anchors'")
         db.execute("INSERT OR REPLACE INTO meta VALUES('backend',?)", (backend,))
         db.execute("INSERT OR REPLACE INTO meta VALUES('schema',?)", (schema(backend),))
         db.execute("INSERT OR REPLACE INTO meta VALUES('private',?)", (json.dumps(sorted(private)),))
         db.execute("INSERT OR REPLACE INTO meta VALUES('root_rules',?)", (root_rules,))
+        db.execute("INSERT OR REPLACE INTO meta VALUES('label_df',?)", (json.dumps(label_df(records, private)),))
         previous = dict(db.execute("SELECT id,digest FROM docs"))
         examples = dict(db.execute("SELECT id,digest FROM examples"))
+        with_intents = {k for (k,) in db.execute("SELECT DISTINCT id FROM intents")}
         for key in previous.keys() - records.keys():
-            for table in ("examples", "docs", "terms"):
+            for table in ("examples", "docs", "terms", "intents"):
                 db.execute(f"DELETE FROM {table} WHERE id=?", (key,))
+        anchor_tag = anchors_digest(anchors, backend) if encode is not None else ""
+        if stored.get("anchors") != anchor_tag or stored.get("backend") != backend:
+            db.execute("DELETE FROM anchors")
+            if encode is not None:
+                for n, text in enumerate(anchors):
+                    db.execute("INSERT INTO anchors VALUES(?,?,?)", (n, text, encode("query: " + text).tobytes()))
+            db.execute("INSERT OR REPLACE INTO meta VALUES('anchors',?)", (anchor_tag,))
         for key, row in records.items():
             data = json.dumps(row, ensure_ascii=False)
             digest = want[key]
@@ -91,6 +130,11 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
                                (key, digest, encode("query: " + text).tobytes()))
             elif key in examples:
                 db.execute("DELETE FROM examples WHERE id=?", (key,))
+            if previous.get(key) != digest or (row.get("intents") and key not in with_intents):
+                db.execute("DELETE FROM intents WHERE id=?", (key,))
+                for n, text in enumerate(row.get("intents", [])):
+                    vec = encode("query: " + text).tobytes() if encode is not None else None
+                    db.execute("INSERT INTO intents VALUES(?,?,?,?)", (key, n, text, vec))
             if previous.get(key) == digest:
                 continue
             vector = encode("passage: " + row["label"] + " " + row["body"]).tobytes() if encode else None
@@ -114,9 +158,9 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
     }
 
 
-def freshness(root, db, backend, rules_label="Rules"):
+def freshness(root, db, backend, rules_label="Rules", compiled=None, anchors=()):
     """Compare the index with the library without writing. Return a dict."""
-    records, catalogs = scan(root, words, rules_label)
+    records, catalogs = scan(root, words, rules_label, compiled)
     want = digests(records, backend)
     have = dict(db.execute("SELECT id,digest FROM docs"))
     stored = dict(db.execute("SELECT key,value FROM meta")) if db.execute(
@@ -126,4 +170,6 @@ def freshness(root, db, backend, rules_label="Rules"):
         # Without cards, the root rules live only in meta: an edited root CONTEXT.md is late too.
         late += stored["root_rules"] != parse(Path(root) / "CONTEXT.md", words)["body"]
     stale = sum(not p.exists() or p.read_text(encoding="utf-8") != s for p, s in catalogs.items())
-    return {"sections": len(want), "late": late, "stale_catalogs": stale, "backend": stored.get("backend")}
+    anchors_late = backend == "e5" and stored.get("anchors") != anchors_digest(anchors, backend)
+    return {"sections": len(want), "late": late, "stale_catalogs": stale, "backend": stored.get("backend"),
+            "anchors_late": bool(anchors_late)}
