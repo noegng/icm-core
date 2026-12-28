@@ -2,15 +2,52 @@
 
 # ICM Core
 
-ICM Core selects Markdown guidance for an AI coding agent's current request.
-You keep your team's or your own guidance as small Markdown cards. Before each
-request reaches the model, ICM picks the few relevant sections, adds their parent
-rules, keeps the result under a token budget, and hands it to the client through
-a hook or an MCP server. It runs locally: no network call at run time and no
-request log.
+ICM Core gives coding agents the relevant parts of a Markdown rulebook for
+each request. Write a rule once, then use it across [supported clients](#clients).
 
-> Status: `0.1.0`, first public release. Interfaces may still change.
-> Licensed under [Apache-2.0](LICENSE). Method credits: [Origins](#origins).
+**What is a meta-harness?** A coding agent's harness manages the conversation,
+tools and permissions. ICM Core sits alongside it and answers one question
+for each turn — *which instructions should the agent see right now?*
+The host still runs the agent. ICM Core neither edits your project nor checks
+whether the agent followed the instructions.
+
+[Try it locally](#quickstart) · [See the scoring rules](#how-routing-works) · [Connect a client](docs/clients.md)
+
+> The default router runs locally without a model service or a request log.
+> This README describes the repository. Optional features added since the
+> [first release](CHANGELOG.md) require a source checkout.
+> Licensed under [Apache-2.0](LICENSE). Method credits in [Origins](#origins).
+
+## The workflow
+
+```mermaid
+flowchart TD
+    A["Write Markdown cards and parent rules"] --> B["Run icm-core index"]
+    B --> C[("Local SQLite index")]
+    D["New request"] --> E["Client hook or explicit MCP call"]
+    E --> F["Route each part of the request"]
+    C --> F
+    F --> G{"Does an eligible section fit with its parent rules?"}
+    G -->|Yes| H["Return whole sections and shared rules once"]
+    G -->|No| I["Return no guidance by default"]
+    H --> J["Agent works with the supplied context"]
+    I --> K["Agent can proceed or ask for clarification"]
+```
+
+**When the rules change**, edit the [library](docs/library.md) and rebuild
+the index. Each `##` heading starts a section. A folder's `CONTEXT.md`
+holds instructions shared by its descendants. The index lets the router look
+up individual sections without sending the full library to the model.
+
+**On each turn**, a hook can add context before the model sees the request.
+With MCP, the agent can instead call `icm_route` when it needs guidance.
+If the hook already supplied the context, reuse it. For a missing detail,
+use `icm_search` and `icm_read_section` to inspect a specific section.
+
+**When a result surprises you**, replay the request with `route --json`.
+Check the selected IDs, the context and the budget. Adjust the card or its
+tags, reindex and add the request to your [evaluation cases](docs/library.md).
+The router does not learn from conversations automatically.
 
 ## Why
 
@@ -59,15 +96,33 @@ setuptools 77+ in the build environment.
 
 On Windows, use `py -3` for Python and activate with
 `.venv\Scripts\Activate.ps1` in PowerShell. Use forward slashes inside
-library-relative prefixes. The route should include the following excerpt.
+library-relative prefixes. Run the example with the default lexical router.
 
-```text
-### CONTEXT.md
-...
-### development/api.md · HTTP APIs
-## Pagination
-Use cursor pagination for lists that can grow. ...
+### Read the result
+
+For “How should I paginate this list endpoint?” the example library returns
+two sections and two levels of shared guidance, in this order.
+
+| Source | What the agent receives |
+|---|---|
+| `CONTEXT.md` | Say what was verified and lead with the result. |
+| `development/CONTEXT.md` | Check existing contracts and list the tests run. |
+| `development/api.md` → Pagination | Return `next_cursor` and stop when it is empty. |
+| `development/api.md` → Versioning | Preserve the meaning of existing fields. |
+
+Both sections share the API card's tags. A match can therefore bring in a
+related rule even when the question mentions only pagination. The parent
+rules appear once. If a section and its required context cannot fit, the
+router leaves that selection out rather than cutting a rule in half.
+
+Try an unrelated request against the same library.
+
+```sh
+icm-core --library my-library route "What is the capital of France?"
 ```
+
+The default result is zero sections and zero context tokens. The CLI reports
+the miss, while the hook stays silent. The agent can still answer.
 
 Other commands: `search` (rank sections), `eval cases.json` (score routing on your
 own expectations), `shell`, `check` (validate cards and catalogues), `doctor`
@@ -104,9 +159,9 @@ Details: [docs/library.md](docs/library.md).
 
 ## How routing works
 
-Routing is deterministic. No language model is called: ICM Core scores
-sections with SQLite FTS5 and, optionally, a small E5 encoder. Every threshold
-is a constant in `src/icm_core/engine.py`.
+The default path is deterministic. It uses SQLite FTS5 and can also use
+a local E5 encoder. The [profile](docs/profile.md) controls optional stages,
+including a fallback that can invoke an external command on a miss.
 
 **At index time** (`icm-core index`), each section of each card becomes one
 record: `path/card.md#N`. The record keeps:
