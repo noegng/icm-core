@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ICM Core library profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "budget": {"type": "integer", "minimum": 1, "description": "Default token budget."},
+    "root_on_miss": {"type": "boolean", "description": "Include the public root on a lexical miss."},
+    "hint_on_miss": {"type": "boolean", "description": "List candidates for an uncertain clause."},
+    "hint_count": {"type": "integer", "minimum": 1, "maximum": 5},
+    "compiled": {
+      "type": "string",
+      "description": "Library-relative path of the compiled metadata.",
+      "pattern": "\\.json$",
+      "not": {"pattern": "^\\s|\\s$|^/|//|[:\\\\]|(^|/)\\.{1,2}(/|$)"}
+    },
+    "private": {
+      "type": "array",
+      "description": "Library-relative prefixes excluded from hooks and default routing.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "not": {"pattern": "^\\s|\\s$|^/|//|[:\\\\]|(^|/)\\.{1,2}(/|$)"}
+      }
+    },
+    "continuations": {"type": "array", "items": {"type": "string"}},
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phrases": {"type": "array", "items": {"type": "string"}},
+        "query": {"type": "string"}
+      }
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "private_note": {"type": "string"},
+        "scope_over_budget": {"type": "string"},
+        "required_over_budget": {"type": "string"},
+        "resume_context": {"type": "string"},
+        "help_header": {"type": "string"},
+        "help_help": {"type": "string"},
+        "help_quit": {"type": "string"},
+        "help_unknown": {"type": "string"},
+        "help_card": {"type": "string"},
+        "rules_label": {"type": "string"},
+        "hint_header": {"type": "string"},
+        "hint_phrasing": {"type": "string"}
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "marker": {"type": "string"},
+        "header": {"type": "string"},
+        "partial": {"type": "string"},
+        "over_budget": {"type": "string"},
+        "skip_prefixes": {"type": "array", "items": {"type": "string"}},
+        "ack": {"type": "string"},
+        "force_prefix": {"type": "string"}
+      }
+    },
+    "intents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default_anchors": {"type": "boolean"},
+        "negative_anchors": {"type": "array", "items": {"type": "string"}},
+        "menu": {"type": "boolean", "description": "With hint_on_miss, also list cards with a close phrasing."}
+      }
+    },
+    "auto_weak": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "share": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "min_folders": {"type": "integer", "minimum": 2}
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"type": "string", "enum": ["none", "command", "cross-encoder"]},
+        "command": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "model_dir": {"type": "string"},
+        "top_k": {"type": "integer", "minimum": 1, "maximum": 10},
+        "timeout": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+        "min_score": {"type": "number"},
+        "margin": {"type": "number", "minimum": 0}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "command"}}},
+          "then": {"required": ["command"], "properties": {"command": {"minItems": 1}}}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "cross-encoder"}}},
+          "then": {"required": ["model_dir"], "properties": {"model_dir": {"minLength": 1}}}
+        }
+      ]
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selection": {"type": "string", "enum": ["off", "archive", "dated"]}
+      }
+    },
+    "negation": {"type": "string", "enum": ["local", "extended"], "description": "How far negation_domains read ways to rule a domain out."},
+    "negation_domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "terms"],
+        "properties": {
+          "prefix": {"type": "string"},
+          "terms": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "ambiguous": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "pattern"],
+        "properties": {
+          "prefix": {"type": "string"},
+          "pattern": {"type": "string"}
+        }
+      }
+    },
+    "command_namespaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "restrict_to"],
+        "properties": {
+          "prefix": {"type": "string"},
+          "restrict_to": {"type": "string"}
+        }
+      }
+    },
+    "scoped_pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scope", "pin", "pattern"],
+        "properties": {
+          "scope": {"type": "string"},
+          "pin": {"type": "string"},
+          "pattern": {"type": "string"},
+          "weak_pattern": {"type": "string"}
+        }
+      }
+    },
+    "supplements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string"},
+          "commands": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "cwd_hints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "append"],
+        "properties": {
+          "path": {"type": "string"},
+          "append": {"type": "string"},
+          "unless": {"type": "string"},
+          "skip_prefix": {"type": "string"}
+        }
+      }
+    }
+  }
+}

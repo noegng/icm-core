@@ -1,7 +1,21 @@
 # Library profile (`icm.toml`)
 
-Library-specific behaviour lives next to the library, never in the engine. Every key
-is optional and unknown keys are refused.
+Library-specific behaviour lives next to the library, never in the engine. Every
+top-level key is optional and unknown keys are refused.
+
+For completion and validation, associate `icm.toml` with the
+[JSON Schema](icm.schema.json) in your TOML editor. A local copy works offline.
+For example, the schema catches a misspelled `hint_count` or a fallback of kind
+`command` without a command to run. Core still checks the loaded TOML, including
+Python regular expressions and finite numbers.
+
+With Taplo installed, you can check the bundled profile from the repository root.
+
+```sh
+taplo check --schema "file://$PWD/docs/icm.schema.json" src/icm_core/example_library/icm.toml
+```
+
+## Example profile
 
 ```toml
 version = 1
