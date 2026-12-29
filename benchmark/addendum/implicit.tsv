@@ -1,0 +1,96 @@
+ferry	implicit	fog	the lighthouse ahead has disappeared completely
+ferry	implicit	fog	it is like sailing through milk this morning
+ferry	implicit	seasick	the old man feels sick since we left the harbour
+ferry	implicit	seasick	a boy is pale and sweating on his chair
+ferry	implicit	jacket	two small children want to watch the gulls from outside
+ferry	implicit	jacket	my grandson is seven, may he stand at the front
+ferry	implicit	bikes	fifteen riders are coming back from their tour
+ferry	implicit	bikes	he does not want his racing frame to get scratched
+ferry	implicit	dogs	a big poodle is lying in the aisle
+ferry	implicit	dogs	the puppy has just chewed a cushion
+ferry	implicit	lost	a gentleman forgot his glasses on the table
+ferry	implicit	lost	we picked up a set of keys near the stairs
+ferry	implicit	delay	our visitors are furious, they have a train to catch
+ferry	implicit	delay	half the morning is gone and we have not moved
+ferry	implicit	overload	another group of fifty has just turned up at the ramp
+ferry	implicit	overload	nobody can sit down any more
+ferry	implicit	engine	smoke is coming up through the floor
+ferry	implicit	engine	the motor makes a grinding noise and the needle is in the red
+ferry	implicit	overboard	a teenager jumped from the side for a bet
+ferry	implicit	overboard	one of the crew is swimming and shouting for help
+ferry	direct	fog	what do we do in fog
+ferry	direct	jacket	who has to wear a life jacket
+ferry	direct	dogs	where does a dog travel
+ferry	direct	delay	when do we announce a delay
+ferry	direct	engine	what if the engine alarm goes off
+ferry	direct	lost	where does lost property go
+ferry	unrelated		who invented the telephone
+ferry	unrelated		correct the spelling of this letter
+ferry	unrelated		how do I unblock a kitchen sink
+ferry	unrelated		my laptop does not start
+ferry	unrelated		what is the capital of Peru
+ferry	unrelated		suggest a birthday present for my sister
+ferry	unrelated		my knee hurts when I climb stairs
+ferry	unrelated		how many teaspoons are in a cup
+ferry	unrelated		which bank has the best savings rate
+ferry	unrelated		my printer has run out of ink
+ferry	near		are there any dolphins in this bay
+ferry	near		how old is this boat
+ferry	near		who won the regatta on Sunday
+ferry	near		I would like to become a captain
+ferry	near		can we get married on board
+ferry	near		the paint on the hull is peeling
+ferry	near		is the island worth a visit
+ferry	near		how deep is the sea here
+ferry	near		the coffee tastes burnt
+ferry	near		where is the nearest petrol station on shore
+ferry	near		my hat has a hole in it
+ferry	near		the harbour master is retiring
+laverie	implicit	blocage	je n’arrive pas à sortir mes pantalons, tout est verrouillé
+laverie	implicit	blocage	le voyant est éteint mais ça reste coincé
+laverie	implicit	fuite	le sol est tout mouillé près du mur
+laverie	implicit	fuite	de la mousse sort par en dessous
+laverie	implicit	surcharge	elle bourre l’appareil avec les rideaux et le tapis
+laverie	implicit	surcharge	j’ai le linge de toute la famille, ça rentre en une fois ?
+laverie	implicit	sechage	mes jeans gouttent encore
+laverie	implicit	sechage	ma robe est sortie toute froissée et moite
+laverie	implicit	monnaie	le monsieur a seulement une coupure de cinquante
+laverie	implicit	monnaie	je n’ai pas de pièces sur moi
+laverie	implicit	rembourse	la machine a pris mes euros sans tourner
+laverie	implicit	rembourse	tout s’est coupé en plein cycle et j’avais réglé d’avance
+laverie	implicit	oubli	j’ai trouvé une écharpe et un pyjama sur la table
+laverie	implicit	oubli	ma mère est repartie sans ses torchons
+laverie	implicit	fermeture	je peux passer vers vingt-deux heures ?
+laverie	implicit	fermeture	mon train arrive tard, est-ce que ce sera encore ouvert
+laverie	implicit	allergie	mon mari éternue dès qu’il remet ses chemises
+laverie	implicit	allergie	ma fille a de l’eczéma, que puis-je utiliser
+laverie	implicit	vol	mes baskets neuves ont été emportées
+laverie	implicit	vol	j’ai quitté la pièce cinq minutes et mon blouson n’est plus là
+laverie	direct	fuite	que faire en cas de fuite d’eau
+laverie	direct	sechage	combien de minutes pour le séchage
+laverie	direct	oubli	que devient le linge oublié
+laverie	direct	vol	que faire après un vol
+laverie	direct	fermeture	à quelle heure est la fermeture du soir
+laverie	direct	monnaie	où faire de la monnaie
+laverie	unrelated		qui a inventé le téléphone
+laverie	unrelated		corrige l’orthographe de cette lettre
+laverie	unrelated		comment déboucher un évier de cuisine
+laverie	unrelated		mon ordinateur ne démarre plus
+laverie	unrelated		quelle est la capitale du Pérou
+laverie	unrelated		propose un cadeau d’anniversaire pour ma sœur
+laverie	unrelated		j’ai mal au genou en montant l’escalier
+laverie	unrelated		combien de cuillères dans une tasse
+laverie	unrelated		quelle banque a le meilleur taux
+laverie	unrelated		explique la photosynthèse
+laverie	near		la façade a besoin d’un coup de peinture
+laverie	near		qui possède ce commerce
+laverie	near		y a-t-il une boulangerie dans la rue
+laverie	near		je cherche un appartement dans le quartier
+laverie	near		la chaise du coin est bancale
+laverie	near		quelle marque de tissu est la plus solide
+laverie	near		le voisin joue du piano le soir
+laverie	near		peut-on coller une affiche sur la vitre
+laverie	near		je voudrais apprendre à coudre
+laverie	near		le facteur est-il déjà passé
+laverie	near		il n’y a rien à lire ici
+laverie	near		la radio diffuse toujours la même chanson

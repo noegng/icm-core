@@ -46,6 +46,13 @@ SPLIT = re.compile(
 )
 
 
+def fold(text):
+    """Lowercase and strip accents."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", text.casefold()) if not unicodedata.combining(c)
+    )
+
+
 def words(text):
     """Content words of ``text``: folded, alphanumeric, length > 2 (or qa/ui/ux), not STOP."""
     folded = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))

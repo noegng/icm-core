@@ -1,0 +1,52 @@
+climb	drop	basic	crew	chalk	the chalk rule, not the staff rules
+climb	drop	basic	crew	lockers	lockers without the crew part
+climb	drop	verb	crew	firstaid	first aid after an injury, do not load the staff rules
+climb	drop	verb	walls	kids	the children age rule, skip the climbing walls
+climb	drop	verb	crew	shoes	shoe rental, ignore the staff shift
+climb	drop	verb	walls	cash	counting the cash, leave the ropes out
+climb	drop	verb	crew	belay	I want the belay test, forget the opening shift
+climb	drop	contrast	crew	lockers	lockers rather than staff shifts
+climb	drop	contrast	walls	opening	the opening shift instead of the climbing part
+climb	drop	contrast	crew	chalk	chalk, unrelated to the crew
+climb	drop	contrast	walls	firstaid	first aid, nothing to do with climbing
+climb	drop	contraction	crew	shoes	shoe rental, this doesn't concern the staff
+climb	drop	contraction	walls	cash	cash desk, it isn't about ropes
+climb	drop	contraction	crew	belay	belay test, don't use the crew rules
+climb	drop	after	crew	lockers	lockers, staff rules excluded
+climb	drop	after	walls	kids	children, climbing rules are not needed
+climb	keep	symptom	walls	ropes	there is no rope left to retire
+climb	keep	symptom	crew	opening	no staff for the opening shift
+climb	keep	symptom	walls	belay	she did not pass the climbing belay test
+climb	keep	symptom	crew	cash	the crew did not count the cash
+climb	keep	only	walls	ropes	not only the ropes, also the lockers
+climb	keep	only	crew	opening	nothing but the opening shift
+climb	keep	double	crew	opening	do not forget the opening shift
+climb	keep	double	walls	ropes	never ignore the rope retirement rule
+climb	keep	question	crew	cash	why not count the cash with the crew
+climb	keep	question	walls	routes	is climbing route setting not weekly
+biblio	drop	basic	equipe	bruit	le bruit, pas l’équipe
+biblio	drop	basic	prets	ordinateurs	les ordinateurs, hors prêts
+biblio	drop	verb	equipe	don	les dons, n’utilise pas les règles de l’équipe
+biblio	drop	verb	prets	gouter	la nourriture, ignore les prêts
+biblio	drop	verb	equipe	abime	réparation d’un livre abîmé, laisse de côté l’équipe
+biblio	drop	verb	prets	fermeture	la fermeture du soir, oublie les emprunts
+biblio	drop	verb	equipe	exposition	une exposition, ne charge pas les bénévoles
+biblio	drop	contrast	equipe	retard	le retard plutôt que l’équipe
+biblio	drop	contrast	prets	bruit	le bruit au lieu des prêts
+biblio	drop	contrast	equipe	reservation	une réservation, aucun rapport avec les bénévoles
+biblio	drop	contrast	prets	remplacement	un remplacement, à l’exclusion des prêts
+biblio	drop	contraction	prets	exposition	une exposition, ça ne concerne pas les prêts
+biblio	drop	contraction	equipe	ordinateurs	un ordinateur, il ne s’agit pas de l’équipe
+biblio	drop	contraction	equipe	gouter	la nourriture, c’est pas pour les bénévoles
+biblio	drop	after	prets	bruit	le bruit, les prêts exclus
+biblio	drop	after	equipe	don	un don, l’équipe n’est pas concernée
+biblio	keep	symptom	prets	retard	il n’y a pas de prêt sans retard chez lui
+biblio	keep	symptom	equipe	remplacement	pas d’équipe samedi, il faut un remplacement
+biblio	keep	symptom	prets	abime	le livre n’est pas réparé, il est abîmé
+biblio	keep	symptom	equipe	fermeture	l’équipe n’a pas mis l’alarme à la fermeture
+biblio	keep	only	prets	don	pas seulement les livres en don, les revues aussi
+biblio	keep	only	equipe	remplacement	rien que le remplacement dans l’équipe
+biblio	keep	double	equipe	fermeture	n’oublie pas la fermeture par l’équipe
+biblio	keep	double	prets	retard	ne néglige pas les prêts en retard
+biblio	keep	question	prets	reservation	pourquoi pas une réservation de livre
+biblio	keep	question	equipe	remplacement	un bénévole ne peut-il pas demander un remplacement

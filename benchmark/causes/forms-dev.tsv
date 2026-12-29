@@ -1,0 +1,140 @@
+1	drop	please don't touch billing
+1	drop	a refund (not billing)
+1	drop	refund only, billing is out of scope
+1	drop	refund, with no invoice
+1	drop	the refund rule without opening any ticket
+1	drop	don't mention invoices or tickets
+1	drop	neither billing nor support
+1	drop	everything except billing
+1	drop	I don't want the billing rules
+1	drop	we do not need any billing advice
+1	drop	please keep billing out of this
+1	drop	leave aside the billing part
+1	drop	this has nothing to do with invoices
+1	drop	avoid billing topics
+1	drop	ne parle pas de facturation
+1	drop	je ne veux pas des factures
+1	drop	il ne faut pas ouvrir la facturation
+1	drop	sans parler de facturation
+1	drop	on laisse la facturation de côté
+1	drop	ne tiens pas compte des factures
+1	drop	surtout pas la facturation
+1	drop	hors facturation et support
+1	drop	tout sauf la facturation
+1	drop	la facturation ne m’intéresse pas
+1	drop	ne regarde ni les factures ni les tickets
+1	drop	excluding invoices
+1	drop	billing aside, how do refunds work
+1	drop	ignore billing
+1	drop	not about invoices
+1	drop	c’est hors sujet la facturation
+1	keep	the invoice was not paid
+1	keep	the customer does not accept the invoice
+1	keep	I did not receive my invoice
+1	keep	we never got an invoice
+1	keep	my invoice is not correct
+1	keep	there are no open tickets
+1	keep	the ticket is still not closed
+1	keep	billing is not working
+1	keep	a refund without an invoice
+1	keep	an order without invoice, what do I do
+1	keep	I cannot open the billing page
+1	keep	can I not pay the invoice twice
+1	keep	don't lose the ticket number
+1	keep	do not send the invoice before Monday
+1	keep	do not close a ticket too early
+1	keep	should we not send an invoice
+1	keep	why is there no invoice
+1	keep	not every invoice is paid
+1	keep	not all tickets are urgent
+1	keep	customers without tickets wait longer
+1	keep	the invoice should not mention support
+1	keep	je n’ai pas reçu la facture
+1	keep	je n’ai pas de facture
+1	keep	il n’a jamais eu de ticket
+1	keep	la facture n’est pas arrivée
+1	keep	ne perds pas les tickets
+1	keep	il ne faut pas oublier la facture
+1	keep	n’envoie pas la facture avant lundi
+1	keep	un client sans facture demande un avoir
+1	keep	pas encore de facture
+1	keep	on ne peut pas ignorer une facture
+1	keep	you can't ignore a ticket
+1	keep	what if I forget the invoice
+1	keep	I forgot the invoice
+1	keep	que faire si on oublie la facture
+1	keep	can we skip the invoice for small orders
+1	keep	the client left the invoice out
+1	keep	what happens when we ignore a ticket
+1	keep	instead of one invoice he got two
+1	keep	avoid duplicate invoices
+1	keep	je veux éviter une facture en double
+1	keep	je n’ai plus de tickets
+2	drop	the menu price, kitchen excluded
+2	drop	just the price, no recipes please
+2	drop	please ignore everything about delivery
+2	drop	I am not asking about the kitchen
+2	drop	this is not a delivery question
+2	drop	don't bother with delivery
+2	drop	you can skip the kitchen rules
+2	drop	no need for the kitchen rules
+2	drop	setting delivery aside, what is the opening time
+2	drop	not interested in recipes
+2	drop	the kitchen is irrelevant here
+2	drop	allergy rules only, nothing on delivery
+2	drop	let's not talk about delivery
+2	drop	without any of the kitchen stuff
+2	drop	not the kitchen, the dining room
+2	drop	pas besoin des recettes
+2	drop	inutile de regarder la cuisine
+2	drop	ça n’a rien à voir avec la livraison
+2	drop	je ne parle pas de la livraison
+2	drop	on oublie la cuisine
+2	drop	peu importe la livraison
+2	drop	ce n’est pas une question de cuisine
+2	drop	mets la cuisine de côté
+2	drop	pas la peine de charger la livraison
+2	drop	ni cuisine ni livraison
+2	drop	en dehors de la cuisine
+2	drop	les règles de livraison ne s’appliquent pas
+2	drop	laisse la livraison
+2	drop	non pas la cuisine mais la salle
+2	drop	sauf la cuisine
+2	keep	the courier did not come
+2	keep	the delivery is not here yet
+2	keep	we do not have a recipe for that
+2	keep	nobody is in the kitchen
+2	keep	the kitchen has no gas
+2	keep	don't send the courier twice
+2	keep	a recipe without sugar
+2	keep	no courier is available tonight
+2	keep	is delivery not free above forty euros
+2	keep	not a single delivery arrived
+2	keep	the delivery is not needed any more, how do I cancel
+2	keep	do not leave the kitchen alone
+2	keep	never leave the kitchen unattended
+2	keep	the cook ignored the recipe
+2	keep	I do not understand the recipe
+2	keep	we do not need a courier tonight
+2	keep	don't open the kitchen before ten
+2	keep	they left the delivery outside
+2	keep	why don't we use the kitchen
+2	keep	which recipe does not contain nuts
+2	keep	the kitchen must not close early
+2	keep	le livreur n’est pas venu
+2	keep	la livraison n’est pas gratuite
+2	keep	aucune livraison ce soir
+2	keep	il manque une recette
+2	keep	la cuisine ne ferme pas avant minuit
+2	keep	je ne trouve pas la recette
+2	keep	une recette sans sel
+2	keep	le livreur refuse de monter sans pourboire
+2	keep	ne laisse pas la cuisine sale
+2	keep	on n’a pas de livreur aujourd’hui
+2	keep	ne jamais laisser la cuisine sans surveillance
+2	keep	pourquoi la livraison n’est pas partie
+2	keep	la recette ne précise pas la cuisson
+2	keep	pas de livraison après 22 heures
+2	keep	le client ne veut pas de livraison
+2	keep	le plat n’est pas dans la recette
+2	keep	la cuisine est fermée, pas la salle

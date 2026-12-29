@@ -10,7 +10,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from . import __version__, backends, doctor, enrich, hooks, integrate, mcp_server
+from . import __version__, backends, doctor, enrich, graph, hooks, integrate, lifecycle, mcp_server, receipt
 from .app import Session, SetupError
 from .frontmatter import FrontMatterError
 from .library import scan
@@ -68,11 +68,24 @@ def build_parser():
     s.add_argument("query", nargs="+")
     s.add_argument("--limit", type=int, default=10)
     s.add_argument("--private", action="store_true", help="include private prefixes")
+    lifecycle_args(s)
     s = sub.add_parser("route", help="prepare the bounded context for a request")
     s.add_argument("query", nargs="+")
     s.add_argument("--budget", type=int)
     s.add_argument("--json", action="store_true")
     s.add_argument("--private", action="store_true", help="include private prefixes")
+    lifecycle_args(s)
+    s.add_argument("--explain", action="store_true", help="say why each candidate was kept or dropped")
+    s.add_argument("--receipt", metavar="FILE", help="write a replayable receipt (without the request)")
+    s.add_argument("--with-request", action="store_true", help="also store the request text in the receipt")
+    s = sub.add_parser("replay", help="route again from a receipt and compare the decision")
+    s.add_argument("receipt")
+    s.add_argument("query", nargs="*", help="the request, unless the receipt holds it")
+    s.add_argument("--private", action="store_true", help="allow a receipt that included private prefixes")
+    s = sub.add_parser("impact", help="list what depends on a card or CONTEXT.md, and what does not")
+    s.add_argument("path")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--private", action="store_true", help="also name private cards")
     sub.add_parser("shell", help="route several requests interactively")
     s = sub.add_parser("eval", help="score routing on a JSON file {request: [expected paths]}")
     s.add_argument("cases")
@@ -83,6 +96,10 @@ def build_parser():
     s.add_argument("--home", help="also inspect client configuration under this HOME")
     s.add_argument("--routing", action="store_true",
                    help="also lint routing: unreachable cards, collisions, auto_weak candidates, icm.compiled.json")
+    s.add_argument("--coverage", action="store_true",
+                   help="also check lifecycles, dates, references and rules that can no longer be served")
+    s.add_argument("--as-of", type=date_arg, metavar="DATE", help="date used by --coverage (default: today)")
+    s.add_argument("--private", action="store_true", help="name private cards in --coverage findings")
     s = sub.add_parser("enrich", help="compile tags, weak words, intents and eval cases into icm.compiled.json")
     s.add_argument("--provider", choices=["heuristic", "command"], default="heuristic",
                    help="heuristic: local and deterministic (default); command: an external program you name")
@@ -105,6 +122,20 @@ def build_parser():
     s = sub.add_parser("setup-model", help="download the pinned E5 model and o200k vocabulary (network)")
     s.add_argument("--no-tokens", action="store_true")
     return p
+
+
+def lifecycle_args(parser):
+    parser.add_argument("--history", action="store_true",
+                        help="also return superseded, rejected, archived and expired sections, marked as such")
+    parser.add_argument("--as-of", type=date_arg, metavar="DATE", help="rules in force on DATE (default: today)")
+    parser.add_argument("--scope", action="append", default=[], metavar="NAME",
+                        help="leave out cards declared for other scopes (repeatable)")
+
+
+def date_arg(value):
+    if lifecycle.iso_date(value) is None:
+        raise argparse.ArgumentTypeError("expected a YYYY-MM-DD date")
+    return value
 
 
 def timeout_arg(value):
@@ -135,6 +166,42 @@ def show_route(result, as_json, out):
     out.write((result["contexte"] or "No context selected.") + "\n")
     if result.get("suggestions_text"):
         out.write(result["suggestions_text"] + "\n")
+
+
+def show_reasons(result, out):
+    """The withheld cards, then the explanation, in plain lines."""
+    for w in result.get("withheld", []):
+        out.write(f"Withheld: {w['id']} ({w['reason']})"
+                  + (f", replaced by {w['superseded_by']}" if "superseded_by" in w else "") + "\n")
+    if "explain" not in result:
+        return
+    info = result["explain"]
+    view = info["view"]
+    out.write(f"View: {view['selection']} as of {view['as_of']}, history {'on' if view['history'] else 'off'}, "
+              f"scopes {view['scopes'] or 'any'}; {info['sections_considered']} sections considered, "
+              f"withheld {info['sections_withheld'] or 'none'}\n")
+    for clause in info["clauses"]:
+        out.write(f"Clause {clause['clause']!r} → {clause['how']}"
+                  + (f", negated {clause['negated']}" if clause["negated"] else "") + "\n")
+        for c in clause["candidates"]:
+            score = f"{c['score']:.4f} clues {c['clues']} " if "score" in c else ""
+            out.write(f"  {c['id']}  {score}{c['verdict']}\n")
+
+
+def run_replay(session, args, out):
+    """Exit 0 when the decision is the same, 1 when it changed."""
+    old = receipt.read(args.receipt)
+    query = " ".join(args.query) or old.get("request")
+    if not query:
+        raise SetupError("This receipt does not hold the request: pass it after the file name.")
+    options = old["options"]
+    if options["include_private"] and not args.private:
+        raise SetupError("This receipt was made with private prefixes. Pass --private to replay it.")
+    new = session.receipt(query, options)
+    report = receipt.compare(old, new)
+    out.write(json.dumps({**report, "before": old["decision"], "after": new["decision"]},
+                         ensure_ascii=False, indent=2) + "\n")
+    return 0 if report["same_decision"] else 1
 
 
 def init(target, example):
@@ -215,7 +282,8 @@ def main(argv=None, out=None):
         if args.command == "hook":
             return hooks.main(args.client, args.library, args.state)
         if args.command == "doctor":
-            return doctor.main(args.library, args.state, args.home, args.json, out, args.routing)
+            return doctor.main(args.library, args.state, args.home, args.json, out, args.routing,
+                               args.coverage, args.as_of, args.private)
         if args.command == "setup-model":
             done = backends.setup_model(tokens=not args.no_tokens)
             out.write(("Downloaded: " + ", ".join(done) if done else "Already present.") + "\n")
@@ -230,6 +298,9 @@ def main(argv=None, out=None):
             stale = [p.relative_to(session.library).as_posix() for p, s in catalogs.items()
                      if not p.exists() or p.read_text(encoding="utf-8") != s]
             out.write(f"{len(records)} sections, {len(catalogs)} catalogues. Stale: {stale}\n")
+            odd = {r["path"] for r in records.values() if r.get("lifecycle", {}).get("problems")}
+            if odd:
+                out.write(f"{len(odd)} card(s) with lifecycle fields Core ignores: see icm-core doctor --coverage\n")
             st = enrich.status(session.library, session.profile.compiled, session.profile.messages["rules_label"],
                                session.profile.private)
             if st["present"]:
@@ -272,7 +343,8 @@ def main(argv=None, out=None):
         if args.command == "search":
             if args.limit < 1:
                 raise SetupError("Limit must be positive")
-            db, router, _ = session.open_router()
+            db, router, _ = session.open_router(view=session.view(history=args.history, as_of=args.as_of,
+                                                                  scopes=args.scope))
             with closing(db):
                 exclude = () if args.private else session.profile.private
                 ranked = router.rank(" ".join(args.query), exclude=exclude)[: args.limit]
@@ -282,7 +354,26 @@ def main(argv=None, out=None):
             budget = args.budget
             if budget is not None and budget < 1:
                 raise SetupError("Budget must be positive")
-            show_route(session.route(" ".join(args.query), budget, args.private), args.json, out)
+            if args.with_request and not args.receipt:
+                raise SetupError("--with-request only applies to --receipt FILE")
+            query = " ".join(args.query)
+            if args.receipt:
+                options = session.options(budget, args.private, args.history, args.as_of, args.scope)
+                result, record = session.route_with_receipt(query, options, args.with_request, args.explain)
+                receipt.write(args.receipt, record)
+            else:
+                result = session.route(query, budget, args.private, history=args.history, as_of=args.as_of,
+                                       scopes=args.scope, explain=args.explain)
+            show_route(result, args.json, out)
+            if not args.json:
+                show_reasons(result, out)
+            return 0
+        if args.command == "replay":
+            return run_replay(session, args, out)
+        if args.command == "impact":
+            report = graph.impact(session, args.path, args.private)
+            out.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n" if args.json
+                      else graph.show(report))
             return 0
         if args.command == "eval":
             cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))

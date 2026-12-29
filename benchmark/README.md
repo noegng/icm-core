@@ -4,6 +4,16 @@ Same 44 held-out requests, five contexts, one local model, deterministic grading
 No paid API call. Start with [RESULTS.md](RESULTS.md), then [PROTOCOL.md](PROTOCOL.md)
 (written and frozen before measuring) and [AMENDMENTS.md](AMENDMENTS.md).
 
+Later benches, each with its own protocol, freeze and results:
+
+| Folder | Question |
+|---|---|
+| [`followup/`](followup/RESULTS.md) | a public root on misses, weaker common verbs, a body fallback |
+| [`implicit/`](implicit/RESULTS.md) | requests that name no card |
+| [`lifecycle/`](lifecycle/RESULTS.md) | replaced, refused and past rules |
+| [`causes/`](causes/RESULTS.md) | why implicit and negated requests fail |
+| [`addendum/`](addendum/RESULTS.md) | `lifecycle/` and `causes/` corrected after review, tested on new cases |
+
 ## Files
 
 | Path | Content |

@@ -1,0 +1,121 @@
+{
+ "created": "2026-12-29T05:37:32+00:00",
+ "freeze": "5bda6d11c57a96a01f24bdea32b088979bed07409e84f76cff84492e54ba4646",
+ "load_after": [
+  18.63,
+  14.26,
+  9.79
+ ],
+ "load_before": [
+  18.63,
+  14.26,
+  9.79
+ ],
+ "ms": {
+  "e5: open the router": {
+   "median": 0.888,
+   "n": 108,
+   "quartiles": [
+    0.806,
+    1.022
+   ]
+  },
+  "e5: read": {
+   "median": 0.006,
+   "n": 108,
+   "quartiles": [
+    0.004,
+    0.009
+   ]
+  },
+  "e5: route": {
+   "median": 8.582,
+   "n": 108,
+   "quartiles": [
+    7.843,
+    10.819
+   ]
+  },
+  "e5: search": {
+   "median": 8.75,
+   "n": 108,
+   "quartiles": [
+    7.77,
+    9.983
+   ]
+  },
+  "lexical: bm25 route": {
+   "median": 0.09,
+   "n": 540,
+   "quartiles": [
+    0.073,
+    0.145
+   ]
+  },
+  "lexical: bm25 search": {
+   "median": 0.054,
+   "n": 540,
+   "quartiles": [
+    0.043,
+    0.098
+   ]
+  },
+  "lexical: open the router": {
+   "median": 0.745,
+   "n": 540,
+   "quartiles": [
+    0.665,
+    0.798
+   ]
+  },
+  "lexical: read": {
+   "median": 0.003,
+   "n": 540,
+   "quartiles": [
+    0.003,
+    0.005
+   ]
+  },
+  "lexical: route": {
+   "median": 0.242,
+   "n": 540,
+   "quartiles": [
+    0.195,
+    0.331
+   ]
+  },
+  "lexical: search": {
+   "median": 0.11,
+   "n": 540,
+   "quartiles": [
+    0.095,
+    0.175
+   ]
+  }
+ },
+ "source": {
+  "__init__.py": "79d6fb914f417a57faca2c0379440c6ab06cddb73a15b4e078e2a69890cee568",
+  "__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+  "app.py": "66c7d97ba14715cd6b2a57e625636ccad87ca92883f9fd90c3d98d9c236ce790",
+  "backends.py": "8117e068096eb47e4216fa42c55ab483b9e1c2b6f4f22fd557c88575baad2ee3",
+  "cli.py": "ed5e27fd4b86aba997b49f0b3fce23af5e6636504ea732290d025033d5a2a804",
+  "coverage.py": "75a18e68f427da3e82525542079743e504824a9e3a83fb3b4f315f28fbd7b3df",
+  "doctor.py": "e0ef8aba21ddd3cd33e711480f61614b819c8f1bad36e9194970e840047d78ab",
+  "engine.py": "62d2eff3ea326d97d131b5cca021d517a7687d8a6c1db24e2b6258221030b1e3",
+  "enrich.py": "f04367ee1572e8f4983950399bbc0d94e607347a8133ba0fb83bcc1f7e0b0920",
+  "fallback.py": "cbdcc8e14f4310010b5d946385d476d639b0d8655a1c4fb2cc3143535a19e191",
+  "frontmatter.py": "a5edca5461bd563a293b4622a8f6f841cd4c6135d4d005e1cc3e90e8e935ecad",
+  "graph.py": "de9b2194fee22a689dd310e4f7cd619664bc8a830a5a53e25ad5618162fdf4c4",
+  "hooks.py": "f7195198cd5f62e089f56201c00689d6a2ecbc46d1e502a9a92851a8238d5c59",
+  "integrate.py": "f81e7f3dc1200febacb7707b6c2c0958849e3b65a9746d5ce03cee3f397ab5f6",
+  "library.py": "89ad206ac810c8545aa51828b0b46f9a2bcb40d20034e6fbb09c3395b962dd2d",
+  "lifecycle.py": "a7f1c35ce967e0e3c99da08c3f2950eb5c9020077d84a265613a50d797b91d26",
+  "lint.py": "08f59024c011135deed30738cb29935ce6d39ba7a4e14d1b72816f280997ee77",
+  "mcp_server.py": "86d24a5f0422474ffce822ea8a0ab7110b24c2b1684f5fbf7a36ba3b4b5425e6",
+  "negation.py": "da7a4c6760611b36626359545e73b60d4af207a0976c7b68c41224427e5f430f",
+  "profile.py": "3f4056fcedd5055516983674e32315d070ba9f5d2c766b242f190b21937ca804",
+  "receipt.py": "00989aabfc55cf942e9694b061e34c836a24f04680ea24821860f66d107eb8a7",
+  "store.py": "2e0a59954994ca7da481eb1961fecdebb6312cbe23367bb3ea01724cb6b903cd",
+  "text.py": "65218f3989ac7e6588c097a33b1d9b49adf571271f3876905d9690360a1656af"
+ }
+}

@@ -33,6 +33,50 @@ class IntentCase(LibraryCase):
         return session.route(query, **kw)
 
 
+class IntentMenu(IntentCase):
+    """[intents] menu: a close phrasing is listed with its words, never loaded."""
+
+    QUERY = "everything goes red since yesterday"
+
+    def options(self, menu):
+        path = self.lib / "icm.toml"
+        self.original = getattr(self, "original", None) or path.read_text(encoding="utf-8")
+        path.write_text("hint_on_miss = true\n" + self.original
+                        + f"\n[intents]\nmenu = {str(menu).lower()}\n", encoding="utf-8")
+
+    def test_a_close_phrasing_is_listed_and_not_loaded(self):
+        self.options(False)
+        before = self.route(self.QUERY)
+        self.assertEqual((before["selection"], before["suggestions"]), ([], []))
+        self.options(True)
+        result = self.route(self.QUERY)
+        self.assertEqual([s["id"] for s in result["suggestions"]], [FLAKY + "#0"])
+        self.assertIn('(e.g. "the build goes red at random', result["suggestions_text"])
+        self.assertEqual((result["selection"], result["contexte"], result["incertain"]), ([], "", [self.QUERY]))
+
+    def test_the_menu_stays_within_the_budget(self):
+        self.options(True)
+        self.assertEqual(self.route(self.QUERY, budget=5)["suggestions"], [])
+
+    def test_private_and_negated_cards_are_not_listed(self):
+        self.options(True)
+        add_front(self.lib / "personal/preferences.md", 'intents:\n  - "the calendar goes red before my holidays"\n')
+        add_front(self.lib / "operations/incident.md", 'intents:\n  - "the status page goes red for our customers"\n')
+        result = self.route(self.QUERY)
+        self.assertNotIn("personal/", json.dumps(result))
+        self.assertIn("operations/incident.md#0", [s["id"] for s in result["suggestions"]])
+        listed = self.route("everything goes red since yesterday not an incident")["suggestions"]
+        self.assertTrue(listed)
+        self.assertFalse([s for s in listed if s["id"].startswith("operations/")])
+
+    def test_a_routed_request_is_unchanged(self):
+        query = "How should I paginate this list endpoint?"
+        self.options(False)
+        before = self.route(query)
+        self.options(True)
+        self.assertEqual(self.route(query), before)
+
+
 class LexicalIntents(IntentCase):
     def test_implicit_request_routes_through_an_intent(self):
         result = self.route("my build goes red at random")

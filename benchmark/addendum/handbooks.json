@@ -1,0 +1,357 @@
+{
+ "ferry": {
+  "split": "test",
+  "language": "en",
+  "root": "Ask the skipper when no rule answers.",
+  "folders": {
+   "deck": "Rules for the deck.",
+   "cabin": "Rules for the cabin.",
+   "bridge": "Rules for the bridge."
+  },
+  "domain_tags": {
+   "deck": "deck",
+   "cabin": "cabin",
+   "bridge": "bridge"
+  },
+  "negations": {},
+  "cards": {
+   "fog": {
+    "folder": "bridge",
+    "title": "Fog",
+    "tags": [
+     "fog",
+     "visibility"
+    ],
+    "value": "\\b(6|six) knots\\b",
+    "body": "Slow down to 6 knots and sound the horn every two minutes.",
+    "intents": [
+     "I can barely make out the bow",
+     "everything around us has gone white",
+     "the shore vanished a moment ago",
+     "we cannot tell where the buoy is"
+    ]
+   },
+   "seasick": {
+    "folder": "cabin",
+    "title": "Seasickness",
+    "tags": [
+     "seasickness",
+     "nausea"
+    ],
+    "value": "\\bginger\\b",
+    "body": "Offer ginger tablets and a seat near the middle of the boat.",
+    "intents": [
+     "he has turned green and is holding his belly",
+     "she wants to throw up",
+     "the waves are making my son feel awful",
+     "somebody needs a paper bag"
+    ]
+   },
+   "jacket": {
+    "folder": "deck",
+    "title": "Life jackets",
+    "tags": [
+     "life",
+     "jacket"
+    ],
+    "value": "\\b(12|twelve)\\b",
+    "body": "Everyone under 12 wears a life jacket on the open deck.",
+    "intents": [
+     "my daughter wants to run around outside",
+     "does the little one need something to float",
+     "toddlers are playing by the railing",
+     "is there any protection for kids up there"
+    ]
+   },
+   "bikes": {
+    "folder": "deck",
+    "title": "Bicycles",
+    "tags": [
+     "bicycle",
+     "rack"
+    ],
+    "value": "\\b(9|nine)\\b",
+    "body": "Take at most 9 bicycles and strap them to the rack.",
+    "intents": [
+     "a cycling club wants to cross together",
+     "where can I leave my two wheels",
+     "they are arriving with helmets and panniers",
+     "can I ride straight on board"
+    ]
+   },
+   "dogs": {
+    "folder": "cabin",
+    "title": "Dogs",
+    "tags": [
+     "dog",
+     "muzzle"
+    ],
+    "value": "\\bstern\\b",
+    "body": "A dog travels at the stern, on a lead.",
+    "intents": [
+     "my labrador is coming along",
+     "he barks at everybody inside",
+     "can my four-legged friend sit with me",
+     "somebody is afraid of the animal next to her"
+    ]
+   },
+   "lost": {
+    "folder": "cabin",
+    "title": "Lost property",
+    "tags": [
+     "lost",
+     "property"
+    ],
+    "value": "\\bpurser\\b",
+    "body": "Hand any lost property to the purser before docking.",
+    "intents": [
+     "I left my umbrella on a seat yesterday",
+     "there is a wallet under the bench",
+     "a phone is ringing and nobody claims it",
+     "she cannot find her scarf since the crossing"
+    ]
+   },
+   "delay": {
+    "folder": "bridge",
+    "title": "Delay",
+    "tags": [
+     "delay",
+     "timetable"
+    ],
+    "value": "\\b(20|twenty)\\b",
+    "body": "Announce any delay over 20 minutes and open the free coffee.",
+    "intents": [
+     "people keep asking when we finally leave",
+     "we should have been there half an hour ago",
+     "they will miss their connection because of us",
+     "still tied to the quay and the clock is running"
+    ]
+   },
+   "overload": {
+    "folder": "deck",
+    "title": "Full boat",
+    "tags": [
+     "capacity",
+     "passengers"
+    ],
+    "value": "\\b140\\b",
+    "body": "Stop boarding at 140 people and call the second boat.",
+    "intents": [
+     "there are still dozens waiting and no seat left",
+     "the queue goes back to the car park",
+     "it feels far too crowded",
+     "can we squeeze in one more coach party"
+    ]
+   },
+   "engine": {
+    "folder": "bridge",
+    "title": "Engine alarm",
+    "tags": [
+     "engine",
+     "alarm"
+    ],
+    "value": "\\bchannel 8\\b",
+    "body": "Stop the engine and call the port on channel 8.",
+    "intents": [
+     "a red light is blinking on the panel",
+     "there is a smell of burning from below",
+     "it coughed twice and then went silent",
+     "we are drifting and nothing responds"
+    ]
+   },
+   "overboard": {
+    "folder": "deck",
+    "title": "Man overboard",
+    "tags": [
+     "overboard",
+     "rescue"
+    ],
+    "value": "\\borange buoy\\b",
+    "body": "Throw the orange buoy and never lose sight of the person.",
+    "intents": [
+     "somebody just fell in",
+     "a man is in the water behind us",
+     "she slipped over the railing",
+     "I heard a splash and a scream"
+    ]
+   }
+  }
+ },
+ "laverie": {
+  "split": "test",
+  "language": "fr",
+  "root": "Appeler la gérante quand aucune règle ne répond.",
+  "folders": {
+   "machines": "Règles des machines.",
+   "salle": "Règles de la salle.",
+   "caisse": "Règles de la caisse."
+  },
+  "domain_tags": {
+   "machines": "machines",
+   "salle": "salle",
+   "caisse": "caisse"
+  },
+  "negations": {},
+  "cards": {
+   "blocage": {
+    "folder": "machines",
+    "title": "Hublot bloqué",
+    "tags": [
+     "hublot",
+     "blocage"
+    ],
+    "value": "\\b(3|trois) minutes\\b",
+    "body": "Attendre trois minutes puis tirer la languette grise.",
+    "intents": [
+     "la porte ne veut plus s’ouvrir",
+     "mes affaires sont prisonnières à l’intérieur",
+     "c’est fini mais impossible de récupérer ma chemise",
+     "j’ai beau tirer, rien ne vient"
+    ]
+   },
+   "fuite": {
+    "folder": "machines",
+    "title": "Fuite d’eau",
+    "tags": [
+     "fuite",
+     "inondation"
+    ],
+    "value": "\\bvanne bleue\\b",
+    "body": "Fermer la vanne bleue et poser le panneau jaune.",
+    "intents": [
+     "il y a une flaque qui grandit",
+     "mes chaussures sont trempées en passant devant",
+     "ça coule sous l’appareil du fond",
+     "le carrelage est couvert de mousse"
+    ]
+   },
+   "surcharge": {
+    "folder": "machines",
+    "title": "Tambour trop plein",
+    "tags": [
+     "tambour",
+     "charge"
+    ],
+    "value": "\\b(8|huit) kilos\\b",
+    "body": "Ne pas dépasser huit kilos par tambour.",
+    "intents": [
+     "puis-je mettre toute la couette et les draps ensemble",
+     "il fait un bruit énorme en tournant",
+     "elle veut tout laver d’un seul coup",
+     "j’ai trois sacs pour un seul passage"
+    ]
+   },
+   "sechage": {
+    "folder": "machines",
+    "title": "Séchage",
+    "tags": [
+     "séchage",
+     "sèche-linge"
+    ],
+    "value": "\\b(14|quatorze) minutes\\b",
+    "body": "Compter quatorze minutes par jeton, à chaleur moyenne.",
+    "intents": [
+     "mes pulls sont encore humides",
+     "combien de temps pour que ce soit prêt à plier",
+     "les serviettes ressortent mouillées",
+     "j’ai peur que ma laine rétrécisse"
+    ]
+   },
+   "monnaie": {
+    "folder": "caisse",
+    "title": "Monnaie",
+    "tags": [
+     "monnaie",
+     "jetons"
+    ],
+    "value": "\\bpharmacie\\b",
+    "body": "Envoyer le client à la pharmacie pour faire de la monnaie.",
+    "intents": [
+     "je n’ai qu’un billet de vingt",
+     "l’appareil refuse mes pièces",
+     "il me manque cinquante centimes en petit",
+     "où puis-je casser un gros billet"
+    ]
+   },
+   "rembourse": {
+    "folder": "caisse",
+    "title": "Remboursement",
+    "tags": [
+     "remboursement"
+    ],
+    "value": "\\bcarnet rouge\\b",
+    "body": "Noter le numéro dans le carnet rouge et rendre la somme le lendemain.",
+    "intents": [
+     "j’ai payé et rien n’a démarré",
+     "elle a avalé mon argent",
+     "je veux qu’on me rende mes quatre euros",
+     "ça s’est arrêté au milieu et j’ai perdu ma mise"
+    ]
+   },
+   "oubli": {
+    "folder": "salle",
+    "title": "Linge oublié",
+    "tags": [
+     "linge",
+     "oubli"
+    ],
+    "value": "\\b(10|dix) jours\\b",
+    "body": "Garder le linge oublié dix jours dans le panier vert.",
+    "intents": [
+     "quelqu’un a laissé un sac de vêtements hier",
+     "je ne retrouve plus mon jean depuis samedi",
+     "il reste une chaussette au fond",
+     "des draps traînent là depuis lundi"
+    ]
+   },
+   "fermeture": {
+    "folder": "salle",
+    "title": "Fermeture du soir",
+    "tags": [
+     "fermeture",
+     "horaires"
+    ],
+    "value": "\\b21 ?h ?30\\b",
+    "body": "Lancer le dernier lavage à 21 h 30 au plus tard.",
+    "intents": [
+     "puis-je encore venir après le dîner",
+     "il est tard, ai-je le temps d’en faire une",
+     "les lumières s’éteignent alors que je n’ai pas terminé",
+     "je sors du travail à vingt heures"
+    ]
+   },
+   "allergie": {
+    "folder": "salle",
+    "title": "Lessive sans parfum",
+    "tags": [
+     "lessive",
+     "parfum"
+    ],
+    "value": "\\bplacard du haut\\b",
+    "body": "Prendre la lessive sans parfum dans le placard du haut.",
+    "intents": [
+     "ma peau me gratte après chaque passage",
+     "mon bébé a des plaques rouges",
+     "l’odeur me donne mal au crâne",
+     "je ne supporte pas les produits habituels"
+    ]
+   },
+   "vol": {
+    "folder": "salle",
+    "title": "Vol",
+    "tags": [
+     "vol",
+     "plainte"
+    ],
+    "value": "\\b(48|quarante-huit) heures\\b",
+    "body": "Conserver les images de la caméra quarante-huit heures pour la police.",
+    "intents": [
+     "on m’a pris mon manteau pendant que je buvais un café",
+     "mon sac a disparu",
+     "un inconnu est parti avec mes affaires",
+     "quelqu’un a fouillé dans mon panier"
+    ]
+   }
+  }
+ }
+}

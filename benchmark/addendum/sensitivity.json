@@ -1,0 +1,175 @@
+{
+ "new_cases": {
+  "contexts_changed": 0,
+  "contexts_routed": 432,
+  "core_against_corrected_variants": {
+   "clause k=1 window=0.0": {
+    "losses": 9,
+    "p_two_sided": 0.823803,
+    "right": 94,
+    "wins": 11
+   },
+   "clause k=1 window=0.6": {
+    "losses": 9,
+    "p_two_sided": 0.823803,
+    "right": 94,
+    "wins": 11
+   },
+   "clause k=1 window=0.8": {
+    "losses": 9,
+    "p_two_sided": 0.823803,
+    "right": 94,
+    "wins": 11
+   },
+   "clause k=2 window=0.0": {
+    "losses": 3,
+    "p_two_sided": 1.0,
+    "right": 95,
+    "wins": 4
+   },
+   "clause k=2 window=0.6": {
+    "losses": 3,
+    "p_two_sided": 1.0,
+    "right": 97,
+    "wins": 2
+   },
+   "clause k=2 window=0.8": {
+    "losses": 3,
+    "p_two_sided": 1.0,
+    "right": 97,
+    "wins": 2
+   },
+   "clause k=3 window=0.0": {
+    "losses": 3,
+    "p_two_sided": 1.0,
+    "right": 96,
+    "wins": 3
+   },
+   "clause k=3 window=0.6": {
+    "losses": 3,
+    "p_two_sided": 0.625,
+    "right": 98,
+    "wins": 1
+   },
+   "clause k=3 window=0.8": {
+    "losses": 3,
+    "p_two_sided": 0.625,
+    "right": 98,
+    "wins": 1
+   },
+   "whole k=1 window=0.0": {
+    "losses": 7,
+    "p_two_sided": 0.803619,
+    "right": 94,
+    "wins": 9
+   },
+   "whole k=1 window=0.6": {
+    "losses": 7,
+    "p_two_sided": 0.629059,
+    "right": 93,
+    "wins": 10
+   },
+   "whole k=1 window=0.8": {
+    "losses": 7,
+    "p_two_sided": 0.480682,
+    "right": 92,
+    "wins": 11
+   },
+   "whole k=2 window=0.0": {
+    "losses": 2,
+    "p_two_sided": 1.0,
+    "right": 95,
+    "wins": 3
+   },
+   "whole k=2 window=0.6": {
+    "losses": 2,
+    "p_two_sided": 1.0,
+    "right": 95,
+    "wins": 3
+   },
+   "whole k=2 window=0.8": {
+    "losses": 2,
+    "p_two_sided": 0.6875,
+    "right": 94,
+    "wins": 4
+   },
+   "whole k=3 window=0.0": {
+    "losses": 2,
+    "p_two_sided": 1.0,
+    "right": 96,
+    "wins": 2
+   },
+   "whole k=3 window=0.6": {
+    "losses": 2,
+    "p_two_sided": 1.0,
+    "right": 96,
+    "wins": 2
+   },
+   "whole k=3 window=0.8": {
+    "losses": 2,
+    "p_two_sided": 1.0,
+    "right": 95,
+    "wins": 3
+   }
+  },
+  "core_right": 96
+ },
+ "prompts": {
+  "EM": {
+   "menus": 20,
+   "prompt_changed": [],
+   "with_examples": 0
+  },
+  "EMI": {
+   "menus": 40,
+   "prompt_changed": [],
+   "with_examples": 27
+  },
+  "LM": {
+   "menus": 6,
+   "prompt_changed": [],
+   "with_examples": 0
+  },
+  "LMI": {
+   "menus": 25,
+   "prompt_changed": [],
+   "with_examples": 22
+  }
+ },
+ "retries": {
+  "changed": [],
+  "checked": 324
+ },
+ "variants": {
+  "changed": {
+   "clause k=2 window=0.0": {
+    "corrected": [
+     97,
+     9689,
+     56
+    ],
+    "frozen": [
+     95,
+     9793,
+     58
+    ]
+   },
+   "clause k=3 window=0.0": {
+    "corrected": [
+     98,
+     10899,
+     56
+    ],
+    "frozen": [
+     95,
+     11018,
+     58
+    ]
+   }
+  },
+  "chosen": {
+   "corrected": "whole k=3 window=0.6",
+   "frozen": "whole k=3 window=0.6"
+  }
+ }
+}

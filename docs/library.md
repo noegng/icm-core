@@ -24,11 +24,104 @@ split. A section id is `path/to/card.md#N`.
 | `triggers` | list | Phrases: the card is only injected when one appears. A trigger is a gate: one with a content word (3+ letters, not generic) also counts as a clue, a short one such as `q&a` still needs a label word. `/name` entries make a manual-only command |
 | `command` | string | `/name` shortcut that loads the whole card, which stays reachable in natural language |
 | `required_for` | list | Phrases that select the card before ranking. Set on the header; the whole card is then loaded (all its sections except dated lessons) |
+| `status` | string | `active`, `superseded`, `rejected` or `archived`. See [lifecycle](#lifecycle) |
+| `valid_from`, `valid_until` | date | First and last day the rule applies, `YYYY-MM-DD` |
+| `review_by` | date | After this day the rule is still served, with a note to verify it |
+| `applies_to` | list | Names of the projects or teams concerned (`--scope`) |
+| `superseded_by`, `supersedes`, `depends_on` | path, lists | Other files, as paths from the library root |
 | `intents` | list | Up to 20 one-line implicit phrasings ("the build goes red at random"). Used only for a request that would otherwise select nothing; the whole card is then loaded. See [implicit intents](#implicit-intents) |
 
 The header accepts a strict YAML subset: `key: value` scalars, quoted strings, flow
 lists `[a, "b"]` on one line, and block lists (`- item`). Anything else is refused
 with its line number.
+
+## Lifecycle
+
+A library keeps its past: replaced rules, refused proposals, old quotas. Without
+a mark, an old copy looks exactly like the rule in force. Mark it in the header:
+
+```yaml
+status: superseded
+valid_from: 2024-01-01
+valid_until: 2025-06-30
+superseded_by: development/api.md
+```
+
+**A card without these fields changes nothing.** It stays eligible, as before.
+Unknown values, such as `status: draft` written for another tool, are ignored,
+never hide the card and are reported by `check` and `doctor --coverage`.
+
+| The card is | By default | With `--history` |
+|---|---|---|
+| `active`, or has no status | served | served |
+| `superseded`, `rejected`, `archived` | left out | served, heading marked `HISTORY, not in force` |
+| outside `valid_from` … `valid_until` | left out | served, marked |
+| past `review_by` | served, marked `review due` | same |
+| private | left out | **left out** (only `--private` includes it) |
+
+* **Left out means absent.** The router is built from the admitted cards only,
+  word statistics included. An old card cannot win a ranking, hold a command,
+  reach the fallback stage or appear in the menu.
+* **Left out is not hidden.** The result lists the public cards that would have
+  answered under `withheld`, with the reason and the replacement.
+* **A past date.** `--as-of 2025-06-30` serves the rules in force that day. A
+  superseded card counts only if it has a `valid_until`; a rejected one never does.
+  Give the new card a `valid_from`, or both come back.
+* **Scope.** `--scope billing` leaves out the cards declared for other scopes.
+  Without it they are served with `applies only to …` in their heading.
+* **A retired folder.** The same fields work in a `CONTEXT.md` and apply to
+  everything below. Put `status: archived` in `archive/CONTEXT.md`, then retire a
+  card by moving it there. The more restrictive of folder and card applies.
+* A new card can take over the `command` of a retired one. Two cards that are not
+  retired may share a command only if their dates never overlap: the one in force
+  on the requested date answers. Anything else stops `index` with an error.
+* Declared paths start at the library root. `./` and `//` are cleaned up; `..`,
+  a leading `/`, a backslash or a URL makes the field invalid (`check` names it).
+  A replacement under a private prefix is never named, whatever its spelling.
+
+The MCP tools take `include_history`, `as_of` and `scopes`. `icm_read_section`
+reads any public id and says whether the rule is `current`. Hooks only inject
+rules in force. To weaken the filter for a whole library, see
+[`[lifecycle]`](profile.md#lifecycle-selection). After adding fields, run
+`icm-core index`. The [measurements](../benchmark/lifecycle/RESULTS.md) show what
+each step brings.
+
+## Check a library (`doctor --coverage`)
+
+`icm-core doctor --coverage` reads the files and reports, with paths and line
+numbers: active cards past their end date, retired cards without a live
+replacement, one-sided or looping replacements, references and links to missing
+files, current rules that rely on retired ones, cards that look retired but are
+still served, twins with the same title, overdue reviews, rule lines naming a past
+end date, and mandatory rules, commands or phrases no card in force can deliver
+any more. It exits with 1 on a broken declared reference. Private cards are counted,
+not named, unless you pass `--private`. `--as-of DATE` makes a run repeatable.
+
+It cannot find an old copy that nothing distinguishes from the current rule.
+It only points at shared titles, telltale folder names and past dates.
+
+`icm-core impact PATH` lists the files that depend on a card or a `CONTEXT.md`
+(parent rules, `depends_on`, replacements, links, `icm.toml`), what must be
+rebuilt, and how many files were checked and are not affected.
+
+## Explain and replay a decision
+
+`route --explain` says, for each part of the request, which candidates were
+considered and why each was kept or dropped. Private cards are never listed.
+
+Nothing is logged. To keep a decision, ask for a receipt:
+
+```sh
+icm-core route "How do I paginate?" --receipt decision.json
+icm-core replay decision.json "How do I paginate?"   # 0: same decision, 1: it changed
+```
+
+The receipt holds the date, the options, digests of the engine, index and
+profile, the public section ids and a digest of the context. It leaves out the
+request (`--with-request` stores it) and counts private sections without naming
+them. Section ids and scope names are still readable: treat a receipt like the
+library it comes from. It shows what was selected, not that an agent followed it.
+The answer and its receipt come from one routing on one snapshot of the index.
 
 ## How a request is routed
 
@@ -68,6 +161,8 @@ changes.
 A selection made this way is marked `"via": "intent"` with the matching
 phrase. Write intents the way people describe the problem, not the rule's
 words; keep each phrasing on one card (`doctor --routing` reports shared ones).
+A phrasing that is close but not enough to load can still be listed, with
+[`[intents] menu`](profile.md#uncertain-clauses-menu-and-second-stage).
 See the [measurements](../benchmark/implicit/RESULTS.md).
 
 ## Compiled metadata (`icm.compiled.json`)

@@ -1,0 +1,829 @@
+{
+ "causes": {
+  "alternatives": {
+   "floor 0.84": {
+    "negatives": 10,
+    "right": 18,
+    "wrong": 8
+   },
+   "floor 0.85": {
+    "negatives": 6,
+    "right": 16,
+    "wrong": 7
+   },
+   "floor 0.86": {
+    "negatives": 4,
+    "right": 13,
+    "wrong": 7
+   },
+   "floor 0.87": {
+    "negatives": 4,
+    "right": 8,
+    "wrong": 5
+   },
+   "floor 0.88": {
+    "negatives": 3,
+    "right": 7,
+    "wrong": 5
+   },
+   "floor 0.89": {
+    "negatives": 1,
+    "right": 5,
+    "wrong": 1
+   },
+   "floor 0.9": {
+    "negatives": 1,
+    "right": 2,
+    "wrong": 1
+   },
+   "phrase and text agree, floor 0.84": {
+    "negatives": 4,
+    "right": 13,
+    "wrong": 3
+   }
+  },
+  "gold_phrase_first": 26,
+  "gold_phrase_in_3": 35,
+  "gold_text_first": 22,
+  "gold_text_in_3": 32,
+  "implicit": 40,
+  "negatives": 44
+ },
+ "decisions": {
+  "E-extended": {
+   "adopt": true,
+   "base": "E-local",
+   "harms": [],
+   "losses": [],
+   "p_one_sided": 0.000488,
+   "wins": [
+    "bees-n006",
+    "bees-n007",
+    "bees-n008",
+    "bees-n010",
+    "bees-n012",
+    "bees-n014",
+    "bees-n015",
+    "bees-n016",
+    "bees-n020",
+    "cinema-n029",
+    "cinema-n037"
+   ]
+  },
+  "EMI": {
+   "adopt": true,
+   "base": "EM",
+   "harms": [],
+   "losses": [],
+   "p_one_sided": 6.1e-05,
+   "wins": [
+    "bees-i003",
+    "bees-i006",
+    "bees-i008",
+    "bees-i010",
+    "bees-i012",
+    "bees-i013",
+    "bees-i014",
+    "bees-i015",
+    "bees-i016",
+    "cinema-i049",
+    "cinema-i051",
+    "cinema-i054",
+    "cinema-i064",
+    "cinema-i068"
+   ]
+  },
+  "L-extended": {
+   "adopt": true,
+   "base": "L-local",
+   "harms": [],
+   "losses": [],
+   "p_one_sided": 0.000488,
+   "wins": [
+    "bees-n006",
+    "bees-n007",
+    "bees-n008",
+    "bees-n010",
+    "bees-n012",
+    "bees-n014",
+    "bees-n015",
+    "bees-n016",
+    "bees-n020",
+    "cinema-n029",
+    "cinema-n037"
+   ]
+  },
+  "LMI": {
+   "adopt": true,
+   "base": "LM",
+   "harms": [],
+   "losses": [],
+   "p_one_sided": 0.03125,
+   "wins": [
+    "bees-i004",
+    "bees-i006",
+    "bees-i010",
+    "bees-i020",
+    "cinema-i063"
+   ]
+  }
+ },
+ "forms": {
+  "extended": {
+   "drop round 3": [
+    22,
+    34
+   ],
+   "keep round 3": [
+    36,
+    38
+   ]
+  },
+  "local": {
+   "drop round 3": [
+    8,
+    34
+   ],
+   "keep round 3": [
+    34,
+    38
+   ]
+  }
+ },
+ "implicit": {
+  "E0": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 0,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 24,
+    "wrong": 0
+   },
+   "tokens": 1027,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 20,
+    "wrong": 0
+   }
+  },
+  "EM": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 14,
+    "loaded": 3,
+    "menus": 21,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 1177,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 6,
+    "n": 24,
+    "wrong": 1
+   },
+   "tokens": 1320,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 4,
+    "n": 20,
+    "wrong": 0
+   }
+  },
+  "EMI": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 28,
+    "loaded": 3,
+    "menus": 31,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 3389,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 11,
+    "n": 24,
+    "wrong": 1
+   },
+   "tokens": 1320,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 5,
+    "n": 20,
+    "wrong": 0
+   }
+  },
+  "L0": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 0,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 24,
+    "wrong": 0
+   },
+   "tokens": 1027,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 0,
+    "n": 20,
+    "wrong": 0
+   }
+  },
+  "LM": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 9,
+    "loaded": 0,
+    "menus": 18,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 771,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 3,
+    "n": 24,
+    "wrong": 1
+   },
+   "tokens": 1102,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 1,
+    "n": 20,
+    "wrong": 0
+   }
+  },
+  "LMI": {
+   "direct": {
+    "listed": 0,
+    "loaded": 12,
+    "menus": 0,
+    "n": 12,
+    "wrong": 0
+   },
+   "implicit": {
+    "listed": 14,
+    "loaded": 0,
+    "menus": 25,
+    "n": 40,
+    "wrong": 2
+   },
+   "menu_tokens": 2181,
+   "near": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 9,
+    "n": 24,
+    "wrong": 1
+   },
+   "tokens": 1102,
+   "unrelated": {
+    "listed": 0,
+    "loaded": 0,
+    "menus": 4,
+    "n": 20,
+    "wrong": 0
+   }
+  }
+ },
+ "negation": {
+  "E-extended": {
+   "drop": {
+    "leak": 1,
+    "missing": 1,
+    "n": 32,
+    "ok": 30,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 0,
+    "missing": 1,
+    "n": 6,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 8,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 1,
+    "missing": 0,
+    "n": 10,
+    "ok": 9,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 19,
+    "removed": 1
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 7,
+    "removed": 1
+   },
+   "uncertain": 4
+  },
+  "E-local": {
+   "drop": {
+    "leak": 12,
+    "missing": 0,
+    "n": 32,
+    "ok": 20,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 2,
+    "missing": 0,
+    "n": 4,
+    "ok": 2,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 3,
+    "missing": 0,
+    "n": 6,
+    "ok": 3,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 3,
+    "missing": 0,
+    "n": 8,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 4,
+    "missing": 0,
+    "n": 10,
+    "ok": 6,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 18,
+    "removed": 2
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 6,
+    "removed": 2
+   },
+   "uncertain": 17
+  },
+  "E-off": {
+   "drop": {
+    "leak": 18,
+    "missing": 0,
+    "n": 32,
+    "ok": 14,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 2,
+    "missing": 0,
+    "n": 4,
+    "ok": 2,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 3,
+    "missing": 0,
+    "n": 4,
+    "ok": 1,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 5,
+    "missing": 0,
+    "n": 6,
+    "ok": 1,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 3,
+    "missing": 0,
+    "n": 8,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 5,
+    "missing": 0,
+    "n": 10,
+    "ok": 5,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 20,
+    "removed": 0
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 8,
+    "removed": 0
+   },
+   "uncertain": 14
+  },
+  "L-extended": {
+   "drop": {
+    "leak": 1,
+    "missing": 1,
+    "n": 32,
+    "ok": 30,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 0,
+    "missing": 1,
+    "n": 6,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 8,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 1,
+    "missing": 0,
+    "n": 10,
+    "ok": 9,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 19,
+    "removed": 1
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 7,
+    "removed": 1
+   },
+   "uncertain": 4
+  },
+  "L-local": {
+   "drop": {
+    "leak": 12,
+    "missing": 0,
+    "n": 32,
+    "ok": 20,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 2,
+    "missing": 0,
+    "n": 4,
+    "ok": 2,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 3,
+    "missing": 0,
+    "n": 6,
+    "ok": 3,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 3,
+    "missing": 0,
+    "n": 8,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 4,
+    "missing": 0,
+    "n": 10,
+    "ok": 6,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 18,
+    "removed": 2
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 6,
+    "removed": 2
+   },
+   "uncertain": 17
+  },
+  "L-off": {
+   "drop": {
+    "leak": 18,
+    "missing": 0,
+    "n": 32,
+    "ok": 14,
+    "removed": 0
+   },
+   "drop/after": {
+    "leak": 2,
+    "missing": 0,
+    "n": 4,
+    "ok": 2,
+    "removed": 0
+   },
+   "drop/basic": {
+    "leak": 3,
+    "missing": 0,
+    "n": 4,
+    "ok": 1,
+    "removed": 0
+   },
+   "drop/contraction": {
+    "leak": 5,
+    "missing": 0,
+    "n": 6,
+    "ok": 1,
+    "removed": 0
+   },
+   "drop/contrast": {
+    "leak": 3,
+    "missing": 0,
+    "n": 8,
+    "ok": 5,
+    "removed": 0
+   },
+   "drop/verb": {
+    "leak": 5,
+    "missing": 0,
+    "n": 10,
+    "ok": 5,
+    "removed": 0
+   },
+   "keep": {
+    "leak": 0,
+    "missing": 0,
+    "n": 20,
+    "ok": 20,
+    "removed": 0
+   },
+   "keep/double": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/only": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/question": {
+    "leak": 0,
+    "missing": 0,
+    "n": 4,
+    "ok": 4,
+    "removed": 0
+   },
+   "keep/symptom": {
+    "leak": 0,
+    "missing": 0,
+    "n": 8,
+    "ok": 8,
+    "removed": 0
+   },
+   "uncertain": 14
+  }
+ }
+}

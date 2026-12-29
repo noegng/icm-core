@@ -1,0 +1,53 @@
+{
+ "rink": {
+  "language": "en",
+  "root": "Follow the rule in force. Say when no rule applies.",
+  "folders": {
+   "ice": "Clear the ice before any work on it.",
+   "skates": "Wear gloves in the skate room.",
+   "desk": "Greet every visitor.",
+   "safety": "Safety comes before the timetable.",
+   "payroll": "Confidential."
+  },
+  "private": [
+   "payroll/"
+  ],
+  "negations": {
+   "safety/": [
+    "safety",
+    "helmets?",
+    "emergenc(?:y|ies)"
+   ],
+   "desk/": [
+    "desk",
+    "tickets?",
+    "bookings?"
+   ]
+  }
+ },
+ "camp": {
+  "language": "fr",
+  "root": "Suivre la règle en vigueur. Dire quand aucune règle ne s’applique.",
+  "folders": {
+   "terrain": "Rouler au pas sur le terrain.",
+   "piscine": "Prendre une douche avant le bain.",
+   "accueil": "Rester courtois avec les campeurs.",
+   "securite": "La sécurité passe avant le confort.",
+   "paie": "Confidentiel."
+  },
+  "private": [
+   "paie/"
+  ],
+  "negations": {
+   "piscine/": [
+    "piscine",
+    "baignade",
+    "bassin"
+   ],
+   "accueil/": [
+    "accueil",
+    "reservations?"
+   ]
+  }
+ }
+}

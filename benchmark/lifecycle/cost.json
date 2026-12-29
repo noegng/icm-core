@@ -1,0 +1,186 @@
+{
+ "created": "2026-12-29T01:12:55+00:00",
+ "freeze": "b6e5965da8f0cde6767a870304b793d12320ad05cd8d44d1de277229d010f44b",
+ "load_average_after": [
+  21.49,
+  11.17,
+  7.87
+ ],
+ "load_average_before": [
+  6.77,
+  4.03,
+  5.23
+ ],
+ "machine": "Darwin arm64",
+ "python": "3.12.15",
+ "rows": {
+  "e5 A lait": {
+   "build": {
+    "cpu_ms": 291.728,
+    "wall_ms": 163.724
+   },
+   "index_bytes": 167936,
+   "new_process_wall_ms": 1142.763,
+   "route": {
+    "cpu_ms": 73.236,
+    "wall_ms": 69.39
+   },
+   "route_with_withheld": {
+    "cpu_ms": 69.119,
+    "wall_ms": 66.282
+   },
+   "sections": 17,
+   "update_one_card": {
+    "cpu_ms": 72.942,
+    "wall_ms": 66.565
+   }
+  },
+  "e5 A tram": {
+   "build": {
+    "cpu_ms": 401.229,
+    "wall_ms": 320.777
+   },
+   "index_bytes": 167936,
+   "new_process_wall_ms": 593.434,
+   "route": {
+    "cpu_ms": 60.066,
+    "wall_ms": 57.585
+   },
+   "route_with_withheld": {
+    "cpu_ms": 97.466,
+    "wall_ms": 96.442
+   },
+   "sections": 17,
+   "update_one_card": {
+    "cpu_ms": 112.119,
+    "wall_ms": 109.061
+   }
+  },
+  "e5 B lait": {
+   "build": {
+    "cpu_ms": 818.223,
+    "wall_ms": 1214.386
+   },
+   "index_bytes": 278528,
+   "new_process_wall_ms": 1006.53,
+   "route": {
+    "cpu_ms": 110.33,
+    "wall_ms": 105.509
+   },
+   "route_with_withheld": {
+    "cpu_ms": 121.898,
+    "wall_ms": 121.946
+   },
+   "sections": 42,
+   "update_one_card": {
+    "cpu_ms": 134.894,
+    "wall_ms": 216.75
+   }
+  },
+  "e5 B tram": {
+   "build": {
+    "cpu_ms": 700.497,
+    "wall_ms": 516.689
+   },
+   "index_bytes": 278528,
+   "new_process_wall_ms": 3142.659,
+   "route": {
+    "cpu_ms": 90.316,
+    "wall_ms": 85.853
+   },
+   "route_with_withheld": {
+    "cpu_ms": 106.322,
+    "wall_ms": 105.673
+   },
+   "sections": 42,
+   "update_one_card": {
+    "cpu_ms": 118.62,
+    "wall_ms": 127.937
+   }
+  },
+  "lexical A lait": {
+   "build": {
+    "cpu_ms": 11.403,
+    "wall_ms": 14.486
+   },
+   "index_bytes": 81920,
+   "new_process_wall_ms": 115.192,
+   "route": {
+    "cpu_ms": 1.478,
+    "wall_ms": 1.501
+   },
+   "route_with_withheld": {
+    "cpu_ms": 1.503,
+    "wall_ms": 1.53
+   },
+   "sections": 17,
+   "update_one_card": {
+    "cpu_ms": 7.995,
+    "wall_ms": 8.768
+   }
+  },
+  "lexical A tram": {
+   "build": {
+    "cpu_ms": 10.92,
+    "wall_ms": 11.345
+   },
+   "index_bytes": 81920,
+   "new_process_wall_ms": 114.048,
+   "route": {
+    "cpu_ms": 1.37,
+    "wall_ms": 1.387
+   },
+   "route_with_withheld": {
+    "cpu_ms": 1.444,
+    "wall_ms": 1.48
+   },
+   "sections": 17,
+   "update_one_card": {
+    "cpu_ms": 6.333,
+    "wall_ms": 6.945
+   }
+  },
+  "lexical B lait": {
+   "build": {
+    "cpu_ms": 15.685,
+    "wall_ms": 16.278
+   },
+   "index_bytes": 114688,
+   "new_process_wall_ms": 113.668,
+   "route": {
+    "cpu_ms": 2.175,
+    "wall_ms": 2.237
+   },
+   "route_with_withheld": {
+    "cpu_ms": 3.124,
+    "wall_ms": 3.21
+   },
+   "sections": 42,
+   "update_one_card": {
+    "cpu_ms": 13.159,
+    "wall_ms": 14.22
+   }
+  },
+  "lexical B tram": {
+   "build": {
+    "cpu_ms": 15.716,
+    "wall_ms": 16.248
+   },
+   "index_bytes": 110592,
+   "new_process_wall_ms": 117.571,
+   "route": {
+    "cpu_ms": 2.088,
+    "wall_ms": 2.233
+   },
+   "route_with_withheld": {
+    "cpu_ms": 2.951,
+    "wall_ms": 3.136
+   },
+   "sections": 42,
+   "update_one_card": {
+    "cpu_ms": 11.26,
+    "wall_ms": 11.75
+   }
+  }
+ }
+}

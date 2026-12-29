@@ -126,7 +126,30 @@ the miss, while the hook stays silent. The agent can still answer.
 
 Other commands: `search` (rank sections), `eval cases.json` (score routing on your
 own expectations), `shell`, `check` (validate cards and catalogues), `doctor`
-(diagnose the setup, read-only) and `icm-core /help` (list modes).
+(diagnose the setup, read-only), `impact PATH` (what depends on a card), `replay`
+(route again from a receipt) and `icm-core /help` (list modes).
+
+## Old rules stay out of the way
+
+Mark a replaced or refused rule, or move it to a folder whose `CONTEXT.md` says
+`status: archived`. It is no longer served, and the result names its replacement.
+
+```yaml
+status: superseded          # active, superseded, rejected or archived
+valid_until: 2025-06-30
+superseded_by: development/api.md
+```
+
+```sh
+icm-core route "How do I paginate?"                      # the rule in force
+icm-core route --history "How did we paginate before?"   # old rules too, marked HISTORY
+icm-core route --as-of 2025-06-01 "How do I paginate?"   # the rules of that day
+icm-core route --explain "How do I paginate?"            # why each card was kept or dropped
+icm-core doctor --coverage                               # expired, orphaned or contradictory rules
+```
+
+Cards without these fields behave as before. Private cards stay out, history or
+not. Details: [lifecycle](docs/library.md#lifecycle).
 
 ## Library format
 
@@ -138,6 +161,7 @@ sections at level-two headings.
 ---
 description: "Design and evolve HTTP APIs without breaking clients."
 tags: [api, endpoint, versioning, pagination]
+status: active            # optional lifecycle: superseded, rejected, archived
 weak: [http]              # too common to justify the card alone
 triggers: [openapi]       # optional: only inject when one of these phrases appears
 required_for: ["breaking change"]   # optional: always inject for these phrases
@@ -176,6 +200,8 @@ also gets an embedding of `passage: label + body`.
 
 **At request time** (`route`, the hook, or MCP `icm_route`):
 
+0. **Only the rules in force are loaded.** Retired and expired cards are removed
+   before anything is scored ([lifecycle](docs/library.md#lifecycle)).
 1. **Commands first.** `/help` lists the modes. A known `/name` loads its whole
    card. Short continuations such as "ok" or "continue" return nothing.
 2. **Negations are removed.** A `negation_domains` entry in `icm.toml`, such
@@ -267,7 +293,7 @@ to an intent that selected nothing, so they never replace a confident match:
   choose; front matter wins. `icm-core distill ID "request"` records a
   validated routing as an intent
   ([details](docs/library.md#compiled-metadata-icmcompiledjson)).
-* **`hint_on_miss`** lists a few candidate cards (titles only, within the
+* **`hint_on_miss`** lists a few candidate cards (descriptions only, within the
   budget) without loading them.
 * **`[fallback]`** asks a local cross-encoder or your own classifier to choose
   among public candidates or none
@@ -279,6 +305,15 @@ On a frozen benchmark of 92 held-out requests, no mechanism met the decision
 rule: intents found 2 of 32 implicit requests with no loss, and the menu listed
 the right card for 23 of the 32 misses
 ([results](benchmark/implicit/RESULTS.md)).
+A [later benchmark](benchmark/causes/RESULTS.md) looked for the cause: the best phrasing is often the
+right one, but no score separates it safely from a wrong one. With `[intents] menu`,
+such a card is listed, not loaded: 31 of 40 with E5, against 17, and 23 against 9 on
+[new cases](benchmark/addendum/RESULTS.md). There, a small model choosing from the list
+made as many new mistakes as new right picks: try it with your own agent first.
+
+A request can also rule a folder out: "ignore the incident rules". By default only a
+negation next to the word is read; [`negation = "extended"`](docs/profile.md#ruling-a-domain-out-negation)
+reads more forms, and stops taking "there is no incident owner" for a refusal.
 
 ## Private content stays outside
 
@@ -387,6 +422,10 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ```bash
 python3 -I scripts/run_tests.py           # full suite, standard library only
 python3 -I benchmark/followup/study.py verify
+python3 -I benchmark/causes/study.py verify     # needs the e5 extra and its model
+python3 -I benchmark/lifecycle/study.py verify   # needs the e5 extra and its model
+python3 -I benchmark/addendum/study.py verify    # partial without the e5 extra
+python3 -I benchmark/addendum/sensitivity.py verify
 python3 -I scripts/check_install.py       # after pip install . in a fresh venv
 python3 scripts/check_clients.py          # real Codex and Claude Code, throwaway profiles
 python3 scripts/check_hook_clients.py claude

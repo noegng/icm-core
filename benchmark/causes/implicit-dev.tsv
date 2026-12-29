@@ -1,0 +1,96 @@
+climb	implicit	ropes	white fibres are poking out near the knot end
+climb	implicit	ropes	we have been falling on this one since last winter, is it still safe
+climb	implicit	routes	the same yellow holds have been up since spring and regulars complain
+climb	implicit	routes	two of us think it is much harder than what is written on the sign
+climb	implicit	belay	somebody new would like to hold the other end for her brother
+climb	implicit	belay	he claims he has done this for years at another gym
+climb	implicit	chalk	I cannot see the ceiling any more, there is a cloud in here
+climb	implicit	chalk	my fingers keep slipping, is there something I can put on them
+climb	implicit	shoes	these came back soaked with sweat, what now
+climb	implicit	shoes	there is a gap at the front and I feel the plastic
+climb	implicit	lockers	a gym bag has been sitting there for three weeks
+climb	implicit	lockers	nobody has come back for these clothes
+climb	implicit	kids	can a six year old try it
+climb	implicit	kids	a father wants to go and get a coffee while his boy plays
+climb	implicit	firstaid	she fell on her wrist and it looks wrong
+climb	implicit	firstaid	a man hit his head and is lying down
+climb	implicit	opening	what should be checked before the first customers arrive
+climb	implicit	opening	I have the keys for tomorrow at seven
+climb	implicit	cash	the notes and the till do not add up tonight
+climb	implicit	cash	there is a lot of money in there after the competition
+climb	direct	ropes	when do we retire a rope
+climb	direct	belay	how does the belay test work
+climb	direct	chalk	is powder chalk allowed
+climb	direct	lockers	when can we open a locker
+climb	direct	firstaid	what is the first aid rule after an injury
+climb	direct	cash	how do we count the cash at the desk
+climb	unrelated		what is the capital of Peru
+climb	unrelated		write a poem about the sea
+climb	unrelated		how do I boil an egg
+climb	unrelated		my laptop will not start
+climb	unrelated		convert 12 miles to kilometres
+climb	unrelated		who won the match last night
+climb	unrelated		my flight was cancelled this morning
+climb	unrelated		can you translate this letter into Spanish
+climb	unrelated		I feel tired today
+climb	unrelated		the printer is out of ink
+climb	near		the music is too loud in here
+climb	near		when is the café terrace open
+climb	near		the coffee machine is leaking again
+climb	near		somebody parked in front of the door
+climb	near		how much is a yearly subscription
+climb	near		my muscles hurt after yesterday
+climb	near		which exercises make my arms stronger
+climb	near		he wants to come at midnight
+climb	near		the toilets are blocked
+climb	near		she would like to work here next summer
+climb	near		it is far too hot in the building
+climb	near		two regulars are arguing about politics
+biblio	implicit	retard	ça fait six semaines que cette dame a nos bandes dessinées
+biblio	implicit	retard	j’ai oublié de vous ramener le polar
+biblio	implicit	abime	un enfant a arraché le coin d’un album
+biblio	implicit	abime	le dos se décolle quand on l’ouvre
+biblio	implicit	reservation	elle a demandé qu’on lui mette ce titre de côté jeudi
+biblio	implicit	reservation	ils sont quatre à vouloir le même roman
+biblio	implicit	don	mon oncle a laissé deux cents bouquins dans son garage
+biblio	implicit	don	on m’a déposé des caisses de vieux manuels devant la porte
+biblio	implicit	bruit	des ados crient au premier étage
+biblio	implicit	bruit	un monsieur parle dans son portable depuis dix minutes
+biblio	implicit	ordinateurs	le même garçon est devant l’écran depuis ce matin
+biblio	implicit	ordinateurs	une dame attend pour aller sur internet
+biblio	implicit	gouter	quelqu’un a sorti une pizza au milieu des rayons
+biblio	implicit	gouter	est-ce que je peux boire mon thé ici
+biblio	implicit	exposition	un peintre du quartier aimerait présenter ses toiles
+biblio	implicit	exposition	avec quoi on suspend ces cadres
+biblio	implicit	fermeture	il est vingt heures et je suis seule dans le bâtiment
+biblio	implicit	fermeture	la sirène s’est déclenchée cette nuit
+biblio	implicit	remplacement	j’ai de la fièvre, je ne pourrai pas venir
+biblio	implicit	remplacement	il n’y a personne au comptoir demain matin
+biblio	direct	retard	que faire en cas de retard de prêt
+biblio	direct	abime	comment réparer un livre abîmé
+biblio	direct	don	quelles sont les règles pour un don
+biblio	direct	ordinateurs	combien de temps dure une session sur un ordinateur
+biblio	direct	exposition	comment préparer une exposition
+biblio	direct	remplacement	comment demander un remplacement
+biblio	unrelated		quelle est la capitale du Pérou
+biblio	unrelated		écris un poème sur la mer
+biblio	unrelated		comment cuire un œuf
+biblio	unrelated		mon téléphone ne charge plus
+biblio	unrelated		qui a gagné le match hier soir
+biblio	unrelated		convertis 12 miles en kilomètres
+biblio	unrelated		mon vol a été annulé
+biblio	unrelated		traduis cette lettre en espagnol
+biblio	unrelated		je me sens fatigué aujourd’hui
+biblio	unrelated		l’imprimante n’a plus d’encre
+biblio	near		le chauffage est en panne
+biblio	near		où puis-je garer mon vélo
+biblio	near		quel roman me conseillez-vous pour l’été
+biblio	near		il fait trop sombre dehors
+biblio	near		les toilettes sont bouchées
+biblio	near		combien coûte l’abonnement annuel
+biblio	near		elle aimerait travailler ici l’été prochain
+biblio	near		deux habitués se disputent à propos de politique
+biblio	near		la porte grince quand on l’ouvre
+biblio	near		je voudrais écrire mon premier roman
+biblio	near		quand passe le prochain bus
+biblio	near		le maire vient nous voir mardi

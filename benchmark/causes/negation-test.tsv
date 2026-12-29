@@ -1,0 +1,52 @@
+bees	drop	basic	club	varroa	varroa treatment, not the club rules
+bees	drop	basic	honey	smoker	a smoker loan without the honey part
+bees	drop	verb	club	jars	jar label, please do not include the visitors
+bees	drop	verb	honey	winter	winter feeding, skip the honey room
+bees	drop	verb	honey	stings	a sting allergy, disregard the jars
+bees	drop	verb	club	crystal	crystal warming, leave out the club
+bees	drop	verb	honey	neighbours	a neighbour complaint, ignore any extraction advice
+bees	drop	contrast	club	swarm	a swarm with queen cells, rather than club matters
+bees	drop	contrast	honey	visits	a school visit instead of the extraction
+bees	drop	contrast	honey	varroa	varroa mites, unrelated to honey
+bees	drop	contrast	club	extraction	the spinner, nothing to do with members
+bees	drop	contraction	honey	swarm	queen cells, this doesn't concern the honey
+bees	drop	contraction	club	winter	winter feeding, it isn't about the members
+bees	drop	contraction	honey	smoker	smoker loan, don't open the honey rules
+bees	drop	after	club	stings	a sting, club rules excluded
+bees	drop	after	honey	neighbours	neighbour complaint, honey rules are not relevant
+bees	keep	symptom	honey	jars	there is no label on this honey jar
+bees	keep	symptom	club	smoker	the member did not return the smoker loan
+bees	keep	symptom	honey	crystal	the honey is not liquid, it has crystal lumps
+bees	keep	symptom	club	visits	no visitors came to the school visit
+bees	keep	only	honey	jars	not only the honey but the jar label
+bees	keep	only	club	visits	nothing but the club school visit
+bees	keep	double	honey	jars	do not forget the honey jar label
+bees	keep	double	club	neighbours	never ignore a neighbour complaint to the club
+bees	keep	question	honey	crystal	why not keep warming honey with crystal lumps
+bees	keep	question	club	smoker	can a member not extend a smoker loan
+cinema	drop	basic	cabine	tarif	le tarif réduit, pas la cabine
+cinema	drop	basic	accueil	son	le volume du son, hors accueil
+cinema	drop	verb	cabine	objets	un objet trouvé, n’ouvre pas les règles de la cabine
+cinema	drop	verb	accueil	evacuation	une évacuation, ignore la caisse
+cinema	drop	verb	cabine	remboursement	un remboursement, laisse tomber la projection
+cinema	drop	verb	accueil	copie	la copie sur disque, oublie les billets
+cinema	drop	verb	cabine	propre	le ménage, n’inclus pas le projecteur
+cinema	drop	contrast	accueil	lampe	la lampe plutôt que la caisse
+cinema	drop	contrast	cabine	groupes	un groupe d’école au lieu de la projection
+cinema	drop	contrast	accueil	retardataires	un retardataire, aucun lien avec les billets
+cinema	drop	contrast	cabine	tarif	une réduction, à l’exception de la cabine
+cinema	drop	contraction	accueil	son	le son, ça ne concerne pas l’accueil
+cinema	drop	contraction	cabine	evacuation	une évacuation, il ne s’agit pas de la cabine
+cinema	drop	contraction	cabine	objets	un objet, c’est pas dans la cabine
+cinema	drop	after	accueil	copie	une copie, la caisse exclue
+cinema	drop	after	cabine	propre	le nettoyage, la projection n’est pas concernée
+cinema	keep	symptom	cabine	lampe	le projecteur n’a plus de lampe
+cinema	keep	symptom	accueil	remboursement	pas de billet, il veut un remboursement
+cinema	keep	symptom	cabine	son	pas de son dans la cabine
+cinema	keep	symptom	accueil	groupes	l’accueil n’a pas la liste du groupe
+cinema	keep	only	cabine	copie	pas seulement la projection, la copie aussi
+cinema	keep	only	accueil	tarif	rien que le tarif à la caisse
+cinema	keep	double	cabine	lampe	n’oublie pas la lampe du projecteur
+cinema	keep	double	accueil	objets	ne néglige pas un objet laissé à l’accueil
+cinema	keep	question	accueil	tarif	pourquoi pas un tarif réduit à la caisse
+cinema	keep	question	cabine	copie	la cabine ne peut-elle pas lire la copie
