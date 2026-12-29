@@ -403,7 +403,7 @@ than a staged pipeline. It adds:
 * **Lexical ranking with optional E5 ranking.** Lexical ranking uses labels
   and BM25 over SQLite FTS5. The optional multilingual E5 encoder is pinned by
   SHA-256. Routing makes no network calls.
-* **Maintenance tools:** `doctor` (index freshness, profile, clients) and
+* **Maintenance tools:** `doctor` (index freshness, token budget, profile, clients) and
   `eval`.
 * **A reproducible benchmark** that compares no instructions, all instructions
   and routing, with frozen protocols and raw results.

@@ -149,7 +149,7 @@ def show_route(result, as_json, out):
     if as_json:
         out.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
         return
-    if not result["selection"] and result["contexte"]:
+    if not result["selection"] and result["contexte"] and not result["hors_budget"]:
         out.write(result["contexte"] + "\n")
         return
     sections = sum(len(item["sections"]) for item in result["selection"])

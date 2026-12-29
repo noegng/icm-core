@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* `icm-core doctor` warns when a section can never be returned within the token
+  budget, when a card does not fit for its own command or phrase, or when
+  `CONTEXT.md` rules use more than half of the budget. `route` now prints
+  `Over budget` even when only folder rules could be returned.
+* JSON Schema for `icm.toml` (`docs/icm.schema.json`), contributed by @Pybsama.
 * Card lifecycle: optional `status`, `valid_from`, `valid_until`, `review_by`,
   `applies_to`, `superseded_by`, `supersedes` and `depends_on`, on a card or a
   folder. Rules not in force are removed before ranking, commands, pins,

@@ -12,7 +12,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import __version__, backends, coverage, integrate, lint, store
+from . import __version__, backends, capacity, coverage, integrate, lint, store
 from .app import Session, SetupError
 from .mcp_server import Server
 
@@ -75,6 +75,11 @@ def run(library=None, state=None, home=None, routing=False, cover=False, as_of=N
                 if fresh["backend"] == "e5" and not e5:
                     out.append(finding("index", WARN, "Index built with E5 but E5 is unavailable: lexical fallback",
                                        "Install the e5 extra, or icm-core index --backend lexical"))
+            if healthy:
+                try:
+                    out.extend(capacity.run(session, finding, WARN, OK))
+                except (sqlite3.Error, ValueError) as exc:
+                    out.append(finding("budget", ERROR, f"Budget check failed: {exc}", "icm-core index"))
             if routing and healthy:
                 try:
                     out.extend(lint.run(session, finding, WARN, INFO, OK))

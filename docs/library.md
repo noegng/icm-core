@@ -86,6 +86,19 @@ rules in force. To weaken the filter for a whole library, see
 `icm-core index`. The [measurements](../benchmark/lifecycle/RESULTS.md) show what
 each step brings.
 
+## Keep shared rules short
+
+A card is always returned with the `CONTEXT.md` rules of its folders, and those
+rules count in the budget. `icm-core doctor` warns when:
+
+* a section can never fit with them;
+* a card is left out for lack of room when asked by its own command, trigger or
+  required phrase;
+* they use more than half of the budget.
+
+Other requests that need several cards can still run out of room: `route` then
+reports `Over budget`.
+
 ## Check a library (`doctor --coverage`)
 
 `icm-core doctor --coverage` reads the files and reports, with paths and line
