@@ -1,0 +1,11 @@
+{
+ "tram": {"language": "en", "root": "Follow the rule in force. Say when no rule applies.",
+  "folders": {"track": "Close the line before any work on the track.", "depot": "Wear the depot badge.", "tickets": "Stay polite with passengers.", "safety": "Safety comes before punctuality.", "staff": "Confidential."},
+  "private": ["staff/"], "negations": {"safety/": ["safety", "drills?", "emergenc(?:y|ies)"], "tickets/": ["tickets?", "fares?", "passengers?"]}},
+ "lait": {"language": "fr", "root": "Suivre la règle en vigueur. Dire quand aucune règle ne s’applique.",
+  "folders": {"atelier": "Porter la charlotte dans l’atelier.", "tournee": "Prévenir la ferme en cas de retard.", "vente": "Rester courtois avec les clients.", "hygiene": "L’hygiène passe avant le rendement.", "salaires": "Confidentiel."},
+  "private": ["salaires/"], "negations": {"hygiene/": ["hygiene", "sanitaires?", "nettoyage"], "vente/": ["ventes?", "clients?", "revendeurs?"]}},
+ "bake": {"language": "en", "root": "Follow the rule in force. Say when no rule applies.",
+  "folders": {"kitchen": "Wash hands first.", "shop": "Greet customers.", "office": "Confidential."},
+  "private": ["office/"], "negations": {"shop/": ["shop", "customers?"]}}
+}

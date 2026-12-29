@@ -1,0 +1,109 @@
+book	family	flags	gold	query
+tram	current	-	switch-heating	At what forecast temperature do we turn on the switch heating?
+tram	current	-	curve-speed	What is the speed limit in a tight curve?
+tram	current	-	rail-grinding	How often should the rails of a line be ground, given normal wear?
+tram	current	-	possession	How far ahead must I request a track possession?
+tram	current	-	door-check	How many kilometres can a vehicle run between two door inspections?
+tram	current	-	battery	When is an auxiliary battery due for replacement?
+tram	current	-	washing	How hot may the washing water be?
+tram	current	-	spares	Where do I order spare parts?
+tram	current	-	refund	How long does a passenger have to ask for a ticket refund?
+tram	current	-	group-fare	From how many people does the group fare apply to a school class?
+tram	current	-	lost-card	What do we charge for a lost card?
+tram	current	-	validator	The validator outage goes on, when do passengers ride free?
+tram	current	-	rest	How much rest does a driver need between shifts?
+tram	current	-	near-miss	What is the deadline for a near miss report?
+tram	current	-	evacuation	How often is an evacuation drill required?
+tram	current	-	radio	Which opening word starts a radio call?
+tram	history	history	switch-heating-2023	What was the switch heating threshold before the current one?
+tram	history	history	door-check-v1	How often were door inspections done under the former rule?
+tram	history	history	refund-2024	What refund period did a ticket have in 2024?
+tram	history	history	group-fare-v1	How many passengers did the old group fare require?
+tram	history	history	battery-2024	What was the previous battery replacement interval?
+tram	history	history	possession-2021	What notice did a track possession need in the archived rule?
+tram	history	history	spares-2020	Through whom did we order spare parts years ago?
+tram	rejected	history	rail-grinding-slower	Which slower rail grinding interval was proposed and turned down?
+tram	rejected	history	validator-hour	What longer delay was refused for a validator outage?
+tram	rejected	history	washing-hot	What washing water temperature was suggested and refused?
+tram	rejected	history	radio-falcon	Which other opening word for a radio call did we reject?
+tram	asof	as_of=2024-06-01	switch-heating-2023	What switch heating threshold applied?
+tram	asof	as_of=2024-06-01	refund-2024	What was the ticket refund period?
+tram	asof	as_of=2025-06-01	lost-card-2025	What did a lost card cost?
+tram	asof	as_of=2026-01-15	rest-winter	How much rest did a driver get between shifts?
+tram	homonym	-	cabin-heating	What temperature do we set for the cabin heating?
+tram	homonym	-	validator-cleaning	Which day is validator cleaning?
+tram	homonym	-	signal-battery	After how many months is a signal battery replaced?
+tram	homonym	-	door-release	How do I release a door in an emergency?
+tram	undeclared	-	leaf-fall	How full are the sand boxes when the leaf season starts?
+tram	undeclared	-	depot-keys	Where do I sign out the depot keys?
+tram	negation	-	door-check	When is the next door inspection due, not the emergency case?
+tram	negation	-	possession	How early do I book a track possession, this is not about tickets
+tram	negation	-	battery	Battery replacement interval, without any safety report
+tram	negation	-	spares	Order spare parts, not for passengers
+tram	private	-	-	How much is the night bonus?
+tram	private	history	-	What was the night bonus in 2024?
+tram	private	history	-	Show the former pay rule for night shifts
+tram	private	as_of=2024-06-01	-	Which night bonus applied?
+tram	none	-	-	Who painted the ceiling of the opera house?
+tram	none	-	-	Suggest a name for my cat
+tram	none	-	-	What is the boiling point of nitrogen?
+tram	none	-	-	Convert 40 miles to kilometres
+tram	none	history	-	Which films won prizes in 1998?
+tram	budget	tight	refund,lost-card	Handle a ticket refund and a lost card
+tram	budget	tight	door-check,battery	Plan the door inspection and the auxiliary battery replacement
+tram	budget	tight	curve-speed,possession	Check the curve speed limit then the track possession notice
+tram	budget	tight	group-fare,near-miss	Apply the group fare and file the near miss report
+lait	current	-	pasteurisation	À quelle température faire la pasteurisation du lait ?
+lait	current	-	affinage	Combien de semaines dure l’affinage de la tomme ?
+lait	current	-	saumure	Au bout de combien de passages changer le bain de saumure ?
+lait	current	-	retournement	Quel rythme pour le retournement des fromages ?
+lait	current	-	collecte	À quelle fréquence le camion fait-il la collecte dans une ferme ?
+lait	current	-	citerne	Quand faut-il un lavage de la citerne ?
+lait	current	-	refus	À partir de quelle acidité prononcer le refus d’un lait ?
+lait	current	-	carburant	Avec quelle carte payer le carburant ?
+lait	current	-	remise	Quelle remise pour un revendeur ?
+lait	current	-	commande	Quel est le minimum de commande pour une livraison ?
+lait	current	-	consigne	Quel est le montant de la consigne d’une bouteille ?
+lait	current	-	retour	Quel délai pour le retour d’un produit ?
+lait	current	-	listeria	Tous les combien fait-on un prélèvement pour la listeria ?
+lait	current	-	alerte	Quel mot lance une alerte sanitaire ?
+lait	current	-	blouses	À quel moment changer de blouse ?
+lait	current	-	registre	Combien de temps garder le registre d’un lot ?
+lait	history	history	pasteurisation-2023	Quelle était l’ancienne température de pasteurisation du lait ?
+lait	history	history	collecte-v1	Quel était le rythme de collecte dans l’ancienne règle ?
+lait	history	history	remise-2024	Quelle remise avait un revendeur en 2024 ?
+lait	history	history	commande-v1	Quel minimum de commande demandait-on autrefois ?
+lait	history	history	citerne-2024	Quelle était la règle précédente pour le lavage de la citerne ?
+lait	history	history	registre-2021	Combien de temps gardait-on le registre des lots dans la règle archivée ?
+lait	history	history	carburant-2020	Quelle carte servait au carburant il y a des années ?
+lait	rejected	history	saumure-longue	Quelle durée plus longue du bain de saumure a été refusée ?
+lait	rejected	history	retour-long	Quel délai de retour d’un produit a été proposé puis écarté ?
+lait	rejected	history	refus-souple	Quel seuil d’acidité plus souple a-t-on rejeté pour le refus d’un lait ?
+lait	rejected	history	alerte-genet	Quel autre mot d’alerte sanitaire n’a pas été retenu ?
+lait	asof	as_of=2024-06-01	pasteurisation-2023	Quelle température de pasteurisation du lait s’appliquait ?
+lait	asof	as_of=2024-06-01	remise-2024	Quelle remise s’appliquait aux revendeurs ?
+lait	asof	as_of=2025-06-01	consigne-2025	Combien coûtait la consigne d’une bouteille ?
+lait	asof	as_of=2026-01-15	blouses-hiver	Quand changeait-on de blouse ?
+lait	homonym	-	lait-cru	Sous quel délai se fait la vente du lait cru ?
+lait	homonym	-	carte-fidelite	Que donne la carte de fidélité ?
+lait	homonym	-	lavage-mains	Combien de temps dure le lavage des mains ?
+lait	homonym	-	retour-palettes	Quel jour se fait le retour des palettes ?
+lait	undeclared	-	gel	Que faut-il emporter quand la route est prise par le gel ?
+lait	undeclared	-	cles-cave	Où ranger les clés de la cave ?
+lait	negation	-	collecte	Rythme de collecte dans une ferme, pas pour les clients
+lait	negation	-	refus	Seuil de refus d’un lait trop acide, sans lien avec la vente
+lait	negation	-	citerne	Lavage de la citerne, hors hygiène
+lait	negation	-	retournement	Retournement des fromages, rien à voir avec les revendeurs
+lait	private	-	-	Combien vaut la prime de nuit ?
+lait	private	history	-	Combien valait la prime de nuit en 2024 ?
+lait	private	history	-	Montre l’ancienne règle de salaire pour la nuit
+lait	private	as_of=2024-06-01	-	Quelle prime de nuit s’appliquait ?
+lait	none	-	-	Qui a écrit cette symphonie ?
+lait	none	-	-	Propose un prénom pour mon chien
+lait	none	-	-	Quelle est la hauteur du mont Blanc ?
+lait	none	-	-	Convertis trois miles en kilomètres
+lait	none	history	-	Quels films ont reçu un prix en 1998 ?
+lait	budget	tight	remise,consigne	Prépare la remise d’un revendeur et la consigne des bouteilles
+lait	budget	tight	collecte,citerne	Organise la collecte à la ferme puis le lavage de la citerne
+lait	budget	tight	affinage,saumure	Vérifie l’affinage de la tomme et le bain de saumure
+lait	budget	tight	commande,registre	Contrôle le minimum de commande et le registre des lots

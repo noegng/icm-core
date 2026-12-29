@@ -9,21 +9,32 @@ import json
 import sys
 from contextlib import closing
 
-from . import __version__
+from . import __version__, lifecycle
 from .app import Session
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_QUERY = 2000
 MAX_ID = 300
 MAX_BUDGET = 20000
+MAX_SCOPES = 20
 MAX_LINE = 1_000_000  # characters of one JSON-RPC message; longer lines are refused
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 INSTRUCTIONS = (
     "ICM library, read-only. Call icm_route with /help to list modes. icm_route prepares a bounded "
     "context (parent rules + sections) for a request; icm_search ranks sections; icm_read_section "
-    "reads one indexed section by id (e.g. folder/card.md#1) with its parent rules. Check the sources "
+    "reads one indexed section by id (e.g. folder/card.md#1) with its parent rules. Retired and expired "
+    "rules are left out unless include_history is set; a result with current: false or a HISTORY heading "
+    "is a past decision, not an instruction. Check the sources "
     "and the uncertainty notes before acting."
 )
+HISTORY = {
+    "include_history": {"type": "boolean", "default": False,
+                        "description": "Also return superseded, rejected, archived and expired sections, marked as "
+                                       "such. Only for a question about past decisions"},
+    "as_of": {"type": "string", "description": "YYYY-MM-DD: the rules in force on that date (default: today)"},
+    "scopes": {"type": "array", "items": {"type": "string"}, "maxItems": MAX_SCOPES,
+               "description": "Leave out cards declared for other scopes (applies_to)"},
+}
 TOOLS = [
     {
         "name": "icm_route",
@@ -36,6 +47,9 @@ TOOLS = [
                            "description": "Token budget (default: the library profile's budget)"},
                 "include_private": {"type": "boolean", "default": False,
                                     "description": "Include private prefixes, on explicit user request only"},
+                **HISTORY,
+                "explain": {"type": "boolean", "default": False,
+                            "description": "Also say, per clause, why each candidate was kept or dropped"},
             },
             "required": ["query"],
         },
@@ -51,6 +65,7 @@ TOOLS = [
                 "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 10},
                 "include_private": {"type": "boolean", "default": False,
                                     "description": "Include private prefixes, on explicit user request only"},
+                **HISTORY,
             },
             "required": ["query"],
         },
@@ -101,18 +116,35 @@ def _bool(args, name, default):
     return value
 
 
+def _view(args):
+    """The lifecycle options shared by icm_route and icm_search."""
+    as_of, scopes = args.get("as_of"), args.get("scopes", [])
+    if as_of is not None and lifecycle.iso_date(as_of) is None:
+        raise ToolError("as_of must be a YYYY-MM-DD date")
+    if not isinstance(scopes, list) or len(scopes) > MAX_SCOPES or not all(
+            isinstance(s, str) and s.strip() and len(s) <= MAX_ID for s in scopes):
+        raise ToolError(f"scopes must list at most {MAX_SCOPES} short strings")
+    return {"history": _bool(args, "include_history", False), "as_of": as_of, "scopes": scopes}
+
+
 class Server:
     def __init__(self, session):
         self.session = session
 
-    def _open(self):
+    @staticmethod
+    def _open(opener, **options):
         try:
-            return self.session.open_router()
+            return opener(**options)
         except FileNotFoundError:
             raise ToolError("Index missing. Run `icm-core index` outside the server.") from None
 
     def _exclude(self, args):
         return () if _bool(args, "include_private", False) else self.session.profile.private
+
+    @staticmethod
+    def _lifecycle(doc, view, exclude):
+        life = doc.get("lifecycle")
+        return {"lifecycle": lifecycle.public(life, view, exclude)} if life and view.selection != "off" else {}
 
     def call(self, name, args):
         if not isinstance(args, dict):
@@ -120,15 +152,17 @@ class Server:
         if name == "icm_route":
             query = _text(args, "query", MAX_QUERY)
             budget = _int(args, "budget", self.session.profile.budget, 1, MAX_BUDGET)
-            return self.session.route(query, budget, _bool(args, "include_private", False))
+            return self.session.route(query, budget, _bool(args, "include_private", False),
+                                      explain=_bool(args, "explain", False), **_view(args))
         if name == "icm_search":
             query = _text(args, "query", MAX_QUERY)
             limit = _int(args, "limit", 10, 1, 20)
             exclude = self._exclude(args)
-            db, router, _ = self._open()
+            db, router, _ = self._open(self.session.open_router, view=self.session.view(**_view(args)))
             with closing(db):
                 return {"results": [
-                    {**r, **{k: router.docs[r["id"]][k] for k in ("path", "title", "heading")}}
+                    {**r, **{k: router.docs[r["id"]][k] for k in ("path", "title", "heading")},
+                     **self._lifecycle(router.docs[r["id"]], router.view, exclude)}
                     for r in router.rank(query, exclude=exclude)[:limit]
                 ]}
         if name == "icm_read_section":
@@ -138,13 +172,15 @@ class Server:
             if exclude and key.startswith(exclude):
                 # Same answer as a missing id: the server does not confirm private sections exist.
                 raise ToolError(f"Unknown section: {key}")
-            db, _, _ = self._open()
+            db, _ = self._open(self.session.open_index)
             with closing(db):
                 row = db.execute("SELECT data FROM docs WHERE id=?", (key,)).fetchone()
             if row is None:
                 raise ToolError(f"Unknown section: {key}")
             doc = json.loads(row[0])
-            out = {"id": key, **{k: doc[k] for k in ("path", "title", "heading")}, "body": doc["body"]}
+            # An explicit id is always readable, but a retired rule never comes back unmarked.
+            out = {"id": key, **{k: doc[k] for k in ("path", "title", "heading")},
+                   **self._lifecycle(doc, self.session.view(), exclude), "body": doc["body"]}
             if parents:
                 out["parents"] = [{"path": p, "rules": r} for p, r in doc["parents"]]
             return out

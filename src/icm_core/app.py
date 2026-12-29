@@ -9,10 +9,11 @@ live inside ICM Core: point Core at it.
 import json
 import os
 import tomllib
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
-from . import backends, enrich, store
+from . import backends, enrich, lifecycle, receipt, store
 from .engine import Router
 from .profile import load as load_profile
 
@@ -134,19 +135,33 @@ class Session:
             raise SetupError("Unknown index backend. Run 'icm-core index'.")
         return meta["backend"]
 
-    def open_router(self, with_fallback=False):
+    def view(self, *, history=False, as_of=None, scopes=()):
+        """The lifecycle view of one request. An explicit date always applies the windows."""
+        selection = "dated" if as_of else self.profile.lifecycle["selection"]
+        return lifecycle.View(selection, as_of or lifecycle.today(), bool(as_of), history, tuple(scopes))
+
+    def open_index(self):
+        """Open the index read-only on one snapshot, policy checked. Return (db, backend)."""
+        db = store.connect(self.index_path, read_only=True)
+        try:
+            db.execute("BEGIN")  # Keep policy checks and every subsequent read on the same snapshot.
+            return db, self.stored_backend(db)
+        except Exception:
+            db.close()
+            raise
+
+    def open_router(self, with_fallback=False, view=None):
         """Open the index read-only and return (db, router, backend).
 
         Only routing asks for the optional second stage; search, reads and lints never build it.
         """
-        db = store.connect(self.index_path, read_only=True)
+        db, backend = self.open_index()
         try:
-            db.execute("BEGIN")  # Keep policy checks and every subsequent read on the same snapshot.
-            backend = self.stored_backend(db)
             if backend == "e5" and not backends.e5_available():
                 backend = "lexical"  # vectors are ignored; lexical evidence still works
             stage = self.fallback() if with_fallback else None
-            return db, Router(db, self.encoder_for(backend), self.profile, fallback=stage), backend
+            return db, Router(db, self.encoder_for(backend), self.profile, fallback=stage,
+                              view=view or self.view()), backend
         except Exception:
             db.close()
             raise
@@ -158,11 +173,65 @@ class Session:
             self._fallback = build(self.profile.fallback, self.library)
         return self._fallback
 
-    def route(self, query, budget=None, include_private=False):
-        db, router, backend = self.open_router(with_fallback=True)
+    def route(self, query, budget=None, include_private=False, *, history=False, as_of=None, scopes=(),
+              explain=False, withheld=True, view=None):
+        """Route one request. ``withheld`` also names the retired cards that would have answered."""
+        view = view or self.view(history=history, as_of=as_of, scopes=scopes)
+        return self._route(query, budget, include_private, view, explain, withheld)[0]
+
+    def _route(self, query, budget, include_private, view, explain, withheld, digest=False):
+        """Return (result, index digest). Both come from the same snapshot of the index."""
+        db, router, backend = self.open_router(with_fallback=True, view=view)
         with closing(db):
             exclude = () if include_private else self.profile.private
-            result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude)
+            clauses = [] if explain else None
+            result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude, explain=clauses)
+            if withheld and router.withheld:
+                found = self._withheld(db, router, query, exclude)
+                if found:
+                    result["withheld"] = found
+            index = receipt.index_digest(db) if digest else None
+            if explain:
+                left = Counter(why for k, why in router.withheld.items() if not (exclude and k.startswith(exclude)))
+                result["explain"] = {"view": view.describe(), "sections_considered": sum(
+                    not (exclude and k.startswith(exclude)) for k in router.docs),
+                    "sections_withheld": dict(sorted(left.items())), "clauses": clauses}
         result["backend"] = backend
         result["token_counter"] = self.counter_name
-        return result
+        return result, index
+
+    def _withheld(self, db, router, query, exclude):
+        """Cards left out by the lifecycle view that this request would have selected.
+
+        They go through the same private, negation and trigger rules as any card, and only
+        their ids and reasons are returned: the caller has to ask for history to read them.
+        """
+        shadow = Router(db, router.encode, self.profile, view=router.view, left_out=True)
+        chosen = shadow.route(query, 1, lambda text: 0, exclude=exclude)["selection"]
+        out = []
+        for key in dict.fromkeys(item["id"] for item in chosen):
+            entry = {"id": key, "reason": router.withheld[key]}
+            if target := lifecycle.successor(shadow.docs[key]["lifecycle"], exclude):
+                entry["superseded_by"] = target
+            out.append(entry)
+        return out
+
+    def options(self, budget=None, include_private=False, history=False, as_of=None, scopes=()):
+        """The explicit options a receipt stores. The date is always written down: replay needs it."""
+        return {"budget": budget or self.profile.budget, "as_of": as_of or lifecycle.today(),
+                "point_in_time": bool(as_of), "history": history, "scopes": list(scopes),
+                "include_private": include_private}
+
+    def receipt(self, query, options, with_request=False):
+        """Route under the stored options and describe the decision (see ``receipt.py``)."""
+        return self.route_with_receipt(query, options, with_request)[1]
+
+    def route_with_receipt(self, query, options, with_request=False, explain=False):
+        """Return (result, receipt) from a single routing: same day, same index, same second stage."""
+        selection = "dated" if options["point_in_time"] else self.profile.lifecycle["selection"]
+        view = lifecycle.View(selection, options["as_of"], options["point_in_time"], options["history"],
+                              tuple(options["scopes"]))
+        result, index = self._route(query, options["budget"], options["include_private"], view, explain, True, digest=True)
+        return result, receipt.make(
+            result, options, engine=receipt.engine_digest(), index=index, private=self.profile.private,
+            profile=getattr(self.profile, "digest", "defaults"), request=query if with_request else None)

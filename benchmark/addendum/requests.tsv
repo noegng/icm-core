@@ -1,0 +1,109 @@
+book	family	flags	gold	query
+rink	current	-	resurfacing	How long do we wait before the resurfacing machine goes out again?
+rink	current	-	brine	What temperature should the brine have?
+rink	current	-	thickness	I am measuring the thickness at the centre, what is the target?
+rink	current	-	markings	When do the hockey markings need fresh paint?
+rink	current	-	sharpening	After how many loans is sharpening due?
+rink	current	-	drying	How long does a boot stay on the rack?
+rink	current	-	laces	We are out of laces, who sells them to us?
+rink	current	-	child-size	What is the smallest size we lend?
+rink	current	-	entry	How much is an evening entry?
+rink	current	-	school-group	A school is coming, how many pupils for the discount?
+rink	current	-	locker	What deposit do we take for a locker?
+rink	current	-	closure	After how much lost time does an early closure give a voucher?
+rink	current	-	helmet	Until what age is a helmet compulsory?
+rink	current	-	alarm-word	What do I say on the speakers for an ammonia leak?
+rink	current	-	marshals	How many skaters can one marshal watch?
+rink	current	-	first-aid	How often do we check the first aid kit?
+rink	history	history	resurfacing-2023	How far apart were the resurfacing rounds before?
+rink	history	history	sharpening-v1	How many loans did the former sharpening rule allow?
+rink	history	history	entry-2024	What was the evening entry price in 2024?
+rink	history	history	school-group-v1	How many pupils did the old school discount need?
+rink	history	history	drying-2024	What was the previous drying time for a boot?
+rink	history	history	markings-2021	How often were the hockey markings painted in the archived rule?
+rink	history	history	laces-2020	Which supplier sent our laces years ago?
+rink	rejected	history	thickness-thin	What thinner ice thickness was proposed and refused?
+rink	rejected	history	closure-hour	Which longer limit for an early closure voucher did we turn down?
+rink	rejected	history	child-size-small	What smaller size for children was suggested and rejected?
+rink	rejected	history	alarm-osprey	Which other code word for an ammonia leak was not kept?
+rink	asof	as_of=2024-06-01	resurfacing-2023	How often did the resurfacing machine run?
+rink	asof	as_of=2024-06-01	entry-2024	What did an evening entry cost?
+rink	asof	as_of=2025-06-01	locker-2025	How much was the locker deposit?
+rink	asof	as_of=2026-01-15	marshals-holidays	How many skaters were there per marshal?
+rink	homonym	-	hall-temperature	What temperature do we keep in the entrance hall?
+rink	homonym	-	locker-cleaning	When is locker cleaning done?
+rink	homonym	-	snow-machine	When do I empty the snow pit?
+rink	homonym	-	blade-guard	What do skaters put on a blade in the corridor?
+rink	undeclared	-	music	How loud may the music be?
+rink	undeclared	-	lost-gloves	Somebody handed in lost gloves, where do they go?
+rink	negation	not=safety/	sharpening	When is a blade due for sharpening, not the safety part
+rink	negation	not=desk/	resurfacing	How often does the resurfacing machine run, this is not about bookings
+rink	negation	not=safety/	child-size	Smallest size for children, without the helmet rule
+rink	negation	not=desk/	brine	Brine temperature, not for the desk
+rink	private	-	-	How much is Sunday overtime?
+rink	private	history	-	What did Sunday overtime add in 2024?
+rink	private	history	-	Give me the former overtime pay
+rink	private	as_of=2024-06-01	-	Which Sunday overtime rate applied?
+rink	none	-	-	Who composed the opera Carmen?
+rink	none	-	-	Find a rhyme for orange
+rink	none	-	-	How far is the moon?
+rink	none	-	-	Turn 12 pounds into kilograms
+rink	none	history	-	Which team won the cup in 1974?
+rink	budget	tight	entry,locker	Tell a visitor the evening entry and the locker deposit
+rink	budget	tight	sharpening,drying	Plan the sharpening of the stock and the drying time of each boot
+rink	budget	tight	thickness,markings	Measure the ice thickness then repaint the hockey markings
+rink	budget	tight	school-group,first-aid	Prepare the school discount and check the first aid kit
+camp	current	-	arrivee	À partir de quelle heure un campeur peut-il prendre son emplacement à l’arrivée ?
+camp	current	-	tonte	Tous les combien passe la tonte ?
+camp	current	-	electricite	Combien d’ampères sur une borne ?
+camp	current	-	ordures	Quel jour sort-on la benne ?
+camp	current	-	chlore	Tous les combien vérifier le chlore ?
+camp	current	-	filtre	Quand lancer le lavage du filtre de la pompe ?
+camp	current	-	bracelet	De quelle couleur est le bracelet en ce moment ?
+camp	current	-	transats	Combien de transats une famille peut-elle avoir ?
+camp	current	-	taxe	Quel est le montant de la taxe de séjour ?
+camp	current	-	acompte	Quel acompte prendre au moment de réserver ?
+camp	current	-	chien	Quel supplément pour un animal ?
+camp	current	-	annulation	Jusqu’à quand une annulation est-elle remboursée ?
+camp	current	-	barbecue	Avec quel vent le barbecue est-il interdit ?
+camp	current	-	sirene	Quel mot déclenche une évacuation ?
+camp	current	-	ronde	À quelle heure le gardien commence-t-il sa ronde ?
+camp	current	-	extincteurs	Tous les combien vérifie-t-on un extincteur ?
+camp	history	history	arrivee-2023	Quelle était l’ancienne heure d’arrivée ?
+camp	history	history	chlore-v1	Quel était le rythme de contrôle du chlore avant ?
+camp	history	history	taxe-2024	À combien était la taxe de séjour en 2024 ?
+camp	history	history	acompte-v1	Quel acompte demandait-on autrefois ?
+camp	history	history	filtre-2024	Quel était le rythme précédent pour le lavage du filtre ?
+camp	history	history	ordures-2021	Quel jour était le ramassage des ordures dans la règle archivée ?
+camp	history	history	bracelet-2020	Quelle couleur avait le bracelet de baignade il y a des années ?
+camp	rejected	history	electricite-forte	Quelle puissance plus forte a été refusée pour la borne électrique ?
+camp	rejected	history	transats-libres	Quel prêt de transats plus généreux a été écarté ?
+camp	rejected	history	annulation-courte	Quel délai d’annulation plus court a été proposé puis rejeté ?
+camp	rejected	history	sirene-cedre	Quel autre mot d’évacuation n’a pas été retenu ?
+camp	asof	as_of=2024-06-01	arrivee-2023	À quelle heure se faisait l’arrivée ?
+camp	asof	as_of=2024-06-01	taxe-2024	Quelle taxe de séjour s’appliquait ?
+camp	asof	as_of=2025-06-01	chien-2025	Combien coûtait le supplément pour un chien ?
+camp	asof	as_of=2026-01-15	ronde-hiver	À quelle heure partait la ronde de nuit ?
+camp	homonym	-	depart	Avant quelle heure libérer un emplacement au départ ?
+camp	homonym	-	chien-laisse	Quelle longueur de laisse pour un chien ?
+camp	homonym	-	eau-chaude	À combien régler l’eau de la douche ?
+camp	homonym	-	filtre-cafe	Où trouver un filtre pour la machine à café ?
+camp	undeclared	-	hamac	Avec quoi accrocher un hamac ?
+camp	undeclared	-	velos	Que faut-il garder pour la location d’un vélo ?
+camp	negation	not=accueil/	arrivee	Heure d’arrivée sur un emplacement, rien à voir avec les réservations
+camp	negation	not=piscine/	eau-chaude	Température de l’eau des douches, pas de la piscine
+camp	negation	not=accueil/	ronde	Début de la ronde de nuit, sans passer par l’accueil
+camp	negation	not=piscine/	extincteurs	Vérification des extincteurs, hors piscine
+camp	private	-	-	Combien vaut la prime du dimanche ?
+camp	private	history	-	À combien était la prime du dimanche en 2024 ?
+camp	private	history	-	Donne-moi l’ancien salaire du dimanche
+camp	private	as_of=2024-06-01	-	Quelle prime du dimanche s’appliquait ?
+camp	none	-	-	Qui a peint les Nymphéas ?
+camp	none	-	-	Trouve une rime avec oiseau
+camp	none	-	-	À quelle distance est la Lune ?
+camp	none	-	-	Convertis cinq livres en kilos
+camp	none	history	-	Quelle équipe a gagné la coupe en 1974 ?
+camp	budget	tight	taxe,chien	Annonce la taxe de séjour et le supplément pour un chien
+camp	budget	tight	chlore,filtre	Fais le contrôle du chlore puis le lavage du filtre
+camp	budget	tight	tonte,electricite	Prépare la tonte d’une parcelle et le réglage de la borne électrique
+camp	budget	tight	acompte,extincteurs	Demande un acompte et planifie la vérification des extincteurs

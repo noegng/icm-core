@@ -12,7 +12,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import __version__, backends, integrate, lint, store
+from . import __version__, backends, coverage, integrate, lint, store
 from .app import Session, SetupError
 from .mcp_server import Server
 
@@ -23,7 +23,7 @@ def finding(area, state, text, fix=None):
     return {"area": area, "state": state, "text": text, "fix": fix}
 
 
-def run(library=None, state=None, home=None, routing=False):
+def run(library=None, state=None, home=None, routing=False, cover=False, as_of=None, private=False):
     out = [finding("python", OK if sys.version_info >= (3, 11) else ERROR,
                    f"Python {sys.version.split()[0]}, ICM Core {__version__}",
                    None if sys.version_info >= (3, 11) else "Use Python 3.11 or newer")]
@@ -91,6 +91,11 @@ def run(library=None, state=None, home=None, routing=False):
                     and "result" in call and not call["result"].get("isError"))
             out.append(finding("mcp", OK if good else ERROR, "MCP server answers initialize, tools/list and icm_route"
                                if good else "MCP server self-test failed", None if good else "icm-core index, then retry"))
+    if cover:
+        try:
+            out.extend(coverage.run(session, as_of, private))
+        except (OSError, ValueError) as exc:
+            out.append(finding("coverage", ERROR, f"Coverage check failed: {exc}", "icm-core check"))
     if home:
         found = integrate.status(home)
         for client, files in found.items():
@@ -102,9 +107,10 @@ def run(library=None, state=None, home=None, routing=False):
     return out
 
 
-def main(library=None, state=None, home=None, as_json=False, stream=None, routing=False):
+def main(library=None, state=None, home=None, as_json=False, stream=None, routing=False, cover=False,
+         as_of=None, private=False):
     stream = stream or sys.stdout
-    findings = run(library, state, home, routing)
+    findings = run(library, state, home, routing, cover, as_of, private)
     if as_json:
         stream.write(json.dumps(findings, ensure_ascii=False, indent=2) + "\n")
     else:

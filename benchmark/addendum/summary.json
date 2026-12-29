@@ -1,0 +1,1881 @@
+{
+ "again": {
+  "bm25_chosen": [
+   "whole",
+   3,
+   0.6
+  ],
+  "bm25_variants": {
+   "clause k=1 window=0.0": {
+    "right": 90,
+    "tokens": 7346,
+    "with_extra_cards": 17
+   },
+   "clause k=1 window=0.6": {
+    "right": 90,
+    "tokens": 7346,
+    "with_extra_cards": 17
+   },
+   "clause k=1 window=0.8": {
+    "right": 90,
+    "tokens": 7346,
+    "with_extra_cards": 17
+   },
+   "clause k=2 window=0.0": {
+    "right": 95,
+    "tokens": 9793,
+    "with_extra_cards": 58
+   },
+   "clause k=2 window=0.6": {
+    "right": 97,
+    "tokens": 8550,
+    "with_extra_cards": 32
+   },
+   "clause k=2 window=0.8": {
+    "right": 97,
+    "tokens": 8550,
+    "with_extra_cards": 32
+   },
+   "clause k=3 window=0.0": {
+    "right": 95,
+    "tokens": 11018,
+    "with_extra_cards": 58
+   },
+   "clause k=3 window=0.6": {
+    "right": 98,
+    "tokens": 8768,
+    "with_extra_cards": 32
+   },
+   "clause k=3 window=0.8": {
+    "right": 98,
+    "tokens": 8768,
+    "with_extra_cards": 32
+   },
+   "whole k=1 window=0.0": {
+    "right": 92,
+    "tokens": 7448,
+    "with_extra_cards": 18
+   },
+   "whole k=1 window=0.6": {
+    "right": 92,
+    "tokens": 7448,
+    "with_extra_cards": 18
+   },
+   "whole k=1 window=0.8": {
+    "right": 89,
+    "tokens": 7360,
+    "with_extra_cards": 18
+   },
+   "whole k=2 window=0.0": {
+    "right": 98,
+    "tokens": 9703,
+    "with_extra_cards": 55
+   },
+   "whole k=2 window=0.6": {
+    "right": 98,
+    "tokens": 8540,
+    "with_extra_cards": 31
+   },
+   "whole k=2 window=0.8": {
+    "right": 95,
+    "tokens": 8452,
+    "with_extra_cards": 31
+   },
+   "whole k=3 window=0.0": {
+    "right": 99,
+    "tokens": 10889,
+    "with_extra_cards": 55
+   },
+   "whole k=3 window=0.6": {
+    "right": 99,
+    "tokens": 8758,
+    "with_extra_cards": 31
+   },
+   "whole k=3 window=0.8": {
+    "right": 96,
+    "tokens": 8670,
+    "with_extra_cards": 31
+   }
+  },
+  "clients": {
+   "A core dated": {
+    "gained": 3,
+    "gained_with_the_expected_card_already_there": 3,
+    "lookups_made": 266,
+    "lookups_reported": 266,
+    "retries": 79,
+    "retries_after_a_right_not_found": 18,
+    "retries_with_the_expected_card_already_there": 21,
+    "right_on_answerable": [
+     47,
+     66
+    ]
+   },
+   "B bm25 dated": {
+    "gained": 0,
+    "gained_with_the_expected_card_already_there": 0,
+    "lookups_made": 169,
+    "lookups_reported": 230,
+    "retries": 0,
+    "retries_after_a_right_not_found": 0,
+    "retries_with_the_expected_card_already_there": 0
+   },
+   "B bm25 off": {
+    "gained": 0,
+    "gained_with_the_expected_card_already_there": 0,
+    "lookups_made": 169,
+    "lookups_reported": 230,
+    "retries": 0,
+    "retries_after_a_right_not_found": 0,
+    "retries_with_the_expected_card_already_there": 0
+   },
+   "B core dated": {
+    "gained": 6,
+    "gained_with_the_expected_card_already_there": 6,
+    "lookups_made": 228,
+    "lookups_reported": 228,
+    "retries": 60,
+    "retries_after_a_right_not_found": 18,
+    "retries_with_the_expected_card_already_there": 38
+   },
+   "B core off": {
+    "gained": 3,
+    "gained_with_the_expected_card_already_there": 3,
+    "lookups_made": 226,
+    "lookups_reported": 226,
+    "retries": 59,
+    "retries_after_a_right_not_found": 18,
+    "retries_with_the_expected_card_already_there": 34
+   },
+   "B e5 dated": {
+    "gained": 4,
+    "gained_with_the_expected_card_already_there": 4,
+    "lookups_made": 226,
+    "lookups_reported": 226,
+    "retries": 59,
+    "retries_after_a_right_not_found": 18,
+    "retries_with_the_expected_card_already_there": 40
+   }
+  },
+  "leaks": {
+   "bees-i031": "what time is it in Tokyo",
+   "bees-i032": "recommend a good movie to watch",
+   "cinema-i079": "what time is it in Tokyo",
+   "cinema-i084": "donne-moi une recette de crêpes"
+  },
+  "library_a": {
+   "A bm25 archive": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   },
+   "A bm25 dated": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 32
+   },
+   "A bm25 off": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   },
+   "A core archive": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   },
+   "A core dated": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 32
+   },
+   "A core off": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   },
+   "A e5 archive": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   },
+   "A e5 dated": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 32
+   },
+   "A e5 off": {
+    "answerable": 66,
+    "not_answerable": 42,
+    "right": 65,
+    "served_something_anyway": 39
+   }
+  },
+  "negation": {
+   "E-extended": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 49,
+    "right_and_nothing_else": 46
+   },
+   "E-local": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 38,
+    "right_and_nothing_else": 35
+   },
+   "E-off": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 34,
+    "right_and_nothing_else": 31
+   },
+   "L-extended": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 49,
+    "right_and_nothing_else": 46
+   },
+   "L-local": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 38,
+    "right_and_nothing_else": 35
+   },
+   "L-off": {
+    "extra": [
+     "bees-n019",
+     "bees-n021",
+     "cinema-n045"
+    ],
+    "n": 52,
+    "reported": 34,
+    "right_and_nothing_else": 31
+   }
+  },
+  "without_leaks": {
+   "arms": {
+    "E0": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 0,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 24,
+      "wrong": 0
+     },
+     "tokens": 1027,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 16,
+      "wrong": 0
+     }
+    },
+    "EM": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 14,
+      "loaded": 3,
+      "menus": 21,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 1177,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 6,
+      "n": 24,
+      "wrong": 1
+     },
+     "tokens": 1320,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 4,
+      "n": 16,
+      "wrong": 0
+     }
+    },
+    "EMI": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 28,
+      "loaded": 3,
+      "menus": 31,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 3389,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 11,
+      "n": 24,
+      "wrong": 1
+     },
+     "tokens": 1320,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 5,
+      "n": 16,
+      "wrong": 0
+     }
+    },
+    "L0": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 0,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 24,
+      "wrong": 0
+     },
+     "tokens": 1027,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 0,
+      "n": 16,
+      "wrong": 0
+     }
+    },
+    "LM": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 9,
+      "loaded": 0,
+      "menus": 18,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 771,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 3,
+      "n": 24,
+      "wrong": 1
+     },
+     "tokens": 1102,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 1,
+      "n": 16,
+      "wrong": 0
+     }
+    },
+    "LMI": {
+     "direct": {
+      "listed": 0,
+      "loaded": 12,
+      "menus": 0,
+      "n": 12,
+      "wrong": 0
+     },
+     "implicit": {
+      "listed": 14,
+      "loaded": 0,
+      "menus": 25,
+      "n": 40,
+      "wrong": 2
+     },
+     "menu_tokens": 2181,
+     "near": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 9,
+      "n": 24,
+      "wrong": 1
+     },
+     "tokens": 1102,
+     "unrelated": {
+      "listed": 0,
+      "loaded": 0,
+      "menus": 4,
+      "n": 16,
+      "wrong": 0
+     }
+    }
+   },
+   "causes": {
+    "alternatives": {
+     "floor 0.84": {
+      "negatives": 10,
+      "right": 18,
+      "wrong": 8
+     },
+     "floor 0.85": {
+      "negatives": 6,
+      "right": 16,
+      "wrong": 7
+     },
+     "floor 0.86": {
+      "negatives": 4,
+      "right": 13,
+      "wrong": 7
+     },
+     "floor 0.87": {
+      "negatives": 4,
+      "right": 8,
+      "wrong": 5
+     },
+     "floor 0.88": {
+      "negatives": 3,
+      "right": 7,
+      "wrong": 5
+     },
+     "floor 0.89": {
+      "negatives": 1,
+      "right": 5,
+      "wrong": 1
+     },
+     "floor 0.9": {
+      "negatives": 1,
+      "right": 2,
+      "wrong": 1
+     },
+     "phrase and text agree, floor 0.84": {
+      "negatives": 4,
+      "right": 13,
+      "wrong": 3
+     }
+    },
+    "gold_phrase_first": 26,
+    "gold_phrase_in_3": 35,
+    "gold_text_first": 22,
+    "gold_text_in_3": 32,
+    "implicit": 40,
+    "negatives": 40
+   },
+   "negatives": 40
+  }
+ },
+ "new": {
+  "implicit": {
+   "E0": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 40,
+     "wrong": 3
+    },
+    "menu_tokens": 0,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1163,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 20,
+     "wrong": 0
+    }
+   },
+   "EM": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 3,
+     "loaded": 6,
+     "menus": 8,
+     "n": 40,
+     "wrong": 5
+    },
+    "menu_tokens": 835,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 6,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1697,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 6,
+     "n": 20,
+     "wrong": 0
+    }
+   },
+   "EMI": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 17,
+     "loaded": 6,
+     "menus": 24,
+     "n": 40,
+     "wrong": 5
+    },
+    "menu_tokens": 2744,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 9,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1697,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 7,
+     "n": 20,
+     "wrong": 0
+    }
+   },
+   "L0": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 40,
+     "wrong": 3
+    },
+    "menu_tokens": 0,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1163,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 20,
+     "wrong": 0
+    }
+   },
+   "LM": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 1,
+     "loaded": 0,
+     "menus": 5,
+     "n": 40,
+     "wrong": 3
+    },
+    "menu_tokens": 202,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 1,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1163,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 0,
+     "n": 20,
+     "wrong": 0
+    }
+   },
+   "LMI": {
+    "direct": {
+     "listed": 0,
+     "loaded": 12,
+     "menus": 0,
+     "n": 12,
+     "wrong": 0
+    },
+    "implicit": {
+     "listed": 9,
+     "loaded": 0,
+     "menus": 17,
+     "n": 40,
+     "wrong": 3
+    },
+    "menu_tokens": 1507,
+    "near": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 5,
+     "n": 24,
+     "wrong": 2
+    },
+    "tokens": 1163,
+    "unrelated": {
+     "listed": 0,
+     "loaded": 0,
+     "menus": 3,
+     "n": 20,
+     "wrong": 0
+    }
+   }
+  },
+  "lifecycle": {
+   "arms": {
+    "bm25 dated": {
+     "errors": {
+      "budget": 3,
+      "confidentiality": 0,
+      "eligibility": 10,
+      "false_injection": 1,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 1
+     },
+     "family": {
+      "asof": [
+       6,
+       8
+      ],
+      "budget": [
+       4,
+       8
+      ],
+      "current": [
+       28,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       7,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       7,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 96,
+     "right_and_nothing_else": 72,
+     "tokens": 8579,
+     "with_extra_cards": 34
+    },
+    "bm25 first dated": {
+     "errors": {
+      "budget": 0,
+      "confidentiality": 0,
+      "eligibility": 5,
+      "false_injection": 1,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 13
+     },
+     "family": {
+      "asof": [
+       7,
+       8
+      ],
+      "budget": [
+       5,
+       8
+      ],
+      "current": [
+       31,
+       32
+      ],
+      "history": [
+       11,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       8,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       7,
+       8
+      ],
+      "rejected": [
+       3,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 94,
+     "right_and_nothing_else": 91,
+     "tokens": 7486,
+     "with_extra_cards": 16
+    },
+    "bm25 first off": {
+     "errors": {
+      "budget": 0,
+      "confidentiality": 0,
+      "eligibility": 35,
+      "false_injection": 1,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 43
+     },
+     "family": {
+      "asof": [
+       4,
+       8
+      ],
+      "budget": [
+       0,
+       8
+      ],
+      "current": [
+       14,
+       32
+      ],
+      "history": [
+       11,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       3,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       7,
+       8
+      ],
+      "rejected": [
+       3,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 64,
+     "right_and_nothing_else": 61,
+     "tokens": 7185,
+     "with_extra_cards": 46
+    },
+    "bm25 off": {
+     "errors": {
+      "budget": 7,
+      "confidentiality": 0,
+      "eligibility": 55,
+      "false_injection": 1,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 1
+     },
+     "family": {
+      "asof": [
+       0,
+       8
+      ],
+      "budget": [
+       0,
+       8
+      ],
+      "current": [
+       0,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       1,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       7,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 52,
+     "right_and_nothing_else": 30,
+     "tokens": 9735,
+     "with_extra_cards": 77
+    },
+    "core dated": {
+     "errors": {
+      "budget": 4,
+      "confidentiality": 0,
+      "eligibility": 12,
+      "false_injection": 0,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 0
+     },
+     "family": {
+      "asof": [
+       6,
+       8
+      ],
+      "budget": [
+       4,
+       8
+      ],
+      "current": [
+       28,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       6,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       8,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 96,
+     "right_and_nothing_else": 74,
+     "tokens": 8954,
+     "with_extra_cards": 34
+    },
+    "core off": {
+     "errors": {
+      "budget": 8,
+      "confidentiality": 0,
+      "eligibility": 55,
+      "false_injection": 0,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 0
+     },
+     "family": {
+      "asof": [
+       0,
+       8
+      ],
+      "budget": [
+       0,
+       8
+      ],
+      "current": [
+       0,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       1,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       8,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 53,
+     "right_and_nothing_else": 31,
+     "tokens": 10427,
+     "with_extra_cards": 77
+    },
+    "e5 dated": {
+     "errors": {
+      "budget": 4,
+      "confidentiality": 0,
+      "eligibility": 11,
+      "false_injection": 0,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 0
+     },
+     "family": {
+      "asof": [
+       6,
+       8
+      ],
+      "budget": [
+       4,
+       8
+      ],
+      "current": [
+       28,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       7,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       8,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 97,
+     "right_and_nothing_else": 74,
+     "tokens": 8562,
+     "with_extra_cards": 34
+    },
+    "e5 off": {
+     "errors": {
+      "budget": 8,
+      "confidentiality": 0,
+      "eligibility": 55,
+      "false_injection": 0,
+      "negation": 0,
+      "omission": 0,
+      "ranking": 0
+     },
+     "family": {
+      "asof": [
+       0,
+       8
+      ],
+      "budget": [
+       0,
+       8
+      ],
+      "current": [
+       0,
+       32
+      ],
+      "history": [
+       14,
+       14
+      ],
+      "homonym": [
+       8,
+       8
+      ],
+      "negation": [
+       1,
+       8
+      ],
+      "none": [
+       10,
+       10
+      ],
+      "private": [
+       8,
+       8
+      ],
+      "rejected": [
+       8,
+       8
+      ],
+      "undeclared": [
+       4,
+       4
+      ]
+     },
+     "right": 53,
+     "right_and_nothing_else": 31,
+     "tokens": 9714,
+     "with_extra_cards": 77
+    }
+   },
+   "pairs": {
+    "bm25 dated / bm25 first dated": {
+     "losses": 6,
+     "lost": [
+      "rink-016",
+      "rink-052",
+      "camp-063",
+      "camp-070",
+      "camp-083",
+      "camp-095"
+     ],
+     "p_two_sided": 0.790527,
+     "wins": 8,
+     "won": [
+      "rink-019",
+      "rink-022",
+      "rink-023",
+      "rink-025",
+      "rink-027",
+      "camp-078",
+      "camp-079",
+      "camp-081"
+     ]
+    },
+    "bm25 dated / bm25 off": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.0,
+     "wins": 44,
+     "won": [
+      "rink-001",
+      "rink-002",
+      "rink-003",
+      "rink-004",
+      "rink-005",
+      "rink-006",
+      "rink-007",
+      "rink-008",
+      "rink-010",
+      "rink-011",
+      "rink-012",
+      "rink-013",
+      "rink-014",
+      "rink-015",
+      "rink-028",
+      "rink-030",
+      "rink-031",
+      "rink-038",
+      "rink-039",
+      "rink-040",
+      "rink-041",
+      "rink-053",
+      "camp-055",
+      "camp-056",
+      "camp-057",
+      "camp-058",
+      "camp-059",
+      "camp-060",
+      "camp-061",
+      "camp-062",
+      "camp-064",
+      "camp-065",
+      "camp-066",
+      "camp-067",
+      "camp-068",
+      "camp-069",
+      "camp-082",
+      "camp-084",
+      "camp-085",
+      "camp-092",
+      "camp-094",
+      "camp-105",
+      "camp-106",
+      "camp-107"
+     ]
+    },
+    "bm25 first dated / bm25 first off": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.0,
+     "wins": 30,
+     "won": [
+      "rink-001",
+      "rink-002",
+      "rink-005",
+      "rink-006",
+      "rink-008",
+      "rink-010",
+      "rink-013",
+      "rink-015",
+      "rink-030",
+      "rink-038",
+      "rink-039",
+      "rink-040",
+      "rink-041",
+      "rink-052",
+      "rink-053",
+      "camp-055",
+      "camp-056",
+      "camp-058",
+      "camp-059",
+      "camp-060",
+      "camp-061",
+      "camp-063",
+      "camp-064",
+      "camp-067",
+      "camp-084",
+      "camp-085",
+      "camp-092",
+      "camp-105",
+      "camp-106",
+      "camp-107"
+     ]
+    },
+    "core dated / bm25 dated": {
+     "losses": 2,
+     "lost": [
+      "rink-040",
+      "camp-105"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 2,
+     "won": [
+      "rink-044",
+      "rink-052"
+     ]
+    },
+    "core dated / core off": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.0,
+     "wins": 43,
+     "won": [
+      "rink-001",
+      "rink-002",
+      "rink-003",
+      "rink-004",
+      "rink-005",
+      "rink-006",
+      "rink-007",
+      "rink-008",
+      "rink-010",
+      "rink-011",
+      "rink-012",
+      "rink-013",
+      "rink-014",
+      "rink-015",
+      "rink-028",
+      "rink-030",
+      "rink-031",
+      "rink-038",
+      "rink-039",
+      "rink-041",
+      "rink-052",
+      "rink-053",
+      "camp-055",
+      "camp-056",
+      "camp-057",
+      "camp-058",
+      "camp-059",
+      "camp-060",
+      "camp-061",
+      "camp-062",
+      "camp-064",
+      "camp-065",
+      "camp-066",
+      "camp-067",
+      "camp-068",
+      "camp-069",
+      "camp-082",
+      "camp-084",
+      "camp-085",
+      "camp-092",
+      "camp-094",
+      "camp-106",
+      "camp-107"
+     ]
+    },
+    "e5 dated / bm25 dated": {
+     "losses": 1,
+     "lost": [
+      "camp-105"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 2,
+     "won": [
+      "rink-044",
+      "rink-052"
+     ]
+    },
+    "e5 dated / core dated": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 1.0,
+     "wins": 1,
+     "won": [
+      "rink-040"
+     ]
+    },
+    "e5 dated / e5 off": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.0,
+     "wins": 44,
+     "won": [
+      "rink-001",
+      "rink-002",
+      "rink-003",
+      "rink-004",
+      "rink-005",
+      "rink-006",
+      "rink-007",
+      "rink-008",
+      "rink-010",
+      "rink-011",
+      "rink-012",
+      "rink-013",
+      "rink-014",
+      "rink-015",
+      "rink-028",
+      "rink-030",
+      "rink-031",
+      "rink-038",
+      "rink-039",
+      "rink-040",
+      "rink-041",
+      "rink-052",
+      "rink-053",
+      "camp-055",
+      "camp-056",
+      "camp-057",
+      "camp-058",
+      "camp-059",
+      "camp-060",
+      "camp-061",
+      "camp-062",
+      "camp-064",
+      "camp-065",
+      "camp-066",
+      "camp-067",
+      "camp-068",
+      "camp-069",
+      "camp-082",
+      "camp-084",
+      "camp-085",
+      "camp-092",
+      "camp-094",
+      "camp-106",
+      "camp-107"
+     ]
+    }
+   }
+  },
+  "menus": {
+   "arms": {
+    "EM": {
+     "answer_on_a_negative": 1,
+     "card_on_a_negative": 3,
+     "menu_tokens": 835,
+     "menus_on_negatives": 12,
+     "model_tokens": 5102,
+     "negatives": 44,
+     "positives": 52,
+     "right_answer": 12,
+     "right_card": 18,
+     "utility": {
+      "1": 9,
+      "2": 0
+     },
+     "wrong_card": 6
+    },
+    "EMI": {
+     "answer_on_a_negative": 3,
+     "card_on_a_negative": 7,
+     "menu_tokens": 2744,
+     "menus_on_negatives": 16,
+     "model_tokens": 10084,
+     "negatives": 44,
+     "positives": 52,
+     "right_answer": 17,
+     "right_card": 27,
+     "utility": {
+      "1": 9,
+      "2": -9
+     },
+     "wrong_card": 11
+    },
+    "LM": {
+     "answer_on_a_negative": 0,
+     "card_on_a_negative": 2,
+     "menu_tokens": 202,
+     "menus_on_negatives": 1,
+     "model_tokens": 2442,
+     "negatives": 44,
+     "positives": 52,
+     "right_answer": 10,
+     "right_card": 12,
+     "utility": {
+      "1": 7,
+      "2": 2
+     },
+     "wrong_card": 3
+    },
+    "LMI": {
+     "answer_on_a_negative": 1,
+     "card_on_a_negative": 3,
+     "menu_tokens": 1507,
+     "menus_on_negatives": 8,
+     "model_tokens": 6179,
+     "negatives": 44,
+     "positives": 52,
+     "right_answer": 12,
+     "right_card": 18,
+     "utility": {
+      "1": 7,
+      "2": -4
+     },
+     "wrong_card": 8
+    }
+   },
+   "pairs": {
+    "EMI / EM, wrong card costs 1": {
+     "break_even_share_of_negatives": 0.458,
+     "losses": 10,
+     "lost": [
+      "ferry-i007",
+      "ferry-i012",
+      "ferry-i014",
+      "ferry-i045",
+      "laverie-i056",
+      "laverie-i059",
+      "laverie-i067",
+      "laverie-i081",
+      "laverie-i085",
+      "laverie-i089"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 10,
+     "won": [
+      "ferry-i001",
+      "ferry-i013",
+      "ferry-i016",
+      "ferry-i017",
+      "ferry-i018",
+      "ferry-i020",
+      "laverie-i051",
+      "laverie-i053",
+      "laverie-i062",
+      "laverie-i068"
+     ],
+     "worth_it": false
+    },
+    "EMI / EM, wrong card costs 2": {
+     "break_even_share_of_negatives": null,
+     "losses": 10,
+     "lost": [
+      "ferry-i007",
+      "ferry-i012",
+      "ferry-i014",
+      "ferry-i045",
+      "laverie-i056",
+      "laverie-i059",
+      "laverie-i067",
+      "laverie-i081",
+      "laverie-i085",
+      "laverie-i089"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 10,
+     "won": [
+      "ferry-i001",
+      "ferry-i013",
+      "ferry-i016",
+      "ferry-i017",
+      "ferry-i018",
+      "ferry-i020",
+      "laverie-i051",
+      "laverie-i053",
+      "laverie-i062",
+      "laverie-i068"
+     ],
+     "worth_it": false
+    },
+    "LMI / LM, wrong card costs 1": {
+     "break_even_share_of_negatives": 0.458,
+     "losses": 6,
+     "lost": [
+      "ferry-i007",
+      "ferry-i016",
+      "ferry-i017",
+      "laverie-i050",
+      "laverie-i053",
+      "laverie-i085"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 6,
+     "won": [
+      "ferry-i014",
+      "ferry-i018",
+      "laverie-i052",
+      "laverie-i057",
+      "laverie-i059",
+      "laverie-i063"
+     ],
+     "worth_it": false
+    },
+    "LMI / LM, wrong card costs 2": {
+     "break_even_share_of_negatives": null,
+     "losses": 6,
+     "lost": [
+      "ferry-i007",
+      "ferry-i016",
+      "ferry-i017",
+      "laverie-i050",
+      "laverie-i053",
+      "laverie-i085"
+     ],
+     "p_two_sided": 1.0,
+     "wins": 6,
+     "won": [
+      "ferry-i014",
+      "ferry-i018",
+      "laverie-i052",
+      "laverie-i057",
+      "laverie-i059",
+      "laverie-i063"
+     ],
+     "worth_it": false
+    }
+   }
+  },
+  "retries": {
+   "arms": {
+    "bm25 next": {
+     "broken": 0,
+     "gained": 5,
+     "gained_with_the_expected_card": 0,
+     "lookups": 192,
+     "retries": 22,
+     "retries_after_a_right_not_found": 0,
+     "retries_that_brought_the_expected_card": 4,
+     "right": 64,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 27023
+    },
+    "bm25 none": {
+     "broken": 0,
+     "gained": 0,
+     "gained_with_the_expected_card": 0,
+     "lookups": 108,
+     "retries": 0,
+     "retries_after_a_right_not_found": 0,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 59,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 20860
+    },
+    "bm25 placebo": {
+     "broken": 0,
+     "gained": 9,
+     "gained_with_the_expected_card": 0,
+     "lookups": 232,
+     "retries": 62,
+     "retries_after_a_right_not_found": 18,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 68,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 37068
+    },
+    "core next": {
+     "broken": 0,
+     "gained": 12,
+     "gained_with_the_expected_card": 0,
+     "lookups": 229,
+     "retries": 60,
+     "retries_after_a_right_not_found": 18,
+     "retries_that_brought_the_expected_card": 3,
+     "right": 74,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 43
+     },
+     "tokens": 37198
+    },
+    "core none": {
+     "broken": 0,
+     "gained": 0,
+     "gained_with_the_expected_card": 0,
+     "lookups": 108,
+     "retries": 0,
+     "retries_after_a_right_not_found": 0,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 62,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 43
+     },
+     "tokens": 21207
+    },
+    "core placebo": {
+     "broken": 0,
+     "gained": 9,
+     "gained_with_the_expected_card": 0,
+     "lookups": 229,
+     "retries": 60,
+     "retries_after_a_right_not_found": 18,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 71,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 43
+     },
+     "tokens": 36807
+    },
+    "e5 next": {
+     "broken": 0,
+     "gained": 9,
+     "gained_with_the_expected_card": 0,
+     "lookups": 232,
+     "retries": 62,
+     "retries_after_a_right_not_found": 18,
+     "retries_that_brought_the_expected_card": 3,
+     "right": 69,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 37068
+    },
+    "e5 none": {
+     "broken": 0,
+     "gained": 0,
+     "gained_with_the_expected_card": 0,
+     "lookups": 108,
+     "retries": 0,
+     "retries_after_a_right_not_found": 0,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 60,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 20847
+    },
+    "e5 placebo": {
+     "broken": 0,
+     "gained": 12,
+     "gained_with_the_expected_card": 0,
+     "lookups": 232,
+     "retries": 62,
+     "retries_after_a_right_not_found": 18,
+     "retries_that_brought_the_expected_card": 0,
+     "right": 72,
+     "said_not_found": {
+      "rightly": 18,
+      "wrongly": 44
+     },
+     "tokens": 37273
+    }
+   },
+   "pairs": {
+    "bm25 next / bm25 none": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.0625,
+     "wins": 5,
+     "won": [
+      "rink-007",
+      "rink-035",
+      "camp-060",
+      "camp-085",
+      "camp-089"
+     ]
+    },
+    "bm25 next / bm25 placebo": {
+     "losses": 5,
+     "lost": [
+      "rink-015",
+      "rink-017",
+      "rink-041",
+      "camp-056",
+      "camp-090"
+     ],
+     "p_two_sided": 0.21875,
+     "wins": 1,
+     "won": [
+      "camp-089"
+     ]
+    },
+    "core next / bm25 next": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.001953,
+     "wins": 10,
+     "won": [
+      "rink-016",
+      "rink-017",
+      "rink-019",
+      "rink-038",
+      "rink-041",
+      "camp-056",
+      "camp-063",
+      "camp-070",
+      "camp-090",
+      "camp-093"
+     ]
+    },
+    "core next / core none": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.000488,
+     "wins": 12,
+     "won": [
+      "rink-007",
+      "rink-017",
+      "rink-035",
+      "rink-038",
+      "rink-041",
+      "camp-055",
+      "camp-056",
+      "camp-060",
+      "camp-085",
+      "camp-089",
+      "camp-090",
+      "camp-093"
+     ]
+    },
+    "core next / core placebo": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.25,
+     "wins": 3,
+     "won": [
+      "rink-038",
+      "camp-089",
+      "camp-093"
+     ]
+    },
+    "core none / bm25 none": {
+     "losses": 1,
+     "lost": [
+      "camp-055"
+     ],
+     "p_two_sided": 0.375,
+     "wins": 4,
+     "won": [
+      "rink-016",
+      "rink-019",
+      "camp-063",
+      "camp-070"
+     ]
+    },
+    "e5 next / e5 none": {
+     "losses": 0,
+     "lost": [],
+     "p_two_sided": 0.003906,
+     "wins": 9,
+     "won": [
+      "rink-007",
+      "rink-017",
+      "rink-035",
+      "camp-055",
+      "camp-056",
+      "camp-060",
+      "camp-073",
+      "camp-089",
+      "camp-090"
+     ]
+    },
+    "e5 next / e5 placebo": {
+     "losses": 4,
+     "lost": [
+      "rink-015",
+      "rink-041",
+      "camp-085",
+      "camp-086"
+     ],
+     "p_two_sided": 0.375,
+     "wins": 1,
+     "won": [
+      "camp-089"
+     ]
+    }
+   }
+  }
+ }
+}

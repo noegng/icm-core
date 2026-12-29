@@ -1,0 +1,96 @@
+bees	implicit	swarm	thousands of them are clustered on the neighbour's fence post
+bees	implicit	swarm	there is no room left and they look ready to go
+bees	implicit	varroa	I can see tiny brown crabs clinging to the larvae
+bees	implicit	varroa	several newborns cannot fly, their wings are shrivelled
+bees	implicit	winter	I lifted it yesterday and it weighs almost nothing
+bees	implicit	winter	it is February and there is nothing left for them to eat
+bees	implicit	stings	a child was hit twice on the arm and is crying
+bees	implicit	stings	she can hardly breathe after being attacked
+bees	implicit	extraction	water still drips from the frame when I turn it over
+bees	implicit	extraction	nothing comes out, the shed is freezing
+bees	implicit	jars	what information do we print for the shop
+bees	implicit	jars	a customer would like to know which batch this is
+bees	implicit	crystal	it has turned solid and grainy in the cupboard
+bees	implicit	crystal	I cannot pour it any more
+bees	implicit	smoker	I need something to keep them quiet while I open the lid
+bees	implicit	smoker	a member still has our tool from last month
+bees	implicit	visits	twenty children would like to see how it works
+bees	implicit	visits	do the pupils need to cover their faces
+bees	implicit	neighbours	the lady across the road says her kids are scared of them
+bees	implicit	neighbours	we received an angry letter from number twelve
+bees	direct	swarm	what do we do about a swarm
+bees	direct	varroa	when do we treat varroa
+bees	direct	winter	how does winter feeding work
+bees	direct	jars	what goes on a jar label
+bees	direct	smoker	how long is a smoker loan
+bees	direct	visits	what is the rule for a school visit
+bees	unrelated		what is the tallest building in the world
+bees	unrelated		summarise the French revolution in two lines
+bees	unrelated		how do I remove a coffee stain
+bees	unrelated		my phone screen is cracked
+bees	unrelated		what time is it in Tokyo
+bees	unrelated		recommend a film for tonight
+bees	unrelated		the train is running late
+bees	unrelated		help me name my cat
+bees	unrelated		I have a headache
+bees	unrelated		how many grams are in an ounce
+bees	near		which flowers should I plant this spring
+bees	near		how much does it cost to join
+bees	near		the wooden roof is leaking
+bees	near		somebody stole two boxes last night
+bees	near		the grass is too high in the field
+bees	near		a bear was seen in the valley
+bees	near		how do I paint the lids
+bees	near		the president resigned on Monday
+bees	near		my gloves are torn
+bees	near		can we sell candles at the fair
+bees	near		he wants to move to the countryside
+bees	near		is it going to rain this weekend
+cinema	implicit	lampe	les spectateurs se plaignent que tout est trop foncé
+cinema	implicit	lampe	un grand bruit en haut puis l’écran noir
+cinema	implicit	son	les gens du dernier rang ne comprennent pas ce que disent les acteurs
+cinema	implicit	son	une maman trouve que c’est beaucoup trop fort pour sa fille
+cinema	implicit	copie	le fichier de ce soir est verrouillé
+cinema	implicit	copie	le livreur devait passer hier et nous n’avons rien reçu
+cinema	implicit	tarif	j’ai vingt ans et pas beaucoup de moyens
+cinema	implicit	tarif	une dame sans emploi demande si elle paie moins
+cinema	implicit	remboursement	plus d’image pendant vingt-cinq minutes, les clients sont furieux
+cinema	implicit	remboursement	un monsieur exige qu’on lui rende son argent
+cinema	implicit	groupes	un professeur veut amener ses deux classes de sixième
+cinema	implicit	groupes	combien de places garder pour quarante écoliers
+cinema	implicit	objets	une cliente a oublié son sac sur un strapontin
+cinema	implicit	objets	on a ramassé des clés par terre
+cinema	implicit	evacuation	une odeur de fumée monte près des toilettes
+cinema	implicit	evacuation	il faut faire partir deux cents personnes tout de suite
+cinema	implicit	retardataires	un couple arrive vingt minutes après le générique
+cinema	implicit	retardataires	ils se sont trompés d’heure et veulent quand même voir la fin
+cinema	implicit	propre	des emballages traînent sous tous les fauteuils
+cinema	implicit	propre	du jus a coulé sur la moquette et le public suivant attend
+cinema	direct	lampe	quand changer la lampe du projecteur
+cinema	direct	son	quel est le volume du son
+cinema	direct	tarif	qui a droit au tarif réduit
+cinema	direct	remboursement	comment marche un remboursement
+cinema	direct	objets	que faire d’un objet trouvé
+cinema	direct	evacuation	comment se passe une évacuation
+cinema	unrelated		quel est le plus haut bâtiment du monde
+cinema	unrelated		résume la Révolution française en deux lignes
+cinema	unrelated		comment enlever une tache de vin
+cinema	unrelated		mon ordinateur est très lent
+cinema	unrelated		quelle heure est-il à Tokyo
+cinema	unrelated		aide-moi à trouver un nom pour mon chat
+cinema	unrelated		j’ai mal à la tête
+cinema	unrelated		combien de grammes dans une once
+cinema	unrelated		le train de Lyon est annulé
+cinema	unrelated		donne-moi une recette de crêpes
+cinema	near		quel film me conseillez-vous ce soir
+cinema	near		où se garer dans le quartier
+cinema	near		le distributeur de boissons est vide
+cinema	near		il fait très froid à l’intérieur
+cinema	near		l’affiche dehors est de travers
+cinema	near		qui a réalisé ce long métrage
+cinema	near		je voudrais devenir acteur
+cinema	near		la porte des toilettes ferme mal
+cinema	near		le directeur part à la retraite
+cinema	near		on aimerait louer l’endroit pour un anniversaire
+cinema	near		combien d’entrées avons-nous faites en mai
+cinema	near		le voisin fait des travaux le matin

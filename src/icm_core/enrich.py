@@ -28,6 +28,7 @@ from pathlib import Path
 
 from .library import MAX_INTENT, MAX_INTENTS, content_digest, phrase, scan, valid_intents
 from .engine import protected_words
+from .lifecycle import retired
 from .text import STOP, WEAK, words
 
 VERSION = 1
@@ -126,7 +127,7 @@ def status(root, compiled_name, rules_label="Rules", private=()):
     public = {k for k in records if not k.startswith(private)} if private else set(records)
     stale = sorted(k for k, e in entries.items() if k in current and e.get("source_digest") != current[k])
     orphans = sorted(k for k in entries if k not in current)
-    missing = sorted(k for k in public if k not in entries)
+    missing = sorted(k for k in public if k not in entries and not retired(records[k]))
     return {"present": (root / compiled_name).is_file(), "entries": len(entries),
             "stale": stale, "orphans": orphans, "missing": missing}
 
@@ -229,8 +230,11 @@ def enrich(root, provider, compiled_name, *, rules_label="Rules", private=(), in
     stored = raw(target)
     records, _ = scan(root, words, rules_label)
     eligible = {k: r for k, r in records.items() if include_private or not (private and k.startswith(private))}
+    # A retired card must not shape the metadata of the current ones. Its own entry is left as it was.
+    out = {k: stored[k] for k, r in eligible.items() if retired(r) and k in stored}
+    eligible = {k: r for k, r in eligible.items() if not retired(r)}
     provider.prepare(eligible)
-    out, report = {}, {"recomputed": [], "kept": [], "dropped": [], "failed": []}
+    report = {"recomputed": [], "kept": sorted(out), "dropped": [], "failed": []}
     for key, rec in sorted(eligible.items()):
         digest = content_digest(rec["path"], rec["title"], rec["heading"], rec["description"], rec["body"])
         old = stored.get(key)

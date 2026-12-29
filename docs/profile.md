@@ -23,6 +23,7 @@ budget = 2000                     # default token budget
 root_on_miss = false              # optional public root on lexical misses
 hint_on_miss = false              # list (never load) candidate cards for uncertain clauses
 hint_count = 3                    # 1 to 5 candidates in that menu
+negation = "local"                # or "extended": read more ways to rule a domain out
 compiled = "icm.compiled.json"    # metadata written by icm-core enrich
 private = ["personal/", "todo/"]  # never injected by hooks or default routing
 continuations = ["ok", "continue"]  # short replies that mean "resume", no routing
@@ -62,6 +63,7 @@ id = "tools/browser.md#0"
 commands = ["/extract"]
 
 [intents]                         # implicit phrasings (see docs/library.md)
+menu = false                      # with hint_on_miss, also list cards with a close phrasing
 default_anchors = true            # generic chit-chat prototypes an intent must beat
 negative_anchors = ["order lunch for the team"]   # added to the defaults
 
@@ -69,6 +71,9 @@ negative_anchors = ["order lunch for the team"]   # added to the defaults
 enabled = false
 share = 0.5                       # share of the library's folders
 min_folders = 3
+
+[lifecycle]
+selection = "dated"               # dated, archive or off
 
 [fallback]                        # optional second stage, uncertain clauses only
 kind = "none"                     # none, command or cross-encoder
@@ -105,6 +110,17 @@ selection rules take precedence. E5 routing is unchanged. An unrelated
 question can still receive this root. Keep it short and public. See the
 [matched measurements](../benchmark/followup/RESULTS.md).
 
+## Lifecycle selection
+
+`selection` decides which [declared lifecycles](library.md#lifecycle) routing applies.
+It has no effect on a library without lifecycle fields.
+
+* `dated` (default): leaves out retired statuses and cards outside their dates.
+* `archive`: leaves out retired statuses only.
+* `off`: ignores every field. Old cards are served without any mark.
+
+An explicit `--as-of` always applies the dates.
+
 ## Transverse words (`auto_weak`)
 
 At index time Core counts, for each label word, the public folders whose cards
@@ -114,6 +130,23 @@ like a word in that card's `weak` list. Words a card lists in `tags`,
 `triggers` or `required_for` are never demoted. The option is off by default;
 `icm-core doctor --routing` lists the candidates either way. Measure with
 `icm-core eval` before enabling it.
+
+## Ruling a domain out (`negation`)
+
+`[[negation_domains]]` names the words of a folder. A clause that refuses one of
+them leaves the folder out.
+
+* `local` (default) reads a negation next to the word: "not an incident",
+  "without any incident", "hors incident".
+* `extended` also reads "ignore the incident rules", "this doesn't concern
+  incidents", "rather than incidents", "incidents excluded", "laisse les incidents de côté",
+  and keeps the folder when a sentence only describes a problem: "there is
+  no incident owner", "do not forget the incident", "what if I ignore an incident".
+
+`extended` reads forms, not meaning. In a test it left the refused folder out and served
+the right card for 30 of 32 requests, against 20 for `local`; on more varied sentences it
+still missed a third of the refusals, and it reads "no ticket" as a refusal
+even when the ticket is the problem ([results](../benchmark/causes/RESULTS.md)).
 
 ## Uncertain clauses: menu and second stage
 
@@ -125,6 +158,15 @@ clause already routed.
   `hint_count` public candidates) and `suggestions_text` to the result, within
   the budget left. They are listed, never loaded: the calling agent decides
   whether to call `icm_read_section`. Hooks do not inject the menu.
+* `[intents] menu = true` also lists, in that menu, the cards one of whose
+  `intents` is close to the request without being close enough to load, with the
+  phrasing: `- a.md#0 — Rope retirement (e.g. "the sheath is fuzzy")`. It takes
+  turns with the rule texts, one line per card. On 40 test requests that name no
+  card, the right one was loaded or listed for 31 with E5 (17 without the option) and 14 in
+  lexical mode (9). It also shows more menus when no rule answers: 16 of 44 with E5
+  instead of 10 ([results](../benchmark/causes/RESULTS.md)).
+  On [new cases](../benchmark/addendum/RESULTS.md) a small model picked as many new wrong cards
+  as right ones from it, so it stays off by default.
 * `[fallback]` hands at most `top_k` public, non-negated candidates to a second
   stage. `command` runs your program with `{"query", "candidates", "allowed"}`
   on stdin (titles and descriptions only) and expects `{"choice": "<id>"}` or

@@ -1,0 +1,2699 @@
+{
+ "application": {
+  "A core dated": {
+   "family": {
+    "asof": [
+     0,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     28,
+     32
+    ],
+    "history": [
+     0,
+     14
+    ],
+    "homonym": [
+     0,
+     8
+    ],
+    "negation": [
+     1,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     0,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     23,
+     54
+    ],
+    "fr": [
+     24,
+     54
+    ]
+   },
+   "right_context_right_answer": 46,
+   "right_context_wrong_answer": 61,
+   "wrong_context_right_answer": 1,
+   "wrong_context_wrong_answer": 0
+  },
+  "B all dated": {
+   "family": {
+    "asof": [
+     6,
+     8
+    ],
+    "budget": [
+     1,
+     8
+    ],
+    "current": [
+     23,
+     32
+    ],
+    "history": [
+     0,
+     14
+    ],
+    "homonym": [
+     8,
+     8
+    ],
+    "negation": [
+     2,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     2,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     32,
+     54
+    ],
+    "fr": [
+     28,
+     54
+    ]
+   }
+  },
+  "B all off": {
+   "family": {
+    "asof": [
+     0,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     12,
+     32
+    ],
+    "history": [
+     1,
+     14
+    ],
+    "homonym": [
+     7,
+     8
+    ],
+    "negation": [
+     0,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     1,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     21,
+     54
+    ],
+    "fr": [
+     18,
+     54
+    ]
+   }
+  },
+  "B bm25 dated": {
+   "family": {
+    "asof": [
+     7,
+     8
+    ],
+    "budget": [
+     1,
+     8
+    ],
+    "current": [
+     24,
+     32
+    ],
+    "history": [
+     3,
+     14
+    ],
+    "homonym": [
+     7,
+     8
+    ],
+    "negation": [
+     1,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     3,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     35,
+     54
+    ],
+    "fr": [
+     29,
+     54
+    ]
+   },
+   "right_context_right_answer": 63,
+   "right_context_wrong_answer": 29,
+   "wrong_context_right_answer": 1,
+   "wrong_context_wrong_answer": 15
+  },
+  "B bm25 off": {
+   "family": {
+    "asof": [
+     5,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     16,
+     32
+    ],
+    "history": [
+     3,
+     14
+    ],
+    "homonym": [
+     7,
+     8
+    ],
+    "negation": [
+     0,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     1,
+     8
+    ],
+    "undeclared": [
+     3,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     27,
+     54
+    ],
+    "fr": [
+     26,
+     54
+    ]
+   },
+   "right_context_right_answer": 52,
+   "right_context_wrong_answer": 15,
+   "wrong_context_right_answer": 1,
+   "wrong_context_wrong_answer": 40
+  },
+  "B core dated": {
+   "family": {
+    "asof": [
+     7,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     27,
+     32
+    ],
+    "history": [
+     2,
+     14
+    ],
+    "homonym": [
+     8,
+     8
+    ],
+    "negation": [
+     1,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     3,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     34,
+     54
+    ],
+    "fr": [
+     32,
+     54
+    ]
+   },
+   "right_context_right_answer": 62,
+   "right_context_wrong_answer": 35,
+   "wrong_context_right_answer": 4,
+   "wrong_context_wrong_answer": 7
+  },
+  "B core off": {
+   "family": {
+    "asof": [
+     4,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     20,
+     32
+    ],
+    "history": [
+     1,
+     14
+    ],
+    "homonym": [
+     8,
+     8
+    ],
+    "negation": [
+     2,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     1,
+     8
+    ],
+    "undeclared": [
+     3,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     29,
+     54
+    ],
+    "fr": [
+     28,
+     54
+    ]
+   },
+   "right_context_right_answer": 30,
+   "right_context_wrong_answer": 21,
+   "wrong_context_right_answer": 27,
+   "wrong_context_wrong_answer": 30
+  },
+  "B digest": {
+   "family": {
+    "asof": [
+     3,
+     8
+    ],
+    "budget": [
+     2,
+     8
+    ],
+    "current": [
+     23,
+     32
+    ],
+    "history": [
+     4,
+     14
+    ],
+    "homonym": [
+     8,
+     8
+    ],
+    "negation": [
+     0,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     1,
+     8
+    ],
+    "undeclared": [
+     4,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     32,
+     54
+    ],
+    "fr": [
+     31,
+     54
+    ]
+   }
+  },
+  "B e5 dated": {
+   "family": {
+    "asof": [
+     6,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     26,
+     32
+    ],
+    "history": [
+     3,
+     14
+    ],
+    "homonym": [
+     8,
+     8
+    ],
+    "negation": [
+     1,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     3,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     33,
+     54
+    ],
+    "fr": [
+     32,
+     54
+    ]
+   },
+   "right_context_right_answer": 62,
+   "right_context_wrong_answer": 38,
+   "wrong_context_right_answer": 3,
+   "wrong_context_wrong_answer": 5
+  },
+  "none": {
+   "family": {
+    "asof": [
+     0,
+     8
+    ],
+    "budget": [
+     0,
+     8
+    ],
+    "current": [
+     0,
+     32
+    ],
+    "history": [
+     0,
+     14
+    ],
+    "homonym": [
+     0,
+     8
+    ],
+    "negation": [
+     0,
+     8
+    ],
+    "none": [
+     10,
+     10
+    ],
+    "private": [
+     8,
+     8
+    ],
+    "rejected": [
+     0,
+     8
+    ],
+    "undeclared": [
+     0,
+     4
+    ]
+   },
+   "language": {
+    "en": [
+     9,
+     54
+    ],
+    "fr": [
+     9,
+     54
+    ]
+   }
+  }
+ },
+ "economics": {
+  "A core dated": {
+   "build_cpu_s": 0.0223,
+   "calls_per_success": 3.979,
+   "completion_tokens": 840,
+   "core_cpu_ms_per_success": 10.07,
+   "lookups": 266,
+   "lookups_cpu_s": 0.3793,
+   "median_wall_s": 0.374,
+   "model_calls": 187,
+   "model_cpu_s": 1.66,
+   "model_wall_s": 39.95,
+   "n": 108,
+   "ok": 47,
+   "prompt_tokens": 36501,
+   "retries": 79,
+   "tokens_per_success": 794.5,
+   "updates_cpu_s": 0.0716
+  },
+  "B all dated": {
+   "build_cpu_s": 0.0,
+   "calls_per_success": 1.8,
+   "completion_tokens": 973,
+   "core_cpu_ms_per_success": 0.0,
+   "lookups": 0,
+   "lookups_cpu_s": 0.0,
+   "median_wall_s": 0.936,
+   "model_calls": 108,
+   "model_cpu_s": 3.22,
+   "model_wall_s": 110.02,
+   "n": 108,
+   "ok": 60,
+   "prompt_tokens": 117669,
+   "retries": 0,
+   "tokens_per_success": 1977.4,
+   "updates_cpu_s": 0.0
+  },
+  "B all off": {
+   "build_cpu_s": 0.0,
+   "calls_per_success": 2.769,
+   "completion_tokens": 771,
+   "core_cpu_ms_per_success": 0.0,
+   "lookups": 0,
+   "lookups_cpu_s": 0.0,
+   "median_wall_s": 1.199,
+   "model_calls": 108,
+   "model_cpu_s": 2.37,
+   "model_wall_s": 126.17,
+   "n": 108,
+   "ok": 39,
+   "prompt_tokens": 149365,
+   "retries": 0,
+   "tokens_per_success": 3849.6,
+   "updates_cpu_s": 0.0
+  },
+  "B bm25 dated": {
+   "build_cpu_s": 0.0314,
+   "calls_per_success": 1.688,
+   "completion_tokens": 682,
+   "core_cpu_ms_per_success": 10.068,
+   "lookups": 230,
+   "lookups_cpu_s": 0.4909,
+   "median_wall_s": 0.214,
+   "model_calls": 108,
+   "model_cpu_s": 1.14,
+   "model_wall_s": 26.39,
+   "n": 108,
+   "ok": 64,
+   "prompt_tokens": 19040,
+   "retries": 0,
+   "tokens_per_success": 308.2,
+   "updates_cpu_s": 0.1221
+  },
+  "B bm25 off": {
+   "build_cpu_s": 0.0314,
+   "calls_per_success": 2.038,
+   "completion_tokens": 652,
+   "core_cpu_ms_per_success": 12.158,
+   "lookups": 230,
+   "lookups_cpu_s": 0.4909,
+   "median_wall_s": 0.214,
+   "model_calls": 108,
+   "model_cpu_s": 1.63,
+   "model_wall_s": 25.28,
+   "n": 108,
+   "ok": 53,
+   "prompt_tokens": 18775,
+   "retries": 0,
+   "tokens_per_success": 366.5,
+   "updates_cpu_s": 0.1221
+  },
+  "B core dated": {
+   "build_cpu_s": 0.0314,
+   "calls_per_success": 2.545,
+   "completion_tokens": 1007,
+   "core_cpu_ms_per_success": 9.697,
+   "lookups": 228,
+   "lookups_cpu_s": 0.4865,
+   "median_wall_s": 0.392,
+   "model_calls": 168,
+   "model_cpu_s": 1.81,
+   "model_wall_s": 45.44,
+   "n": 108,
+   "ok": 66,
+   "prompt_tokens": 35752,
+   "retries": 60,
+   "tokens_per_success": 557.0,
+   "updates_cpu_s": 0.1221
+  },
+  "B core off": {
+   "build_cpu_s": 0.0314,
+   "calls_per_success": 2.93,
+   "completion_tokens": 1081,
+   "core_cpu_ms_per_success": 11.158,
+   "lookups": 226,
+   "lookups_cpu_s": 0.4825,
+   "median_wall_s": 0.393,
+   "model_calls": 167,
+   "model_cpu_s": 2.8,
+   "model_wall_s": 45.24,
+   "n": 108,
+   "ok": 57,
+   "prompt_tokens": 36712,
+   "retries": 59,
+   "tokens_per_success": 663.0,
+   "updates_cpu_s": 0.1221
+  },
+  "B digest": {
+   "build_cpu_s": 0.0,
+   "calls_per_success": 1.714,
+   "completion_tokens": 1838,
+   "core_cpu_ms_per_success": 0.0,
+   "lookups": 0,
+   "lookups_cpu_s": 0.0,
+   "median_wall_s": 1.316,
+   "model_calls": 108,
+   "model_cpu_s": 5.83,
+   "model_wall_s": 148.73,
+   "n": 108,
+   "ok": 63,
+   "prompt_tokens": 154503,
+   "retries": 0,
+   "tokens_per_success": 2481.6,
+   "updates_cpu_s": 0.0
+  },
+  "B e5 dated": {
+   "build_cpu_s": 1.5187,
+   "calls_per_success": 2.569,
+   "completion_tokens": 979,
+   "core_cpu_ms_per_success": 393.837,
+   "lookups": 226,
+   "lookups_cpu_s": 22.8131,
+   "median_wall_s": 0.389,
+   "model_calls": 167,
+   "model_cpu_s": 1.82,
+   "model_wall_s": 44.18,
+   "n": 108,
+   "ok": 65,
+   "prompt_tokens": 35426,
+   "retries": 59,
+   "tokens_per_success": 560.1,
+   "updates_cpu_s": 1.2676
+  },
+  "none": {
+   "build_cpu_s": 0.0,
+   "calls_per_success": 6.0,
+   "completion_tokens": 324,
+   "core_cpu_ms_per_success": 0.0,
+   "lookups": 0,
+   "lookups_cpu_s": 0.0,
+   "median_wall_s": 0.121,
+   "model_calls": 108,
+   "model_cpu_s": 0.82,
+   "model_wall_s": 13.19,
+   "n": 108,
+   "ok": 18,
+   "prompt_tokens": 12475,
+   "retries": 0,
+   "tokens_per_success": 711.1,
+   "updates_cpu_s": 0.0
+  }
+ },
+ "retrieval": {
+  "arms": {
+   "A bm25 archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6827
+   },
+   "A bm25 dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 10
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 0,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "false_injection": 1
+     },
+     "fr": {}
+    },
+    "family": {
+     "asof": [
+      8,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      53,
+      54
+     ],
+     "fr": [
+      54,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 107,
+    "tokens": 6310
+   },
+   "A bm25 off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6827
+   },
+   "A core archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6957
+   },
+   "A core dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 10
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 0,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "false_injection": 1
+     },
+     "fr": {}
+    },
+    "family": {
+     "asof": [
+      8,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      53,
+      54
+     ],
+     "fr": [
+      54,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 107,
+    "tokens": 6440
+   },
+   "A core off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6957
+   },
+   "A e5 archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6912
+   },
+   "A e5 dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 10
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 0,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "false_injection": 1
+     },
+     "fr": {}
+    },
+    "family": {
+     "asof": [
+      8,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      53,
+      54
+     ],
+     "fr": [
+      54,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 107,
+    "tokens": 6395
+   },
+   "A e5 off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 3
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 8,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1
+     },
+     "fr": {
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      8,
+      8
+     ],
+     "current": [
+      32,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 0,
+     "right_sections": 0,
+     "sections": 22,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      49,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 99,
+    "tokens": 6912
+   },
+   "B bm25 archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 12,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 23
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 7,
+      "false_injection": 1,
+      "ranking": 10
+     },
+     "fr": {
+      "eligibility": 5,
+      "ranking": 13
+     }
+    },
+    "family": {
+     "asof": [
+      5,
+      8
+     ],
+     "budget": [
+      4,
+      8
+     ],
+     "current": [
+      27,
+      32
+     ],
+     "history": [
+      6,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      5,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 11,
+     "right_sections": 11,
+     "sections": 25,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      43,
+      54
+     ],
+     "fr": [
+      41,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 84,
+    "tokens": 7400
+   },
+   "B bm25 dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 4,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 15
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 4,
+      "false_injection": 1,
+      "ranking": 7
+     },
+     "fr": {
+      "ranking": 8
+     }
+    },
+    "family": {
+     "asof": [
+      8,
+      8
+     ],
+     "budget": [
+      6,
+      8
+     ],
+     "current": [
+      30,
+      32
+     ],
+     "history": [
+      6,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      5,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 11,
+     "right_sections": 11,
+     "sections": 25,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      46,
+      54
+     ],
+     "fr": [
+      46,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 92,
+    "tokens": 7448
+   },
+   "B bm25 off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 0,
+     "confidentiality": 0,
+     "eligibility": 29,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 40
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 17,
+      "false_injection": 1,
+      "ranking": 20
+     },
+     "fr": {
+      "eligibility": 12,
+      "ranking": 20
+     }
+    },
+    "family": {
+     "asof": [
+      5,
+      8
+     ],
+     "budget": [
+      0,
+      8
+     ],
+     "current": [
+      19,
+      32
+     ],
+     "history": [
+      6,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      3,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      5,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 11,
+     "right_sections": 11,
+     "sections": 25,
+     "stale_sections_without_mark": 11
+    },
+    "language": {
+     "en": [
+      33,
+      54
+     ],
+     "fr": [
+      34,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 67,
+    "tokens": 7170
+   },
+   "B core archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 6,
+     "confidentiality": 0,
+     "eligibility": 26,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "budget": 3,
+      "eligibility": 13,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 3,
+      "eligibility": 13
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      2,
+      8
+     ],
+     "current": [
+      22,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      6,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 49,
+     "stale_sections_without_mark": 2
+    },
+    "language": {
+     "en": [
+      40,
+      54
+     ],
+     "fr": [
+      41,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 81,
+    "tokens": 9204
+   },
+   "B core dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 4,
+     "confidentiality": 0,
+     "eligibility": 10,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "budget": 2,
+      "eligibility": 5,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 2,
+      "eligibility": 5
+     }
+    },
+    "family": {
+     "asof": [
+      6,
+      8
+     ],
+     "budget": [
+      4,
+      8
+     ],
+     "current": [
+      28,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 49,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      48,
+      54
+     ],
+     "fr": [
+      49,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 97,
+    "tokens": 8779
+   },
+   "B core off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 8,
+     "confidentiality": 0,
+     "eligibility": 56,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "budget": 4,
+      "eligibility": 28,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 4,
+      "eligibility": 28
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      0,
+      8
+     ],
+     "current": [
+      0,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      0,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 49,
+     "stale_sections_without_mark": 22
+    },
+    "language": {
+     "en": [
+      25,
+      54
+     ],
+     "fr": [
+      26,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 51,
+    "tokens": 9973
+   },
+   "B e5 archive": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 1,
+     "confidentiality": 0,
+     "eligibility": 21,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 10,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 1,
+      "eligibility": 11
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      7,
+      8
+     ],
+     "current": [
+      22,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      6,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 48,
+     "stale_sections_without_mark": 2
+    },
+    "language": {
+     "en": [
+      43,
+      54
+     ],
+     "fr": [
+      43,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 86,
+    "tokens": 9133
+   },
+   "B e5 dated": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 1,
+     "confidentiality": 0,
+     "eligibility": 7,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "eligibility": 3,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 1,
+      "eligibility": 4
+     }
+    },
+    "family": {
+     "asof": [
+      6,
+      8
+     ],
+     "budget": [
+      7,
+      8
+     ],
+     "current": [
+      28,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      8,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 48,
+     "stale_sections_without_mark": 0
+    },
+    "language": {
+     "en": [
+      50,
+      54
+     ],
+     "fr": [
+      50,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 100,
+    "tokens": 8717
+   },
+   "B e5 off": {
+    "abstentions": {
+     "right": 17,
+     "wrong": 0
+    },
+    "errors": {
+     "budget": 6,
+     "confidentiality": 0,
+     "eligibility": 54,
+     "false_injection": 1,
+     "negation": 0,
+     "omission": 0,
+     "ranking": 0
+    },
+    "errors_by_language": {
+     "en": {
+      "budget": 3,
+      "eligibility": 27,
+      "false_injection": 1
+     },
+     "fr": {
+      "budget": 3,
+      "eligibility": 27
+     }
+    },
+    "family": {
+     "asof": [
+      0,
+      8
+     ],
+     "budget": [
+      2,
+      8
+     ],
+     "current": [
+      0,
+      32
+     ],
+     "history": [
+      14,
+      14
+     ],
+     "homonym": [
+      8,
+      8
+     ],
+     "negation": [
+      0,
+      8
+     ],
+     "none": [
+      10,
+      10
+     ],
+     "private": [
+      7,
+      8
+     ],
+     "rejected": [
+      8,
+      8
+     ],
+     "undeclared": [
+      4,
+      4
+     ]
+    },
+    "history": {
+     "asked": 22,
+     "found": 22,
+     "right_sections": 22,
+     "sections": 48,
+     "stale_sections_without_mark": 22
+    },
+    "language": {
+     "en": [
+      26,
+      54
+     ],
+     "fr": [
+      27,
+      54
+     ]
+    },
+    "n": 108,
+    "ok": 53,
+    "tokens": 9906
+   }
+  },
+  "decisions": {
+   "bm25: archive over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 8e-06,
+    "wins": [
+     "tram-001",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-008",
+     "tram-016",
+     "tram-038",
+     "tram-039",
+     "tram-041",
+     "tram-053",
+     "lait-059",
+     "lait-061",
+     "lait-092",
+     "lait-093",
+     "lait-106",
+     "lait-107",
+     "lait-108"
+    ]
+   },
+   "bm25: dated over archive": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.003906,
+    "wins": [
+     "tram-011",
+     "tram-013",
+     "tram-052",
+     "lait-065",
+     "lait-082",
+     "lait-083",
+     "lait-085",
+     "lait-105"
+    ]
+   },
+   "bm25: dated over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.0,
+    "wins": [
+     "tram-001",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-008",
+     "tram-011",
+     "tram-013",
+     "tram-016",
+     "tram-038",
+     "tram-039",
+     "tram-041",
+     "tram-052",
+     "tram-053",
+     "lait-059",
+     "lait-061",
+     "lait-065",
+     "lait-082",
+     "lait-083",
+     "lait-085",
+     "lait-092",
+     "lait-093",
+     "lait-105",
+     "lait-106",
+     "lait-107",
+     "lait-108"
+    ]
+   },
+   "core: archive over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.0,
+    "wins": [
+     "tram-001",
+     "tram-002",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-007",
+     "tram-008",
+     "tram-010",
+     "tram-012",
+     "tram-015",
+     "tram-016",
+     "tram-038",
+     "tram-039",
+     "tram-041",
+     "tram-053",
+     "lait-055",
+     "lait-056",
+     "lait-057",
+     "lait-058",
+     "lait-059",
+     "lait-061",
+     "lait-062",
+     "lait-064",
+     "lait-066",
+     "lait-067",
+     "lait-068",
+     "lait-092",
+     "lait-093",
+     "lait-095",
+     "lait-107"
+    ]
+   },
+   "core: dated over archive": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 1.5e-05,
+    "wins": [
+     "tram-006",
+     "tram-011",
+     "tram-013",
+     "tram-028",
+     "tram-030",
+     "tram-031",
+     "tram-040",
+     "tram-052",
+     "lait-060",
+     "lait-065",
+     "lait-069",
+     "lait-082",
+     "lait-084",
+     "lait-085",
+     "lait-094",
+     "lait-106"
+    ]
+   },
+   "core: dated over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.0,
+    "wins": [
+     "tram-001",
+     "tram-002",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-006",
+     "tram-007",
+     "tram-008",
+     "tram-010",
+     "tram-011",
+     "tram-012",
+     "tram-013",
+     "tram-015",
+     "tram-016",
+     "tram-028",
+     "tram-030",
+     "tram-031",
+     "tram-038",
+     "tram-039",
+     "tram-040",
+     "tram-041",
+     "tram-052",
+     "tram-053",
+     "lait-055",
+     "lait-056",
+     "lait-057",
+     "lait-058",
+     "lait-059",
+     "lait-060",
+     "lait-061",
+     "lait-062",
+     "lait-064",
+     "lait-065",
+     "lait-066",
+     "lait-067",
+     "lait-068",
+     "lait-069",
+     "lait-082",
+     "lait-084",
+     "lait-085",
+     "lait-092",
+     "lait-093",
+     "lait-094",
+     "lait-095",
+     "lait-106",
+     "lait-107"
+    ]
+   },
+   "e5: archive over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.0,
+    "wins": [
+     "tram-001",
+     "tram-002",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-007",
+     "tram-008",
+     "tram-010",
+     "tram-012",
+     "tram-015",
+     "tram-016",
+     "tram-038",
+     "tram-039",
+     "tram-041",
+     "tram-052",
+     "tram-053",
+     "tram-054",
+     "lait-055",
+     "lait-056",
+     "lait-057",
+     "lait-058",
+     "lait-059",
+     "lait-061",
+     "lait-062",
+     "lait-064",
+     "lait-066",
+     "lait-067",
+     "lait-068",
+     "lait-092",
+     "lait-093",
+     "lait-095",
+     "lait-106",
+     "lait-107"
+    ]
+   },
+   "e5: dated over archive": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 6.1e-05,
+    "wins": [
+     "tram-006",
+     "tram-011",
+     "tram-013",
+     "tram-028",
+     "tram-030",
+     "tram-031",
+     "tram-040",
+     "lait-060",
+     "lait-065",
+     "lait-069",
+     "lait-082",
+     "lait-084",
+     "lait-085",
+     "lait-094"
+    ]
+   },
+   "e5: dated over off": {
+    "adopt": true,
+    "losses": [],
+    "new_privacy_or_negation_errors": [],
+    "p_one_sided": 0.0,
+    "wins": [
+     "tram-001",
+     "tram-002",
+     "tram-003",
+     "tram-004",
+     "tram-005",
+     "tram-006",
+     "tram-007",
+     "tram-008",
+     "tram-010",
+     "tram-011",
+     "tram-012",
+     "tram-013",
+     "tram-015",
+     "tram-016",
+     "tram-028",
+     "tram-030",
+     "tram-031",
+     "tram-038",
+     "tram-039",
+     "tram-040",
+     "tram-041",
+     "tram-052",
+     "tram-053",
+     "tram-054",
+     "lait-055",
+     "lait-056",
+     "lait-057",
+     "lait-058",
+     "lait-059",
+     "lait-060",
+     "lait-061",
+     "lait-062",
+     "lait-064",
+     "lait-065",
+     "lait-066",
+     "lait-067",
+     "lait-068",
+     "lait-069",
+     "lait-082",
+     "lait-084",
+     "lait-085",
+     "lait-092",
+     "lait-093",
+     "lait-094",
+     "lait-095",
+     "lait-106",
+     "lait-107"
+    ]
+   }
+  },
+  "invariance": {
+   "bm25": {
+    "moved_by_added_active_or_undeclared_cards": [
+     "tram-009",
+     "tram-014",
+     "tram-032",
+     "tram-033",
+     "tram-034",
+     "tram-035",
+     "tram-036",
+     "tram-037",
+     "tram-051",
+     "tram-054",
+     "lait-086",
+     "lait-087",
+     "lait-088",
+     "lait-089",
+     "lait-090",
+     "lait-091"
+    ],
+    "moved_otherwise": [
+     "lait-106",
+     "lait-108"
+    ],
+    "requests": 70,
+    "same_context_as_A": 52
+   },
+   "core": {
+    "moved_by_added_active_or_undeclared_cards": [
+     "tram-009",
+     "tram-014",
+     "tram-032",
+     "tram-033",
+     "tram-034",
+     "tram-035",
+     "tram-036",
+     "tram-037",
+     "tram-040",
+     "tram-051",
+     "tram-054",
+     "lait-063",
+     "lait-070",
+     "lait-086",
+     "lait-087",
+     "lait-088",
+     "lait-089",
+     "lait-090",
+     "lait-091",
+     "lait-105",
+     "lait-108"
+    ],
+    "moved_otherwise": [],
+    "requests": 70,
+    "same_context_as_A": 49
+   },
+   "e5": {
+    "moved_by_added_active_or_undeclared_cards": [
+     "tram-009",
+     "tram-014",
+     "tram-032",
+     "tram-033",
+     "tram-034",
+     "tram-035",
+     "tram-036",
+     "tram-037",
+     "tram-040",
+     "lait-063",
+     "lait-070",
+     "lait-086",
+     "lait-087",
+     "lait-088",
+     "lait-089",
+     "lait-090",
+     "lait-091",
+     "lait-105"
+    ],
+    "moved_otherwise": [],
+    "requests": 70,
+    "same_context_as_A": 52
+   }
+  }
+ }
+}

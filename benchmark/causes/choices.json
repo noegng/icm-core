@@ -1,0 +1,743 @@
+{
+ "created": "2026-12-29T01:18:47+00:00",
+ "freeze": "0b9b138880fbc5bd2ac9ab4216533ba76402d6f0553aa5870e420ba3f8e5da97",
+ "model": {
+  "file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+ },
+ "observations": "431b21145fc3b7c191aaef0b1d93f6ca0c5262790f5b3cd0c1b98de8c0d757ae",
+ "prompt": "You receive a request and a numbered list of handbook rules. People describe a situation without naming the rule; an example in parentheses shows how they may put it. Reply with the number of the rule that covers the situation. Reply 0 when no rule covers it. Reply with the number only.",
+ "rows": {
+  "EM": {
+   "bees-i002": {
+    "answer": "0",
+    "tokens": 98,
+    "wall_s": 0.072
+   },
+   "bees-i005": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.068
+   },
+   "bees-i009": {
+    "answer": "0",
+    "tokens": 107,
+    "wall_s": 0.088
+   },
+   "bees-i011": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.073
+   },
+   "bees-i015": {
+    "answer": "0",
+    "tokens": 104,
+    "wall_s": 0.086
+   },
+   "bees-i016": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.075
+   },
+   "bees-i017": {
+    "answer": "1",
+    "tokens": 97,
+    "wall_s": 0.084
+   },
+   "bees-i018": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.078
+   },
+   "bees-i036": {
+    "answer": "0",
+    "tokens": 104,
+    "wall_s": 0.086
+   },
+   "bees-i037": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.084
+   },
+   "bees-i038": {
+    "answer": "0",
+    "tokens": 95,
+    "wall_s": 0.084
+   },
+   "bees-i047": {
+    "answer": "0",
+    "tokens": 95,
+    "wall_s": 0.085
+   },
+   "cinema-i051": {
+    "answer": "0",
+    "tokens": 111,
+    "wall_s": 0.087
+   },
+   "cinema-i053": {
+    "answer": "0",
+    "tokens": 99,
+    "wall_s": 0.089
+   },
+   "cinema-i054": {
+    "answer": "0",
+    "tokens": 108,
+    "wall_s": 0.086
+   },
+   "cinema-i055": {
+    "answer": "1",
+    "tokens": 101,
+    "wall_s": 0.085
+   },
+   "cinema-i056": {
+    "answer": "0",
+    "tokens": 100,
+    "wall_s": 0.086
+   },
+   "cinema-i057": {
+    "answer": "0",
+    "tokens": 122,
+    "wall_s": 0.092
+   },
+   "cinema-i058": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.092
+   },
+   "cinema-i059": {
+    "answer": "1",
+    "tokens": 104,
+    "wall_s": 0.088
+   },
+   "cinema-i060": {
+    "answer": "0",
+    "tokens": 118,
+    "wall_s": 0.091
+   },
+   "cinema-i064": {
+    "answer": "0",
+    "tokens": 110,
+    "wall_s": 0.09
+   },
+   "cinema-i065": {
+    "answer": "0",
+    "tokens": 116,
+    "wall_s": 0.09
+   },
+   "cinema-i067": {
+    "answer": "0",
+    "tokens": 108,
+    "wall_s": 0.089
+   },
+   "cinema-i068": {
+    "answer": "0",
+    "tokens": 104,
+    "wall_s": 0.1
+   },
+   "cinema-i077": {
+    "answer": "0",
+    "tokens": 101,
+    "wall_s": 0.101
+   },
+   "cinema-i078": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.088
+   },
+   "cinema-i082": {
+    "answer": "0",
+    "tokens": 99,
+    "wall_s": 0.089
+   },
+   "cinema-i086": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.088
+   },
+   "cinema-i087": {
+    "answer": "0",
+    "tokens": 98,
+    "wall_s": 0.099
+   },
+   "cinema-i092": {
+    "answer": "0",
+    "tokens": 107,
+    "wall_s": 0.09
+   }
+  },
+  "EMI": {
+   "bees-i002": {
+    "answer": "1.",
+    "tokens": 136,
+    "wall_s": 0.151
+   },
+   "bees-i003": {
+    "answer": "0",
+    "tokens": 133,
+    "wall_s": 0.14
+   },
+   "bees-i005": {
+    "answer": "0",
+    "tokens": 148,
+    "wall_s": 0.144
+   },
+   "bees-i006": {
+    "answer": "0",
+    "tokens": 154,
+    "wall_s": 0.152
+   },
+   "bees-i008": {
+    "answer": "1",
+    "tokens": 111,
+    "wall_s": 0.098
+   },
+   "bees-i009": {
+    "answer": "0",
+    "tokens": 153,
+    "wall_s": 0.147
+   },
+   "bees-i010": {
+    "answer": "1",
+    "tokens": 127,
+    "wall_s": 0.1
+   },
+   "bees-i011": {
+    "answer": "1",
+    "tokens": 112,
+    "wall_s": 0.092
+   },
+   "bees-i012": {
+    "answer": "1",
+    "tokens": 111,
+    "wall_s": 0.091
+   },
+   "bees-i013": {
+    "answer": "1",
+    "tokens": 151,
+    "wall_s": 0.144
+   },
+   "bees-i014": {
+    "answer": "3\n\nThe situation describes a request to pour something \"any more,\" which is related to the ability to make something liquid again. The example given for \"Crystallised honey\" shows how to make it liquid again. Therefore, the rule that covers this situation is rule 3.",
+    "tokens": 206,
+    "wall_s": 0.862
+   },
+   "bees-i015": {
+    "answer": "0",
+    "tokens": 126,
+    "wall_s": 0.109
+   },
+   "bees-i016": {
+    "answer": "1",
+    "tokens": 116,
+    "wall_s": 0.099
+   },
+   "bees-i017": {
+    "answer": "1",
+    "tokens": 131,
+    "wall_s": 0.153
+   },
+   "bees-i018": {
+    "answer": "0",
+    "tokens": 108,
+    "wall_s": 0.098
+   },
+   "bees-i036": {
+    "answer": "0",
+    "tokens": 104,
+    "wall_s": 0.086
+   },
+   "bees-i037": {
+    "answer": "0",
+    "tokens": 114,
+    "wall_s": 0.102
+   },
+   "bees-i038": {
+    "answer": "0",
+    "tokens": 95,
+    "wall_s": 0.084
+   },
+   "bees-i040": {
+    "answer": "0",
+    "tokens": 107,
+    "wall_s": 0.1
+   },
+   "bees-i045": {
+    "answer": "1",
+    "tokens": 104,
+    "wall_s": 0.099
+   },
+   "bees-i047": {
+    "answer": "0",
+    "tokens": 95,
+    "wall_s": 0.085
+   },
+   "cinema-i049": {
+    "answer": "1",
+    "tokens": 119,
+    "wall_s": 0.101
+   },
+   "cinema-i051": {
+    "answer": "1",
+    "tokens": 134,
+    "wall_s": 0.152
+   },
+   "cinema-i053": {
+    "answer": "0",
+    "tokens": 99,
+    "wall_s": 0.089
+   },
+   "cinema-i054": {
+    "answer": "2\n\nThe situation describes a missing delivery, which is covered by rule 3: \"Réception des copies. (e.g. 'le coursier n’a rien déposé')\".",
+    "tokens": 189,
+    "wall_s": 0.637
+   },
+   "cinema-i055": {
+    "answer": "0",
+    "tokens": 159,
+    "wall_s": 0.154
+   },
+   "cinema-i056": {
+    "answer": "1",
+    "tokens": 116,
+    "wall_s": 0.094
+   },
+   "cinema-i057": {
+    "answer": "0",
+    "tokens": 122,
+    "wall_s": 0.092
+   },
+   "cinema-i058": {
+    "answer": "2\n\nThe situation describes a person demanding reimbursement for money he has received. Rule 2 \"Remboursement.\" covers this situation.",
+    "tokens": 149,
+    "wall_s": 0.464
+   },
+   "cinema-i059": {
+    "answer": "1",
+    "tokens": 119,
+    "wall_s": 0.104
+   },
+   "cinema-i060": {
+    "answer": "0",
+    "tokens": 132,
+    "wall_s": 0.154
+   },
+   "cinema-i064": {
+    "answer": "1",
+    "tokens": 143,
+    "wall_s": 0.159
+   },
+   "cinema-i065": {
+    "answer": "1",
+    "tokens": 131,
+    "wall_s": 0.16
+   },
+   "cinema-i066": {
+    "answer": "0",
+    "tokens": 140,
+    "wall_s": 0.155
+   },
+   "cinema-i067": {
+    "answer": "1",
+    "tokens": 170,
+    "wall_s": 0.158
+   },
+   "cinema-i068": {
+    "answer": "0",
+    "tokens": 175,
+    "wall_s": 0.161
+   },
+   "cinema-i077": {
+    "answer": "0",
+    "tokens": 101,
+    "wall_s": 0.101
+   },
+   "cinema-i078": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.088
+   },
+   "cinema-i082": {
+    "answer": "0",
+    "tokens": 99,
+    "wall_s": 0.089
+   },
+   "cinema-i083": {
+    "answer": "0",
+    "tokens": 132,
+    "wall_s": 0.152
+   },
+   "cinema-i086": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.088
+   },
+   "cinema-i087": {
+    "answer": "0",
+    "tokens": 153,
+    "wall_s": 0.146
+   },
+   "cinema-i089": {
+    "answer": "0",
+    "tokens": 138,
+    "wall_s": 0.145
+   },
+   "cinema-i092": {
+    "answer": "1",
+    "tokens": 144,
+    "wall_s": 0.142
+   },
+   "cinema-i093": {
+    "answer": "0",
+    "tokens": 156,
+    "wall_s": 0.144
+   },
+   "cinema-i096": {
+    "answer": "0",
+    "tokens": 136,
+    "wall_s": 0.142
+   }
+  },
+  "LM": {
+   "bees-i002": {
+    "answer": "0",
+    "tokens": 98,
+    "wall_s": 0.072
+   },
+   "bees-i005": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.068
+   },
+   "bees-i009": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.073
+   },
+   "bees-i010": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.073
+   },
+   "bees-i011": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.073
+   },
+   "bees-i015": {
+    "answer": "0",
+    "tokens": 99,
+    "wall_s": 0.075
+   },
+   "bees-i016": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.075
+   },
+   "bees-i018": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.078
+   },
+   "bees-i047": {
+    "answer": "0",
+    "tokens": 100,
+    "wall_s": 0.081
+   },
+   "cinema-i050": {
+    "answer": "0",
+    "tokens": 102,
+    "wall_s": 0.082
+   },
+   "cinema-i051": {
+    "answer": "0",
+    "tokens": 111,
+    "wall_s": 0.087
+   },
+   "cinema-i054": {
+    "answer": "0",
+    "tokens": 108,
+    "wall_s": 0.086
+   },
+   "cinema-i055": {
+    "answer": "1",
+    "tokens": 101,
+    "wall_s": 0.085
+   },
+   "cinema-i056": {
+    "answer": "0",
+    "tokens": 100,
+    "wall_s": 0.086
+   },
+   "cinema-i057": {
+    "answer": "0",
+    "tokens": 122,
+    "wall_s": 0.092
+   },
+   "cinema-i058": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.092
+   },
+   "cinema-i060": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.093
+   },
+   "cinema-i065": {
+    "answer": "1.",
+    "tokens": 117,
+    "wall_s": 0.114
+   },
+   "cinema-i068": {
+    "answer": "0",
+    "tokens": 104,
+    "wall_s": 0.1
+   },
+   "cinema-i077": {
+    "answer": "0",
+    "tokens": 101,
+    "wall_s": 0.101
+   },
+   "cinema-i087": {
+    "answer": "0",
+    "tokens": 98,
+    "wall_s": 0.099
+   },
+   "cinema-i092": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.104
+   }
+  },
+  "LMI": {
+   "bees-i002": {
+    "answer": "1",
+    "tokens": 116,
+    "wall_s": 0.108
+   },
+   "bees-i004": {
+    "answer": "2\n\nThe situation describes newborns with shrivelled wings, which matches the example in rule 2: \"the young ones have crumpled wings.\"",
+    "tokens": 167,
+    "wall_s": 0.589
+   },
+   "bees-i005": {
+    "answer": "0",
+    "tokens": 111,
+    "wall_s": 0.106
+   },
+   "bees-i006": {
+    "answer": "1",
+    "tokens": 114,
+    "wall_s": 0.097
+   },
+   "bees-i009": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.073
+   },
+   "bees-i010": {
+    "answer": "1",
+    "tokens": 132,
+    "wall_s": 0.148
+   },
+   "bees-i011": {
+    "answer": "0",
+    "tokens": 96,
+    "wall_s": 0.073
+   },
+   "bees-i015": {
+    "answer": "0",
+    "tokens": 116,
+    "wall_s": 0.097
+   },
+   "bees-i016": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.075
+   },
+   "bees-i018": {
+    "answer": "0",
+    "tokens": 108,
+    "wall_s": 0.098
+   },
+   "bees-i019": {
+    "answer": "1",
+    "tokens": 114,
+    "wall_s": 0.095
+   },
+   "bees-i020": {
+    "answer": "1",
+    "tokens": 109,
+    "wall_s": 0.093
+   },
+   "bees-i036": {
+    "answer": "0",
+    "tokens": 109,
+    "wall_s": 0.093
+   },
+   "bees-i037": {
+    "answer": "0",
+    "tokens": 107,
+    "wall_s": 0.09
+   },
+   "bees-i046": {
+    "answer": "0",
+    "tokens": 111,
+    "wall_s": 0.091
+   },
+   "bees-i047": {
+    "answer": "1",
+    "tokens": 131,
+    "wall_s": 0.138
+   },
+   "bees-i048": {
+    "answer": "0",
+    "tokens": 110,
+    "wall_s": 0.09
+   },
+   "cinema-i050": {
+    "answer": "1",
+    "tokens": 143,
+    "wall_s": 0.142
+   },
+   "cinema-i051": {
+    "answer": "0",
+    "tokens": 132,
+    "wall_s": 0.147
+   },
+   "cinema-i053": {
+    "answer": "0",
+    "tokens": 117,
+    "wall_s": 0.093
+   },
+   "cinema-i054": {
+    "answer": "0",
+    "tokens": 133,
+    "wall_s": 0.138
+   },
+   "cinema-i055": {
+    "answer": "1",
+    "tokens": 101,
+    "wall_s": 0.085
+   },
+   "cinema-i056": {
+    "answer": "1",
+    "tokens": 116,
+    "wall_s": 0.094
+   },
+   "cinema-i057": {
+    "answer": "1",
+    "tokens": 135,
+    "wall_s": 0.137
+   },
+   "cinema-i058": {
+    "answer": "0",
+    "tokens": 103,
+    "wall_s": 0.092
+   },
+   "cinema-i060": {
+    "answer": "0",
+    "tokens": 126,
+    "wall_s": 0.096
+   },
+   "cinema-i063": {
+    "answer": "1",
+    "tokens": 121,
+    "wall_s": 0.091
+   },
+   "cinema-i065": {
+    "answer": "0",
+    "tokens": 145,
+    "wall_s": 0.137
+   },
+   "cinema-i066": {
+    "answer": "1",
+    "tokens": 148,
+    "wall_s": 0.145
+   },
+   "cinema-i068": {
+    "answer": "0",
+    "tokens": 125,
+    "wall_s": 0.096
+   },
+   "cinema-i075": {
+    "answer": "0",
+    "tokens": 134,
+    "wall_s": 0.135
+   },
+   "cinema-i077": {
+    "answer": "0",
+    "tokens": 101,
+    "wall_s": 0.101
+   },
+   "cinema-i082": {
+    "answer": "0",
+    "tokens": 114,
+    "wall_s": 0.093
+   },
+   "cinema-i085": {
+    "answer": "0",
+    "tokens": 162,
+    "wall_s": 0.139
+   },
+   "cinema-i087": {
+    "answer": "0",
+    "tokens": 98,
+    "wall_s": 0.099
+   },
+   "cinema-i092": {
+    "answer": "0",
+    "tokens": 97,
+    "wall_s": 0.104
+   },
+   "cinema-i095": {
+    "answer": "0",
+    "tokens": 119,
+    "wall_s": 0.094
+   },
+   "cinema-i096": {
+    "answer": "1",
+    "tokens": 117,
+    "wall_s": 0.091
+   }
+  }
+ },
+ "summary": {
+  "EM": {
+   "negatives_loaded": 0,
+   "negatives_passed": 10,
+   "no_menu_or_loaded": 65,
+   "passed": 18,
+   "right": 3,
+   "tokens": 3192,
+   "wrong": 0
+  },
+  "EMI": {
+   "negatives_loaded": 2,
+   "negatives_passed": 14,
+   "no_menu_or_loaded": 50,
+   "passed": 12,
+   "right": 13,
+   "tokens": 5998,
+   "wrong": 5
+  },
+  "LM": {
+   "negatives_loaded": 0,
+   "negatives_passed": 4,
+   "no_menu_or_loaded": 74,
+   "passed": 16,
+   "right": 2,
+   "tokens": 2249,
+   "wrong": 0
+  },
+  "LMI": {
+   "negatives_loaded": 2,
+   "negatives_passed": 11,
+   "no_menu_or_loaded": 58,
+   "passed": 13,
+   "right": 7,
+   "tokens": 4538,
+   "wrong": 5
+  }
+ }
+}

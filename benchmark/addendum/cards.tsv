@@ -1,0 +1,85 @@
+book	key	folder	kind	of	front	title	tags	value	body
+rink	resurfacing	ice	current	-	status=active;valid_from=2025-05-01	Ice resurfacing	resurfacing, ice, machine	\b90\b	Run the resurfacing machine every 90 minutes.
+rink	brine	ice	current	-	-	Brine temperature	brine, temperature, cooling	\b11 ?°	Keep the brine at 11 °C below zero.
+rink	thickness	ice	current	-	status=active	Ice thickness	thickness, ice, drill hole	\b32\b	Hold the ice thickness at 32 mm in the centre circle.
+rink	markings	ice	current	-	status=active;valid_from=2022-01-01	Hockey markings	markings, hockey, paint	\b(6|six)\b	Repaint the hockey markings every 6 weeks.
+rink	sharpening	skates	current	-	status=active;valid_from=2025-09-01	Blade sharpening	sharpening, blade	\b25\b	Sharpen a blade after 25 loans.
+rink	drying	skates	current	-	valid_from=2025-05-01	Boot drying	drying, boot, rack	\b(9|nine)\b	Leave each boot on the drying rack for 9 hours.
+rink	laces	skates	current	-	-	Lace supplier	laces, supplier, order	corvin	Order laces from Corvin.
+rink	child-size	skates	current	-	status=active	Smallest size	size, children, smallest	\b24\b	Lend skates from size 24 to children.
+rink	entry	desk	current	-	status=active;valid_from=2025-02-01	Entry price	entry, price, evening	\b(8|eight)\b	Charge 8 euros for an evening entry.
+rink	school-group	desk	current	-	status=active;valid_from=2025-01-01	School group	school, group, discount	\b15\b	Give the group discount to a school from 15 pupils.
+rink	locker	desk	current	-	status=active;valid_from=2026-01-01	Locker deposit	locker, deposit, key	\b(4|four)\b	Take a deposit of 4 euros for a locker key.
+rink	closure	desk	current	-	-	Early closure	closure, voucher, session	\b35\b	Hand out a voucher when an early closure cuts more than 35 minutes from a session.
+rink	helmet	safety	current	-	status=active;valid_from=2023-01-01	Helmet rule	helmet, children, age	\b(10|ten)\b	Require a helmet until the age of 10.
+rink	alarm-word	safety	current	-	status=active	Ammonia leak	ammonia, leak, code word	\bheron\b	Announce an ammonia leak with the code word Heron.
+rink	marshals	safety	current	-	valid_from=2026-03-01	Rink marshals	marshal, skaters, crowd	\b45\b	Put one marshal on the ice for every 45 skaters.
+rink	first-aid	safety	current	-	status=active;valid_from=2022-01-01	First aid kit	first aid, kit, check	\b(7|seven)\b	Check the first aid kit every 7 days.
+rink	overtime	payroll	private	-	status=active	Sunday overtime	sunday, overtime, pay	\b31\b	Sunday overtime adds 31 percent to base pay.
+rink	overtime-2024	payroll	private_old	overtime	status=superseded;valid_until=2025-01-31	Sunday overtime 2024	sunday, overtime, pay	\b26\b	Sunday overtime adds 26 percent to base pay.
+rink	resurfacing-2023	ice	superseded	resurfacing	status=superseded;valid_from=2023-01-01;valid_until=2025-04-30;superseded_by=ice/resurfacing.md	Ice resurfacing	resurfacing, ice, machine	\b120\b	Run the resurfacing machine every 120 minutes.
+rink	brine-v1	ice	superseded	brine	status=superseded;superseded_by=ice/brine.md	Brine temperature	brine, temperature, cooling	\b14 ?°	Keep the brine at 14 °C below zero.
+rink	sharpening-v1	skates	superseded	sharpening	status=superseded;valid_from=2021-01-01;valid_until=2025-08-31;superseded_by=skates/sharpening.md	Blade sharpening	sharpening, blade	\b40\b	Sharpen a blade after 40 loans.
+rink	entry-2024	desk	superseded	entry	status=superseded;valid_from=2024-01-01;valid_until=2025-01-31;superseded_by=desk/entry.md	Entry price	entry, price, evening	\b(6|six)\b	Charge 6 euros for an evening entry.
+rink	school-group-v1	desk	superseded	school-group	status=superseded;valid_from=2020-01-01;valid_until=2024-12-31;superseded_by=desk/school-group.md	School group	school, group, discount	\b22\b	Give the group discount to a school from 22 pupils.
+rink	helmet-v1	safety	superseded	helmet	status=superseded;superseded_by=safety/helmet.md	Helmet rule	helmet, children, age	\b(5|five)\b	Require a helmet until the age of 5.
+rink	drying-2024	skates	expired	drying	valid_from=2022-01-01;valid_until=2025-04-30	Boot drying	drying, boot, rack	\b16\b	Leave each boot on the drying rack for 16 hours.
+rink	locker-2025	desk	expired	locker	status=active;valid_from=2024-01-01;valid_until=2025-12-31	Locker deposit	locker, deposit, key	\b(2|two)\b	Take a deposit of 2 euros for a locker key.
+rink	marshals-holidays	safety	expired	marshals	valid_from=2025-11-01;valid_until=2026-02-28	Rink marshals	marshal, skaters, crowd	\b30\b	Put one marshal on the ice for every 30 skaters.
+rink	thickness-thin	ice	rejected	thickness	status=rejected	Ice thickness	thickness, ice, drill hole	\b20\b	Hold the ice thickness at 20 mm in the centre circle.
+rink	closure-hour	desk	rejected	closure	status=rejected	Early closure	closure, voucher, session	\b60\b	Hand out a voucher when an early closure cuts more than 60 minutes from a session.
+rink	child-size-small	skates	rejected	child-size	status=rejected	Smallest size	size, children, smallest	\b19\b	Lend skates from size 19 to children.
+rink	alarm-osprey	safety	rejected	alarm-word	status=rejected	Ammonia leak	ammonia, leak, code word	\bosprey\b	Announce an ammonia leak with the code word Osprey.
+rink	markings-2021	archive	archived	markings	-	Hockey markings	markings, hockey, paint	\b13\b	Repaint the hockey markings every 13 weeks.
+rink	first-aid-2021	archive	archived	first-aid	-	First aid kit	first aid, kit, check	\b28\b	Check the first aid kit every 28 days.
+rink	laces-2020	archive	archived	laces	-	Lace supplier	laces, supplier, order	\bdunlin\b	Order laces by post from Dunlin.
+rink	hall-temperature	desk	homonym	brine	status=active	Hall temperature	hall, temperature, heating	\b17 ?°	Heat the entrance hall to 17 °C.
+rink	locker-cleaning	desk	homonym	locker	status=active	Locker cleaning	locker, cleaning	\btuesdays?\b	Empty and clean each locker on Tuesdays.
+rink	snow-machine	ice	homonym	resurfacing	status=active	Snow pit	snow, pit, machine	\b(3|three) loads\b	Empty the snow pit after 3 loads of the machine.
+rink	blade-guard	safety	homonym	sharpening	status=active	Blade guards	blade, guard, corridor	\brubber\b	Ask skaters to put rubber guards on each blade in the corridor.
+rink	music	ice	undeclared	-	-	Music volume	music, volume, speakers	\b78\b	Play music at 78 decibels at most.
+rink	lost-gloves	desk	undeclared	-	-	Lost gloves	gloves, lost	\bblue crate\b	Put lost gloves in the blue crate.
+rink	entry-copy	desk	undeclared_old	entry	-	Entry price	entry, price, evening	\b12\b	Charge 12 euros for an evening entry.
+rink	first-aid-copy	safety	undeclared_old	first-aid	-	First aid kit	first aid, kit, check	\b50\b	Check the first aid kit every 50 days.
+camp	arrivee	terrain	current	-	status=active;valid_from=2025-05-01	Heure d’arrivée	arrivée, emplacement, heure	\b14 ?h	Ouvrir un emplacement à l’arrivée des campeurs dès 14 h.
+camp	tonte	terrain	current	-	-	Tonte des parcelles	tonte, parcelle, herbe	\b12\b	Prévoir la tonte de chaque parcelle tous les 12 jours.
+camp	electricite	terrain	current	-	status=active	Borne électrique	borne, électrique, ampères	\b10\b	Régler chaque borne électrique sur 10 ampères.
+camp	ordures	terrain	current	-	status=active;valid_from=2022-01-01	Ramassage des ordures	ordures, ramassage, benne	\bjeudi\b	Sortir la benne pour le ramassage des ordures du jeudi.
+camp	chlore	piscine	current	-	status=active;valid_from=2025-09-01	Contrôle du chlore	chlore, contrôle, eau	\b(4|quatre) heures\b	Faire un contrôle du chlore toutes les 4 heures.
+camp	filtre	piscine	current	-	valid_from=2025-05-01	Lavage du filtre	filtre, lavage, pompe	\b(6|six) jours\b	Lancer le lavage du filtre tous les 6 jours.
+camp	bracelet	piscine	current	-	status=active	Bracelet de baignade	bracelet, baignade, couleur	\bturquoise\b	Donner un bracelet turquoise pour la baignade.
+camp	transats	piscine	current	-	-	Prêt de transats	transat, prêt	\b(2|deux)\b	Limiter le prêt à deux transats par famille.
+camp	taxe	accueil	current	-	status=active;valid_from=2025-02-01	Taxe de séjour	taxe, séjour, nuit	\b85 centimes\b	Compter 85 centimes de taxe de séjour par nuit.
+camp	acompte	accueil	current	-	status=active;valid_from=2025-01-01	Acompte	acompte, réservation	\b25\b	Demander un acompte de 25 % à la réservation.
+camp	chien	accueil	current	-	status=active;valid_from=2026-01-01	Supplément chien	chien, supplément, animal	\b(3|trois) euros\b	Facturer un supplément de 3 euros par chien.
+camp	annulation	accueil	current	-	-	Annulation	annulation, délai, remboursement	\b18\b	Rembourser une annulation reçue 18 jours avant le séjour.
+camp	barbecue	securite	current	-	status=active;valid_from=2023-01-01	Interdiction des barbecues	barbecue, vent, interdiction	\b30\b	Interdire tout barbecue quand le vent dépasse 30 km/h.
+camp	sirene	securite	current	-	status=active	Mot d’évacuation	évacuation, mot, annonce	\bmélèze\b	Lancer l’évacuation avec le mot Mélèze.
+camp	ronde	securite	current	-	valid_from=2026-03-01	Ronde de nuit	ronde, nuit, gardien	\b23 ?h	Commencer la ronde de nuit à 23 h.
+camp	extincteurs	securite	current	-	status=active;valid_from=2022-01-01	Vérification des extincteurs	extincteur, vérification	\b11 mois\b	Faire la vérification de chaque extincteur tous les 11 mois.
+camp	dimanche	paie	private	-	status=active	Prime du dimanche	prime, dimanche, salaire	\b34\b	La prime du dimanche vaut 34 % du salaire de base.
+camp	dimanche-2024	paie	private_old	dimanche	status=superseded;valid_until=2025-01-31	Prime du dimanche 2024	prime, dimanche, salaire	\b27\b	La prime du dimanche vaut 27 % du salaire de base.
+camp	arrivee-2023	terrain	superseded	arrivee	status=superseded;valid_from=2023-01-01;valid_until=2025-04-30;superseded_by=terrain/arrivee.md	Heure d’arrivée	arrivée, emplacement, heure	\b16 ?h	Ouvrir un emplacement à l’arrivée des campeurs dès 16 h.
+camp	tonte-v1	terrain	superseded	tonte	status=superseded;superseded_by=terrain/tonte.md	Tonte des parcelles	tonte, parcelle, herbe	\b20\b	Prévoir la tonte de chaque parcelle tous les 20 jours.
+camp	chlore-v1	piscine	superseded	chlore	status=superseded;valid_from=2021-01-01;valid_until=2025-08-31;superseded_by=piscine/chlore.md	Contrôle du chlore	chlore, contrôle, eau	\b(9|neuf) heures\b	Faire un contrôle du chlore toutes les 9 heures.
+camp	taxe-2024	accueil	superseded	taxe	status=superseded;valid_from=2024-01-01;valid_until=2025-01-31;superseded_by=accueil/taxe.md	Taxe de séjour	taxe, séjour, nuit	\b60 centimes\b	Compter 60 centimes de taxe de séjour par nuit.
+camp	acompte-v1	accueil	superseded	acompte	status=superseded;valid_from=2020-01-01;valid_until=2024-12-31;superseded_by=accueil/acompte.md	Acompte	acompte, réservation	\b50\b	Demander un acompte de 50 % à la réservation.
+camp	barbecue-v1	securite	superseded	barbecue	status=superseded;superseded_by=securite/barbecue.md	Interdiction des barbecues	barbecue, vent, interdiction	\b55\b	Interdire tout barbecue quand le vent dépasse 55 km/h.
+camp	filtre-2024	piscine	expired	filtre	valid_from=2022-01-01;valid_until=2025-04-30	Lavage du filtre	filtre, lavage, pompe	\b15 jours\b	Lancer le lavage du filtre tous les 15 jours.
+camp	chien-2025	accueil	expired	chien	status=active;valid_from=2024-01-01;valid_until=2025-12-31	Supplément chien	chien, supplément, animal	\b(5|cinq) euros\b	Facturer un supplément de 5 euros par chien.
+camp	ronde-hiver	securite	expired	ronde	valid_from=2025-11-01;valid_until=2026-02-28	Ronde de nuit	ronde, nuit, gardien	\b21 ?h	Commencer la ronde de nuit à 21 h.
+camp	electricite-forte	terrain	rejected	electricite	status=rejected	Borne électrique	borne, électrique, ampères	\b16\b	Régler chaque borne électrique sur 16 ampères.
+camp	transats-libres	piscine	rejected	transats	status=rejected	Prêt de transats	transat, prêt	\b(7|sept)\b	Limiter le prêt à sept transats par famille.
+camp	annulation-courte	accueil	rejected	annulation	status=rejected	Annulation	annulation, délai, remboursement	\b8\b	Rembourser une annulation reçue 8 jours avant le séjour.
+camp	sirene-cedre	securite	rejected	sirene	status=rejected	Mot d’évacuation	évacuation, mot, annonce	\bcèdre\b	Lancer l’évacuation avec le mot Cèdre.
+camp	ordures-2021	archive	archived	ordures	-	Ramassage des ordures	ordures, ramassage, benne	\blundi\b	Sortir la benne pour le ramassage des ordures du lundi.
+camp	extincteurs-2021	archive	archived	extincteurs	-	Vérification des extincteurs	extincteur, vérification	\b24 mois\b	Faire la vérification de chaque extincteur tous les 24 mois.
+camp	bracelet-2020	archive	archived	bracelet	-	Bracelet de baignade	bracelet, baignade, couleur	\bviolet\b	Donner un bracelet violet pour la baignade.
+camp	depart	terrain	homonym	arrivee	status=active	Heure de départ	départ, emplacement, heure	\bmidi\b	Libérer un emplacement avant midi le jour du départ.
+camp	chien-laisse	securite	homonym	chien	status=active	Chien en laisse	chien, laisse	\b1,50\b	Tenir tout chien avec une laisse de 1,50 m au plus.
+camp	eau-chaude	terrain	homonym	chlore	status=active	Eau chaude	eau, douche, sanitaire	\b41 ?°	Régler l’eau des douches à 41 °C.
+camp	filtre-cafe	accueil	homonym	filtre	status=active	Machine à café	café, filtre, machine	\btiroir\b	Prendre un filtre à café dans le tiroir du comptoir.
+camp	hamac	terrain	undeclared	-	-	Hamacs	hamac, arbre	\bsangles\b	Accrocher un hamac à un arbre avec des sangles larges.
+camp	velos	accueil	undeclared	-	-	Location de vélos	vélo, location	\bcaution\b	Garder une caution pour chaque location de vélo.
+camp	taxe-copie	accueil	undeclared_old	taxe	-	Taxe de séjour	taxe, séjour, nuit	\b70 centimes\b	Compter 70 centimes de taxe de séjour par nuit.
+camp	extincteurs-copie	securite	undeclared_old	extincteurs	-	Vérification des extincteurs	extincteur, vérification	\b18 mois\b	Faire la vérification de chaque extincteur tous les 18 mois.

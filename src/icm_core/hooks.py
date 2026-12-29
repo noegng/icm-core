@@ -55,7 +55,7 @@ def prepare(query, session):
     """Build the additional context for ``query`` (private prefixes excluded)."""
     if not query:
         return None
-    result = session.route(query)
+    result = session.route(query, withheld=False)  # the hook injects current guidance only
     body = result["contexte"]
     if not body and not result["hors_budget"]:
         return None

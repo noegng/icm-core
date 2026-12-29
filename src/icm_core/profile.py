@@ -5,10 +5,14 @@ the defaults are neutral English. Paths and prefixes are relative to the
 library root. Unknown keys are refused so that a typo never goes unnoticed.
 """
 
+import hashlib
 import math
 import re
 import tomllib
 from pathlib import Path
+
+from . import negation
+from .lifecycle import SELECTIONS
 
 PROFILE_NAME = "icm.toml"
 
@@ -24,6 +28,7 @@ MESSAGES = {
     "help_card": "Card — ",
     "rules_label": "Rules",
     "hint_header": "Candidates not loaded (read one with icm_read_section if it fits):",
+    "hint_phrasing": "e.g.",
 }
 
 HOOK = {
@@ -55,10 +60,12 @@ NEGATIVE_ANCHORS = (
     "donne-moi une recette de crêpes",
 )
 
-INTENTS = {"negative_anchors": [], "default_anchors": True}
+INTENTS = {"negative_anchors": [], "default_anchors": True, "menu": False}
 AUTO_WEAK = {"enabled": False, "share": 0.5, "min_folders": 3}
 FALLBACK = {"kind": "none", "command": [], "model_dir": "", "top_k": 5, "timeout": 2.0, "min_score": 0.5,
             "margin": 0.1}
+LIFECYCLE = {"selection": "dated"}
+NEGATIONS = ("local", "extended")
 FALLBACK_KINDS = ("none", "command", "cross-encoder")
 
 DEFAULTS = {
@@ -71,11 +78,13 @@ DEFAULTS = {
     "intents": {},
     "auto_weak": {},
     "fallback": {},
+    "lifecycle": {},
     "private": [],
     "messages": {},
     "hook": {},
     "continuations": ["ok", "yes", "continue", "go on", "go ahead", "ok continue"],
     "status": {"phrases": [], "query": ""},
+    "negation": "local",
     "negation_domains": [],
     "ambiguous": [],
     "command_namespaces": [],
@@ -148,7 +157,7 @@ class Profile:
             raise ProfileError(f"{source}: unsupported profile version {merged['version']!r}")
         if type(merged["budget"]) is not int or merged["budget"] < 1:
             raise ProfileError(f"{source}: budget must be a positive integer")
-        for table in ("messages", "hook", "status", "intents", "auto_weak", "fallback"):
+        for table in ("messages", "hook", "status", "intents", "auto_weak", "fallback", "lifecycle"):
             if not isinstance(merged[table], dict):
                 raise ProfileError(f"{source}: {table} must be a table")
         for table, defaults in (("messages", MESSAGES), ("hook", HOOK)):
@@ -193,6 +202,9 @@ class Profile:
             raise ProfileError(f"{source}: fallback.model_dir is required with kind = \"cross-encoder\"")
         if not 1 <= fb["top_k"] <= 10 or not 0 < fb["timeout"] <= 10 or fb["margin"] < 0:
             raise ProfileError(f"{source}: fallback needs 1 <= top_k <= 10, 0 < timeout <= 10 and margin >= 0")
+        self.lifecycle = _table(merged["lifecycle"], LIFECYCLE, source, "lifecycle")
+        if self.lifecycle["selection"] not in SELECTIONS:
+            raise ProfileError(f"{source}: lifecycle.selection must be one of {list(SELECTIONS)}")
         self.private = tuple(_strings(merged["private"], "private"))
         for prefix in self.private:
             if ("\\" in prefix or ":" in prefix or prefix.strip() != prefix
@@ -220,8 +232,12 @@ class Profile:
             for item in items:
                 if set(item) - keys:
                     raise ProfileError(f"{source}: {name} accepts {sorted(keys)}")
+        self.negation = merged["negation"]
+        if self.negation not in NEGATIONS:
+            raise ProfileError(f"{source}: negation must be one of {list(NEGATIONS)}")
+        compile_terms = negation.targets if self.negation == "extended" else negation_pattern
         self.negation_domains = [
-            (d["prefix"], negation_pattern(_strings(d["terms"], "negation_domains.terms")))
+            (d["prefix"], compile_terms(_strings(d["terms"], "negation_domains.terms")))
             for d in merged["negation_domains"]
         ]
         self.ambiguous = [(a["prefix"], re.compile(a["pattern"])) for a in merged["ambiguous"]]
@@ -260,10 +276,13 @@ def load(library):
     if not path.is_file():
         return Profile()
     try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        raw = path.read_bytes()
+        data = tomllib.loads(raw.decode("utf-8"))
     except tomllib.TOMLDecodeError as exc:
         raise ProfileError(f"{path}: {exc}") from None
-    return Profile(data, str(path))
+    profile = Profile(data, str(path))
+    profile.digest = hashlib.sha256(raw).hexdigest()  # of the bytes in use, for receipts
+    return profile
 
 
 _DET = r"(?:(?:d|l)\s+|un|une|le|la|les|des|du|de|ce|cet|cette|mon|notre|a|an|the|this|that|any)\s+"

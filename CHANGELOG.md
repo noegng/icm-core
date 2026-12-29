@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+* Card lifecycle: optional `status`, `valid_from`, `valid_until`, `review_by`,
+  `applies_to`, `superseded_by`, `supersedes` and `depends_on`, on a card or a
+  folder. Rules not in force are removed before ranking, commands, pins,
+  intents, fallback and menu. `--history`, `--as-of` and `--scope` (MCP:
+  `include_history`, `as_of`, `scopes`) ask for something else; private cards stay
+  out. **A card that already used one of these field names with a valid value is
+  now filtered**: check with `doctor --coverage`, or set
+  `[lifecycle] selection = "off"`. Cards without them route exactly as before.
+* `doctor --coverage` (stale, contradictory, orphaned or unreachable rules),
+  `impact PATH` (dependents and unaffected files), `route --explain`, and
+  receipts replayed by `replay`. Nothing is logged by default.
+* Frozen lifecycle benchmark (`benchmark/lifecycle/`): twin libraries, the same
+  filters for Core, E5 and BM25. Contexts without error on 108 requests: 51 without
+  a filter, 97 with dates (Core), 67 and 92 (BM25). With a small local model, Core and BM25
+  with the same filter give as many right answers.
+* Opt-in `negation = "extended"`: more refusals read, fewer descriptions taken for
+  one. Opt-in `[intents] menu`: close phrasings listed, never loaded. Both measured on new
+  cases (`benchmark/causes/`), failures included. Defaults are unchanged.
+* Addendum to both benchmarks (`benchmark/addendum/`), after review: corrected scoring and new
+  cases. The lifecycle filter still gains (Core 53 to 96 of 108); a tuned BM25 with the same
+  filter does as well as Core (96); retries help a small model but not through search; menu
+  phrasings are not worth their wrong picks with that model.
+  `sensitivity.py` corrects two faults left in the frozen script (a refusal limited to its own
+  clause in one BM25 cut, a prompt chosen on a parenthesis): same choice, same conclusions.
+* `doctor --coverage` no longer prints a private path that a card writes percent-encoded.
+* After review of the unreleased lifecycle work: a private replacement is no longer named when its path is
+  written another way (`./`, case, `%70`), nor a private card on the way in `impact`; a receipt
+  comes from the same routing and index snapshot as its answer; receipts are read with a size
+  limit; two cards may share a `command` when their dates never overlap.
 * Opt-in help for intents that select nothing; defaults are unchanged:
   `intents` in front matter (E5 or stem overlap, cosine floor, negative
   anchors), `auto_weak` from local label frequency, `hint_on_miss` candidate

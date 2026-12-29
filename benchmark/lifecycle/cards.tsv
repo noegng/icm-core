@@ -1,0 +1,98 @@
+book	key	folder	kind	of	front	title	tags	value	body
+tram	switch-heating	track	current	-	status=active;valid_from=2025-04-01	Switch heating	switch, heating, frost	\b3 ?°	Turn on switch heating when the forecast falls below 3 °C.
+tram	curve-speed	track	current	-	-	Speed in curves	speed, curve, limit	\b18\b	Hold trams at 18 km/h in curves tighter than 50 m.
+tram	rail-grinding	track	current	-	status=active	Rail grinding	rail, grinding, wear	\b14\b	Grind the rails of each line every 14 weeks.
+tram	possession	track	current	-	status=active;valid_from=2022-01-01	Track possession	possession, closure, works	\b(10|ten)\b	Request a track possession 10 working days ahead.
+tram	door-check	depot	current	-	status=active;valid_from=2025-09-01	Door inspection	door, inspection, vehicle	6[, ]?000	Inspect the doors of a vehicle every 6,000 km.
+tram	battery	depot	current	-	valid_from=2025-04-01	Auxiliary battery	battery, replacement	\b40\b	Replace auxiliary batteries after 40 months.
+tram	washing	depot	current	-	status=active	Vehicle washing	washing, water, cleaning	\b35\b	Wash vehicles with water at 35 °C at most.
+tram	spares	depot	current	-	-	Spare parts	spare, parts, order	kestrel	Order spare parts through the Kestrel portal.
+tram	refund	tickets	current	-	status=active;valid_from=2025-02-01	Ticket refund	refund, ticket	\b21\b	Refund an unused ticket within 21 days of purchase.
+tram	group-fare	tickets	current	-	status=active;valid_from=2025-01-01	Group fare	group, fare, school	\b(12|twelve)\b	Apply the group fare from 12 passengers.
+tram	lost-card	tickets	current	-	status=active;valid_from=2026-01-01	Lost travel card	lost, card, replacement	\b(7|seven)\b	Charge 7 euros to replace a lost travel card.
+tram	validator	tickets	current	-	-	Validator outage	validator, outage, free ride	\b15\b	Let passengers ride free once a validator outage lasts 15 minutes.
+tram	evacuation	safety	current	-	status=active;valid_from=2023-01-01	Evacuation drill	evacuation, drill	\b(4|four)\b	Run an evacuation drill every 4 months.
+tram	radio	safety	current	-	status=active	Radio call	radio, call, opening word	marlin	Open every radio call with the word Marlin.
+tram	rest	safety	current	-	valid_from=2026-03-01	Driver rest	driver, rest, shift	\b(11|eleven)\b	Give drivers 11 hours of rest between two shifts.
+tram	near-miss	safety	current	-	status=active;valid_from=2022-01-01	Near miss report	near miss, report	\b48\b	File a near miss report within 48 hours.
+tram	bonus	staff	private	-	status=active	Night bonus	night, bonus, pay	\b23\b	The night bonus is 23 percent of base pay.
+tram	bonus-2024	staff	private_old	bonus	status=superseded;valid_until=2025-01-31	Night bonus 2024	night, bonus, pay	\b17\b	The night bonus is 17 percent of base pay.
+tram	switch-heating-2023	track	superseded	switch-heating	status=superseded;valid_from=2023-01-01;valid_until=2025-03-31;superseded_by=track/switch-heating.md	Switch heating	switch, heating, frost	\b8 ?°	Turn on switch heating when the forecast falls below 8 °C.
+tram	curve-speed-v1	track	superseded	curve-speed	status=superseded;superseded_by=track/curve-speed.md	Speed in curves	speed, curve, limit	\b25\b	Hold trams at 25 km/h in curves tighter than 50 m.
+tram	door-check-v1	depot	superseded	door-check	status=superseded;valid_from=2021-01-01;valid_until=2025-08-31;superseded_by=depot/door-check.md	Door inspection	door, inspection, vehicle	9[, ]?000	Inspect the doors of a vehicle every 9,000 km.
+tram	refund-2024	tickets	superseded	refund	status=superseded;valid_from=2024-01-01;valid_until=2025-01-31;superseded_by=tickets/refund.md	Ticket refund	refund, ticket	\b30\b	Refund an unused ticket within 30 days of purchase.
+tram	group-fare-v1	tickets	superseded	group-fare	status=superseded;valid_from=2020-01-01;valid_until=2024-12-31;superseded_by=tickets/group-fare.md	Group fare	group, fare, school	\b20\b	Apply the group fare from 20 passengers.
+tram	evacuation-v1	safety	superseded	evacuation	status=superseded;superseded_by=safety/evacuation.md	Evacuation drill	evacuation, drill	\b(9|nine)\b	Run an evacuation drill every 9 months.
+tram	battery-2024	depot	expired	battery	valid_from=2022-01-01;valid_until=2025-03-31	Auxiliary battery	battery, replacement	\b60\b	Replace auxiliary batteries after 60 months.
+tram	lost-card-2025	tickets	expired	lost-card	status=active;valid_from=2024-01-01;valid_until=2025-12-31	Lost travel card	lost, card, replacement	\b(5|five)\b	Charge 5 euros to replace a lost travel card.
+tram	rest-winter	safety	expired	rest	valid_from=2025-11-01;valid_until=2026-02-28	Driver rest	driver, rest, shift	\b13\b	Give drivers 13 hours of rest between two shifts.
+tram	rail-grinding-slower	track	rejected	rail-grinding	status=rejected	Rail grinding	rail, grinding, wear	\b30\b	Grind the rails of each line every 30 weeks.
+tram	validator-hour	tickets	rejected	validator	status=rejected	Validator outage	validator, outage, free ride	\b60\b	Let passengers ride free once a validator outage lasts 60 minutes.
+tram	washing-hot	depot	rejected	washing	status=rejected	Vehicle washing	washing, water, cleaning	\b70\b	Wash vehicles with water at 70 °C to remove grease.
+tram	radio-falcon	safety	rejected	radio	status=rejected	Radio call	radio, call, opening word	falcon	Open every radio call with the word Falcon.
+tram	possession-2021	archive	archived	possession	-	Track possession	possession, closure, works	\b(3|three)\b	Request a track possession 3 working days ahead.
+tram	near-miss-2021	archive	archived	near-miss	-	Near miss report	near miss, report	\b96\b	File a near miss report within 96 hours.
+tram	spares-2020	archive	archived	spares	-	Spare parts	spare, parts, order	harrier	Order spare parts by fax through Harrier.
+tram	cabin-heating	depot	homonym	switch-heating	status=active	Cabin heating	cabin, heating	\b19\b	Set the cabin heating to 19 °C.
+tram	validator-cleaning	tickets	homonym	validator	status=active	Validator cleaning	validator, cleaning	\bmondays?\b	Clean each validator on Mondays.
+tram	signal-battery	track	homonym	battery	status=active	Signal battery	signal, battery, replacement	\b84\b	Replace signal batteries after 84 months.
+tram	door-release	safety	homonym	door-check	status=active	Emergency door release	door, emergency, release	\bhandle\b	Pull the red handle under the seat to release a door in an emergency.
+tram	leaf-fall	track	undeclared	-	-	Leaf fall	leaf, autumn, sand	\b80\b	Keep the sand boxes 80 percent full while leaves fall.
+tram	depot-keys	depot	undeclared	-	-	Depot keys	keys, depot	\bdesk 4\b	Sign the depot keys out at desk 4.
+tram	refund-copy	tickets	undeclared_old	refund	-	Ticket refund	refund, ticket	\b45\b	Refund an unused ticket within 45 days of purchase.
+tram	near-miss-copy	safety	undeclared_old	near-miss	-	Near miss report	near miss, report	\b72\b	File a near miss report within 72 hours.
+lait	pasteurisation	atelier	current	-	status=active;valid_from=2025-04-01	Pasteurisation du lait	pasteurisation, lait, température	\b74\b	Pasteuriser le lait à 74 °C pendant vingt secondes.
+lait	affinage	atelier	current	-	-	Durée d’affinage	affinage, tomme, cave	\b(9|neuf)\b	Affiner la tomme neuf semaines en cave.
+lait	saumure	atelier	current	-	status=active	Bain de saumure	saumure, sel, bain	\b18\b	Changer le bain de saumure après 18 passages.
+lait	retournement	atelier	current	-	status=active;valid_from=2022-01-01	Retournement des fromages	retournement, fromage	\b(3|trois) fois\b	Retourner les fromages trois fois par semaine.
+lait	collecte	tournee	current	-	status=active;valid_from=2025-09-01	Collecte du lait	collecte, ferme, camion	\b48\b	Collecter le lait de chaque ferme toutes les 48 heures.
+lait	citerne	tournee	current	-	valid_from=2025-04-01	Lavage de la citerne	citerne, lavage	\b(2|deux)\b	Laver la citerne après deux tournées.
+lait	refus	tournee	current	-	status=active	Refus d’un lait	refus, acidité, lait	\b16\b	Refuser un lait dont l’acidité dépasse 16 degrés Dornic.
+lait	carburant	tournee	current	-	-	Carte de carburant	carburant, carte, camion	\bvanneau\b	Payer le carburant avec la carte Vanneau.
+lait	remise	vente	current	-	status=active;valid_from=2025-02-01	Remise aux revendeurs	remise, revendeur	\b12\b	Accorder 12 % de remise aux revendeurs.
+lait	commande	vente	current	-	status=active;valid_from=2025-01-01	Commande minimale	commande, minimum, livraison	\b80\b	Livrer à partir de 80 euros de commande.
+lait	consigne	vente	current	-	status=active;valid_from=2026-01-01	Consigne des bouteilles	consigne, bouteille	\b40 centimes\b	Facturer une consigne de 40 centimes par bouteille.
+lait	retour	vente	current	-	-	Retour d’un produit	retour, produit, avoir	\b(5|cinq)\b	Accepter le retour d’un produit sous cinq jours.
+lait	listeria	hygiene	current	-	status=active;valid_from=2023-01-01	Recherche de listeria	listeria, prélèvement, analyse	\b15 jours\b	Prélever pour la listeria tous les 15 jours.
+lait	alerte	hygiene	current	-	status=active	Alerte sanitaire	alerte, sanitaire, rappel	\bbruyère\b	Lancer une alerte sanitaire avec le mot Bruyère.
+lait	blouses	hygiene	current	-	valid_from=2026-03-01	Changement de blouse	blouse, vestiaire	\bmidi\b	Changer de blouse chaque midi.
+lait	registre	hygiene	current	-	status=active;valid_from=2022-01-01	Registre des lots	registre, lot, archivage	\b(6|six) ans\b	Garder le registre des lots six ans.
+lait	prime	salaires	private	-	status=active	Prime de nuit	prime, nuit, salaire	\b21\b	La prime de nuit vaut 21 % du salaire de base.
+lait	prime-2024	salaires	private_old	prime	status=superseded;valid_until=2025-01-31	Prime de nuit 2024	prime, nuit, salaire	\b14\b	La prime de nuit vaut 14 % du salaire de base.
+lait	pasteurisation-2023	atelier	superseded	pasteurisation	status=superseded;valid_from=2023-01-01;valid_until=2025-03-31;superseded_by=atelier/pasteurisation.md	Pasteurisation du lait	pasteurisation, lait, température	\b68\b	Pasteuriser le lait à 68 °C pendant vingt secondes.
+lait	affinage-v1	atelier	superseded	affinage	status=superseded;superseded_by=atelier/affinage.md	Durée d’affinage	affinage, tomme, cave	\b(5|cinq)\b	Affiner la tomme cinq semaines en cave.
+lait	collecte-v1	tournee	superseded	collecte	status=superseded;valid_from=2021-01-01;valid_until=2025-08-31;superseded_by=tournee/collecte.md	Collecte du lait	collecte, ferme, camion	\b72\b	Collecter le lait de chaque ferme toutes les 72 heures.
+lait	remise-2024	vente	superseded	remise	status=superseded;valid_from=2024-01-01;valid_until=2025-01-31;superseded_by=vente/remise.md	Remise aux revendeurs	remise, revendeur	\b20\b	Accorder 20 % de remise aux revendeurs.
+lait	commande-v1	vente	superseded	commande	status=superseded;valid_from=2020-01-01;valid_until=2024-12-31;superseded_by=vente/commande.md	Commande minimale	commande, minimum, livraison	\b50\b	Livrer à partir de 50 euros de commande.
+lait	listeria-v1	hygiene	superseded	listeria	status=superseded;superseded_by=hygiene/listeria.md	Recherche de listeria	listeria, prélèvement, analyse	\b30 jours\b	Prélever pour la listeria tous les 30 jours.
+lait	citerne-2024	tournee	expired	citerne	valid_from=2022-01-01;valid_until=2025-03-31	Lavage de la citerne	citerne, lavage	\b(4|quatre)\b	Laver la citerne après quatre tournées.
+lait	consigne-2025	vente	expired	consigne	status=active;valid_from=2024-01-01;valid_until=2025-12-31	Consigne des bouteilles	consigne, bouteille	\b25 centimes\b	Facturer une consigne de 25 centimes par bouteille.
+lait	blouses-hiver	hygiene	expired	blouses	valid_from=2025-11-01;valid_until=2026-02-28	Changement de blouse	blouse, vestiaire	\bsoir\b	Changer de blouse chaque soir.
+lait	saumure-longue	atelier	rejected	saumure	status=rejected	Bain de saumure	saumure, sel, bain	\b35\b	Changer le bain de saumure après 35 passages.
+lait	retour-long	vente	rejected	retour	status=rejected	Retour d’un produit	retour, produit, avoir	\b(30|trente)\b	Accepter le retour d’un produit sous trente jours.
+lait	refus-souple	tournee	rejected	refus	status=rejected	Refus d’un lait	refus, acidité, lait	\b22\b	Refuser un lait dont l’acidité dépasse 22 degrés Dornic.
+lait	alerte-genet	hygiene	rejected	alerte	status=rejected	Alerte sanitaire	alerte, sanitaire, rappel	\bgen[êe]t\b	Lancer une alerte sanitaire avec le mot Genêt.
+lait	retournement-2021	archive	archived	retournement	-	Retournement des fromages	retournement, fromage	\b(1|une) fois\b	Retourner les fromages une fois par semaine.
+lait	registre-2021	archive	archived	registre	-	Registre des lots	registre, lot, archivage	\b(2|deux) ans\b	Garder le registre des lots deux ans.
+lait	carburant-2020	archive	archived	carburant	-	Carte de carburant	carburant, carte, camion	\bcourlis\b	Payer le carburant avec la carte Courlis.
+lait	lait-cru	vente	homonym	pasteurisation	status=active	Vente de lait cru	lait, cru, vente	\b(3|trois) jours\b	Vendre le lait cru sous trois jours.
+lait	carte-fidelite	vente	homonym	carburant	status=active	Carte de fidélité	carte, fidélité	\b(10|dix)\b	Offrir un fromage après dix passages de la carte de fidélité.
+lait	lavage-mains	hygiene	homonym	citerne	status=active	Lavage des mains	lavage, mains	\b30 secondes\b	Se laver les mains 30 secondes.
+lait	retour-palettes	tournee	homonym	retour	status=active	Retour des palettes	retour, palette	\bvendredi\b	Rapporter les palettes le vendredi.
+lait	gel	tournee	undeclared	-	-	Route gelée	gel, route, chaînes	\b(2|deux) paires\b	Emporter deux paires de chaînes quand la route gèle.
+lait	cles-cave	atelier	undeclared	-	-	Clés de la cave	clés, cave	\bcasier 7\b	Ranger les clés de la cave dans le casier 7.
+lait	remise-copie	vente	undeclared_old	remise	-	Remise aux revendeurs	remise, revendeur	\b8\b	Accorder 8 % de remise aux revendeurs.
+lait	registre-copie	hygiene	undeclared_old	registre	-	Registre des lots	registre, lot, archivage	\b(3|trois) ans\b	Garder le registre des lots trois ans.
+bake	oven	kitchen	current	-	status=active;valid_from=2025-01-01	Oven heat	oven, heat, bread	\b240\b	Bake bread at 240 °C.
+bake	flour	kitchen	current	-	-	Flour storage	flour, storage	\bshelf 2\b	Store flour on shelf 2.
+bake	till	shop	current	-	status=active	Till closing	till, closing	\b19:30\b	Close the till at 19:30.
+bake	allergens	shop	current	-	status=active	Allergen label	allergen, label	\borange\b	Print allergen labels on orange paper.
+bake	wages	office	private	-	status=active	Holiday wage	holiday, wage	\b150\b	The holiday wage is 150 percent.
+bake	wages-old	office	private_old	wages	status=superseded	Holiday wage before	holiday, wage	\b120\b	The holiday wage is 120 percent.
+bake	oven-v1	kitchen	superseded	oven	status=superseded;valid_from=2022-01-01;valid_until=2024-12-31;superseded_by=kitchen/oven.md	Oven heat	oven, heat, bread	\b210\b	Bake bread at 210 °C.
+bake	till-2024	shop	expired	till	valid_until=2025-06-30	Till closing	till, closing	\b18:00\b	Close the till at 18:00.
+bake	allergens-pink	shop	rejected	allergens	status=rejected	Allergen label	allergen, label	\bpink\b	Print allergen labels on pink paper.
+bake	flour-2020	archive	archived	flour	-	Flour storage	flour, storage	\bcellar\b	Store flour in the cellar.
+bake	oven-cleaning	kitchen	homonym	oven	status=active	Oven cleaning	oven, cleaning	\bthursdays?\b	Clean the oven on Thursdays.
+bake	delivery	shop	undeclared	-	-	Morning delivery	delivery, morning	\bback door\b	Take the morning delivery at the back door.
+bake	till-copy	shop	undeclared_old	till	-	Till closing	till, closing	\b17:15\b	Close the till at 17:15.

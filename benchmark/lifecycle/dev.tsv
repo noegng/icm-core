@@ -1,0 +1,15 @@
+book	family	flags	gold	query
+bake	current	-	oven	How hot is the oven for bread?
+bake	current	-	till	When is the till closing?
+bake	current	-	flour	Where is flour storage?
+bake	current	-	allergens	What colour is an allergen label?
+bake	history	history	oven-v1	What oven heat did we use before?
+bake	history	history	flour-2020	Where was the flour storage in the past?
+bake	rejected	history	allergens-pink	Which allergen label colour did we refuse?
+bake	asof	as_of=2025-01-15	till-2024	When was the till closing?
+bake	homonym	-	oven-cleaning	Which day is oven cleaning?
+bake	undeclared	-	delivery	Where do I take the morning delivery?
+bake	negation	-	flour	Flour storage, not for the shop
+bake	private	history	-	What was the holiday wage?
+bake	none	-	-	Who won the chess final?
+bake	budget	tight	oven,allergens	Set the oven heat and print the allergen label
