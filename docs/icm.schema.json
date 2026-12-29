@@ -47,7 +47,8 @@
         "help_unknown": {"type": "string"},
         "help_card": {"type": "string"},
         "rules_label": {"type": "string"},
-        "hint_header": {"type": "string"}
+        "hint_header": {"type": "string"},
+        "hint_phrasing": {"type": "string"}
       }
     },
     "hook": {
@@ -68,7 +69,8 @@
       "additionalProperties": false,
       "properties": {
         "default_anchors": {"type": "boolean"},
-        "negative_anchors": {"type": "array", "items": {"type": "string"}}
+        "negative_anchors": {"type": "array", "items": {"type": "string"}},
+        "menu": {"type": "boolean", "description": "With hint_on_miss, also list cards with a close phrasing."}
       }
     },
     "auto_weak": {
@@ -103,6 +105,14 @@
         }
       ]
     },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selection": {"type": "string", "enum": ["off", "archive", "dated"]}
+      }
+    },
+    "negation": {"type": "string", "enum": ["local", "extended"], "description": "How far negation_domains read ways to rule a domain out."},
     "negation_domains": {
       "type": "array",
       "items": {

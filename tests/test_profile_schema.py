@@ -4,6 +4,7 @@ import unittest
 
 from helpers import CORE, EXAMPLE
 from icm_core import profile
+from icm_core.lifecycle import SELECTIONS
 
 
 class ProfileSchema(unittest.TestCase):
@@ -18,6 +19,7 @@ class ProfileSchema(unittest.TestCase):
         tables = {
             "messages": profile.MESSAGES, "hook": profile.HOOK, "status": profile.DEFAULTS["status"],
             "intents": profile.INTENTS, "auto_weak": profile.AUTO_WEAK, "fallback": profile.FALLBACK,
+            "lifecycle": profile.LIFECYCLE,
         }
         for name, defaults in tables.items():
             with self.subTest(table=name):
@@ -29,6 +31,8 @@ class ProfileSchema(unittest.TestCase):
                 self.assertIs(item["additionalProperties"], False)
                 self.assertEqual(set(item["properties"]), keys)
         self.assertEqual(props["fallback"]["properties"]["kind"]["enum"], list(profile.FALLBACK_KINDS))
+        self.assertEqual(props["negation"]["enum"], list(profile.NEGATIONS))
+        self.assertEqual(props["lifecycle"]["properties"]["selection"]["enum"], list(SELECTIONS))
 
     def assert_shape(self, schema, value):
         """Check the examples' keys and TOML types without adding a validator to the core suite."""
