@@ -2,6 +2,7 @@
 
 * Claude Code and Codex: ``UserPromptSubmit`` (JSON on stdin, JSON on stdout).
 * Antigravity CLI: ``PreInvocation`` with ``injectSteps``.
+* Hermes Agent: ``pre_llm_call`` (``extra.user_message`` in, ``{"context": ...}`` out).
 
 The hook never reads transcripts, never writes, never logs the request and
 stays silent on any error so that the client turn goes on.
@@ -89,7 +90,25 @@ def antigravity(event, session):
     return {"injectSteps": [{"systemMessage": {"systemMessage": context}}]}
 
 
-ADAPTERS = {"claude-code": user_prompt_submit, "codex": user_prompt_submit, "antigravity": antigravity}
+def hermes(event, session):
+    if not isinstance(event, dict) or event.get("hook_event_name") != "pre_llm_call":
+        return None
+    extra = event.get("extra")
+    if not isinstance(extra, dict):
+        return None
+    prompt = extra.get("user_message")
+    if not isinstance(prompt, str):
+        return None
+    # Ignore conversation_history and all other fields.
+    query = request({"hook_event_name": EVENT, "prompt": prompt, "cwd": event.get("cwd")}, session)
+    result = prepare(query, session)
+    if not result:
+        return None
+    return {"context": result["hookSpecificOutput"]["additionalContext"]}
+
+
+ADAPTERS = {"claude-code": user_prompt_submit, "codex": user_prompt_submit, "antigravity": antigravity,
+            "hermes": hermes}
 
 
 def main(client, library=None, state=None, stdin=None, stdout=None):

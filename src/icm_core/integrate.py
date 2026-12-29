@@ -7,6 +7,7 @@ are added only if missing, so the command is idempotent.
 
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import icm_core
 
-CLIENTS = ("claude-code", "codex", "antigravity", "t3")
+CLIENTS = ("claude-code", "codex", "antigravity", "t3", "hermes")
 GROUP = "icm-core-preroute"
 
 
@@ -40,6 +41,7 @@ def commands(library, state=None):
         "hook-claude-code": base + ["hook", "claude-code"] + lib,
         "hook-codex": base + ["hook", "codex"] + lib,
         "hook-antigravity": base + ["hook", "antigravity"] + lib,
+        "hook-hermes": base + ["hook", "hermes"] + lib,
     }
 
 
@@ -80,6 +82,31 @@ def plan(client, library, home, state=None):
         return [], [
             "T3 Code: register this stdio MCP server in the T3 environment settings (no file is written):",
             json.dumps({"icm-core": server}, indent=2),
+        ]
+    if client == "hermes":
+        command, args = cmd["mcp"][0], cmd["mcp"][1:]
+        mcp_yaml = "\n".join([
+            "mcp_servers:",
+            "  icm-core:",
+            f"    command: {json.dumps(command, ensure_ascii=False)}",
+            f"    args: {json.dumps(args, ensure_ascii=False)}",
+        ])
+        hook_yaml = "\n".join([
+            "hooks:",
+            "  pre_llm_call:",
+            f"    - command: {json.dumps(shell_join(cmd['hook-hermes']), ensure_ascii=False)}",
+            "      timeout: 10",
+        ])
+        # Keep --args last: Hermes parses it with argparse.REMAINDER.
+        add_cmd = f"hermes mcp add icm-core --command {shell_join([command])} --args {shell_join(args)}"
+        return [], [
+            "Hermes Agent: add this MCP server to ~/.hermes/config.yaml (no file is written):",
+            mcp_yaml,
+            "Or run:",
+            add_cmd,
+            "",
+            "Optional pre_llm_call hook (add separately to ~/.hermes/config.yaml):",
+            hook_yaml,
         ]
     raise ValueError(f"Unknown client {client!r}: choose {', '.join(CLIENTS)}")
 
@@ -169,6 +196,72 @@ def apply(edits, home):
     return changed
 
 
+_YAML_KEY = re.compile(r"""^(?:"([^"]+)"|'([^']+)'|([^\s:#][^:]*?))\s*:(?:\s|$)""")
+
+
+def _yaml_key(stripped):
+    if not stripped or stripped[0] in "#[{|>" or stripped == "-" or stripped.startswith("- "):
+        return None
+    match = _YAML_KEY.match(stripped)
+    if not match:
+        return None
+    key = match.group(1) or match.group(2) or match.group(3)
+    rest = stripped[match.end():].strip()
+    if rest.startswith("#"):
+        rest = ""
+    return key, rest
+
+
+def _has_hermes_mcp_server(text):
+    """Detect a direct ``mcp_servers.icm-core`` block-mapping key without a full YAML parser."""
+    in_mcp = False
+    child_indent = None
+    seen = False
+    for line in text.lstrip("\ufeff").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        body = line.lstrip(" ")
+        if body.startswith("\t"):
+            if in_mcp:
+                return False
+            continue
+        indent = len(line) - len(body)
+        if indent == 0:
+            if re.match(r"^\.\.\.(?:\s|$)", body) or (seen and re.match(r"^---(?:\s|$)", body)):
+                return False
+            if re.match(r"^---(?:\s|$)", body):
+                seen = True
+                continue
+            in_mcp = False
+            child_indent = None
+            seen = True
+            if _yaml_key(body) == ("mcp_servers", ""):
+                in_mcp = True
+            continue
+        seen = True
+        if not in_mcp:
+            continue
+        if child_indent is None:
+            if body == "-" or body.startswith("- "):
+                in_mcp = False
+                continue
+            child_indent = indent
+        if indent < child_indent:
+            in_mcp = False
+            child_indent = None
+            continue
+        if indent > child_indent:
+            continue
+        parsed = _yaml_key(body)
+        if parsed is None:
+            in_mcp = False
+            child_indent = None
+            continue
+        if parsed[0] == "icm-core":
+            return True
+    return False
+
+
 def status(home):
     """Which clients reference ICM Core under ``home``. Never returns file contents."""
     home = Path(home)
@@ -188,4 +281,14 @@ def status(home):
             if "icm_core" in text or "icm-core" in text:
                 found.append(path.name)
         out[client] = found
+    hermes_config = home / ".hermes" / "config.yaml"
+    hermes_found = []
+    try:
+        text = hermes_config.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        pass
+    else:
+        if _has_hermes_mcp_server(text):
+            hermes_found.append(hermes_config.name)
+    out["hermes"] = hermes_found
     return out

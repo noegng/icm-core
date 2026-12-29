@@ -47,6 +47,36 @@ class Doctor(LibraryCase):
         self.assertIn(("clients", "ok"), states)
         self.assertNotIn('"command"', raw)
 
+    def test_reports_hermes_mcp_server_without_content(self):
+        cfg = self.home / ".hermes" / "config.yaml"
+        cfg.parent.mkdir(parents=True)
+        cfg.write_text("# icm-core mention only\nmodel: demo\n", encoding="utf-8")
+        code, states, raw = self.doctor("--home", str(self.home))
+        self.assertEqual(code, 0)
+        findings = json.loads(raw)
+        hermes = next(f for f in findings if f["area"] == "clients" and f["text"].startswith("hermes:"))
+        self.assertEqual(hermes["state"], "info")
+        self.assertEqual(hermes["fix"], "icm-core integrate hermes")
+        self.assertIn("limited YAML subset", raw)
+
+        cfg.write_text(
+            "mcp_servers:\n"
+            "  other:\n"
+            "    env:\n"
+            "      NOTE: sentinel-do-not-print\n"
+            "  icm-core:\n"
+            "    command: \"/path/python3\"\n"
+            "    args: [\"-I\"]\n",
+            encoding="utf-8",
+        )
+        code, states, raw = self.doctor("--home", str(self.home))
+        self.assertEqual(code, 0)
+        findings = json.loads(raw)
+        hermes = next(f for f in findings if f["area"] == "clients" and f["text"].startswith("hermes:"))
+        self.assertEqual(hermes["state"], "ok")
+        self.assertNotIn("sentinel-do-not-print", raw)
+        self.assertNotIn("/path/python3", raw)
+
     def test_no_library(self):
         proc = self.run_cli("--library", str(self.tmp / "none"), "doctor", check=False)
         self.assertEqual(proc.returncode, 1)

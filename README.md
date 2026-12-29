@@ -391,6 +391,7 @@ After moving a library choose a fresh `--state` directory. See the
 | Codex | `UserPromptSubmit` (trust it with `/hooks`) | yes |
 | Antigravity CLI | `PreInvocation` | not covered yet |
 | T3 Code | through its Codex or Claude provider | yes (environment setting) |
+| Hermes Agent | `pre_llm_call` (optional) | yes (print-only config) |
 
 ```bash
 icm-core --library my-library integrate claude-code                         # print what would change
@@ -439,8 +440,8 @@ than a staged pipeline. It adds:
   and `command`. Library-specific rules, such as homonyms, negated domains and
   pins, live in `icm.toml`. None of them are in the engine.
 * **Delivery to clients**, through pre-routing hooks and a read-only MCP
-  server, with `integrate` snippets for Claude Code, Codex, Antigravity CLI and
-  T3 Code.
+  server, with `integrate` snippets for Claude Code, Codex, Antigravity CLI,
+  T3 Code and Hermes Agent.
 * **Private prefixes.** They are never injected by hooks or default routing,
   and are returned only on an explicit request.
 * **Lexical ranking with optional E5 ranking.** Lexical ranking uses labels

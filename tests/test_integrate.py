@@ -86,7 +86,8 @@ class Integrate(LibraryCase):
         agy = json.loads((self.home / ".gemini" / "config" / "hooks.json").read_text())
         self.assertIn("hook antigravity", agy["icm-core-preroute"]["PreInvocation"][0]["command"])
         self.assertEqual(integrate.status(self.home),
-                         {"claude-code": [], "codex": ["hooks.json", "config.toml"], "antigravity": ["hooks.json"]})
+                         {"claude-code": [], "codex": ["hooks.json", "config.toml"], "antigravity": ["hooks.json"],
+                          "hermes": []})
 
     def test_generated_hook_command_really_runs(self):
         import shlex
@@ -146,6 +147,159 @@ class Integrate(LibraryCase):
                                   '--library "C:\\My Library"')
         self.assertNotIn("'", windows)
         self.assertEqual(integrate.shell_join(["/a b/python", "-I"], windows=False), "'/a b/python' -I")
+
+    @staticmethod
+    def _parse_hermes_output(text):
+        lines = text.splitlines()
+        mcp_cmd = json.loads(next(ln for ln in lines if ln.startswith("    command: ")).split(": ", 1)[1])
+        mcp_args = json.loads(next(ln for ln in lines if ln.startswith("    args: ")).split(": ", 1)[1])
+        add_line = next(ln for ln in lines if ln.startswith("hermes mcp add "))
+        hook_cmd = json.loads(next(ln for ln in lines if ln.startswith("    - command: ")).split(": ", 1)[1])
+        hook_timeout = json.loads(next(ln for ln in lines if ln.startswith("      timeout: ")).split(": ", 1)[1])
+        return mcp_cmd, mcp_args, add_line, hook_cmd, hook_timeout
+
+    def test_hermes_prints_without_writing_and_respects_home_guard(self):
+        out = self.run_cli("--library", str(self.lib), "integrate", "hermes").stdout
+        self.assertIn("mcp_servers:\n  icm-core:", out)
+        self.assertIn("hermes mcp add icm-core --command ", out)
+        self.assertIn("hooks:\n  pre_llm_call:", out)
+        self.assertNotIn("UserPromptSubmit", out)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+        refused = self.run_cli("--library", str(self.lib), "integrate", "hermes", "--write", check=False)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("--home", refused.stderr)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+        with_home = self.write("hermes")
+        self.assertIn("mcp_servers:\n  icm-core:", with_home)
+        self.assertNotIn("written:", with_home)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_hermes_quotes_spaces_and_quotes_and_passes_state(self):
+        import argparse
+        import shlex
+        import shutil
+
+        lib = self.tmp / "it's lib 🐝"
+        shutil.copytree(self.lib, lib)
+        state = self.tmp / "state 'dir' 🐝"
+        self.run_cli("--library", str(lib), "--state", str(state), "index")
+        out = self.run_cli("--library", str(lib), "--state", str(state), "integrate", "hermes").stdout
+        self.assertIn("🐝", out)
+        self.assertNotIn("\\ud83d", out.lower())
+        self.assertNotIn("\\udc1d", out.lower())
+        mcp_cmd, mcp_args, add_line, hook_cmd, hook_timeout = self._parse_hermes_output(out)
+        self.assertIn("🐝", hook_cmd)
+
+        parser = argparse.ArgumentParser()
+        sub = parser.add_subparsers(dest="cmd")
+        mcp = sub.add_parser("mcp")
+        mcp_sub = mcp.add_subparsers(dest="action")
+        add = mcp_sub.add_parser("add")
+        add.add_argument("name")
+        add.add_argument("--command")
+        add.add_argument("--args", nargs=argparse.REMAINDER)
+
+        tokens = shlex.split(add_line)
+        self.assertEqual(tokens[0], "hermes")
+        parsed = parser.parse_args(tokens[1:])
+        self.assertEqual(parsed.name, "icm-core")
+        self.assertEqual(parsed.command, mcp_cmd)
+        self.assertEqual(parsed.args, mcp_args)
+        self.assertEqual(mcp_args[-4:], ["--library", str(lib.resolve()), "--state", str(state.resolve())])
+
+        hook_tokens = shlex.split(hook_cmd)
+        self.assertIn("hook", hook_tokens)
+        self.assertIn("hermes", hook_tokens)
+        self.assertEqual(hook_tokens[-4:], ["--library", str(lib.resolve()), "--state", str(state.resolve())])
+        self.assertIs(type(hook_timeout), int)
+        self.assertGreater(hook_timeout, 0)
+        self.assertNotIn("--state", integrate.commands(lib)["hook-hermes"])
+
+    def test_hermes_printed_mcp_config_runs_stdio_server(self):
+        import shutil
+        import subprocess
+        from helpers import clean_env
+
+        lib = self.tmp / "it's hermes lib"
+        shutil.copytree(self.lib, lib)
+        state = self.tmp / "hermes 'state'"
+        self.run_cli("--library", str(lib), "--state", str(state), "index")
+        out = self.run_cli("--library", str(lib), "--state", str(state), "integrate", "hermes").stdout
+        mcp_cmd, mcp_args, *_ = self._parse_hermes_output(out)
+
+        messages = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+             "params": {"name": "icm_route", "arguments": {"query": "Deploy to production tonight"}}},
+            {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+             "params": {"name": "icm_search", "arguments": {"query": "pagination cursor", "limit": 2}}},
+            {"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+             "params": {"name": "icm_read_section", "arguments": {"id": "development/api.md#1"}}},
+            {"jsonrpc": "2.0", "id": 6, "method": "tools/call",
+             "params": {"name": "icm_route", "arguments": {"query": "What tone does Alex prefer in answers?"}}},
+            {"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+             "params": {"name": "icm_route",
+                        "arguments": {"query": "What tone does Alex prefer in answers?", "include_private": True}}},
+        ]
+        payload = "".join(json.dumps(m) + "\n" for m in messages)
+        proc = subprocess.run([mcp_cmd, *mcp_args], input=payload, capture_output=True, text=True,
+                              env=clean_env(self.home), timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        replies = [json.loads(line) for line in proc.stdout.splitlines()]
+        self.assertEqual([r["id"] for r in replies], [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual(replies[0]["result"]["serverInfo"]["name"], "icm-core")
+        self.assertEqual({t["name"] for t in replies[1]["result"]["tools"]},
+                         {"icm_route", "icm_search", "icm_read_section"})
+        self.assertEqual(replies[2]["result"]["structuredContent"]["selection"][0]["id"].split("#")[0],
+                         "operations/deploy.md")
+        self.assertEqual(len(replies[3]["result"]["structuredContent"]["results"]), 2)
+        self.assertIn("next_cursor", replies[4]["result"]["structuredContent"]["body"])
+        self.assertEqual(replies[5]["result"]["structuredContent"]["selection"], [])
+        self.assertEqual(replies[5]["result"]["structuredContent"]["contexte"], "")
+        self.assertNotIn("personal/preferences.md", replies[5]["result"]["content"][0]["text"])
+        self.assertIn("personal/preferences.md", replies[6]["result"]["content"][0]["text"])
+
+    def test_hermes_status_detects_direct_mcp_server_prudently(self):
+        cfg = self.home / ".hermes" / "config.yaml"
+        cfg.parent.mkdir(parents=True)
+
+        positives = {
+            "block": "mcp_servers:\n  icm-core:\n    command: python3\n    args: [\"-I\"]\n",
+            "quoted": "\"mcp_servers\": # servers\n  'icm-core': # mine\n    command: python3\n",
+            "four_spaces": "---\nmodel: x\n\nmcp_servers:\n    other:\n        command: foo\n\n    icm-core:\n        command: bar\n",
+        }
+        for name, content in positives.items():
+            with self.subTest(positive=name):
+                cfg.write_text(content, encoding="utf-8")
+                self.assertEqual(integrate.status(self.home)["hermes"], ["config.yaml"])
+
+        negatives = {
+            "commented": "# mcp_servers:\n#   icm-core:\n#     command: python3\n",
+            "nested_parent": "profile:\n  mcp_servers:\n    icm-core:\n      command: python3\n",
+            "nested_sibling": "mcp_servers:\n  other:\n    icm-core:\n      command: python3\n",
+            "top_block_scalar": "notes: |\n  mcp_servers:\n    icm-core:\n      command: python3\n",
+            "sibling_block_scalar": "mcp_servers:\n  other:\n    notes: |\n      icm-core:\n        command: python3\n",
+            "mcp_block_scalar": "mcp_servers: |\n  icm-core:\n    command: python3\n",
+            "prefix_collision": "mcp_servers:\n  icm-core-other:\n    command: python3\n",
+            "sequence": "mcp_servers:\n  - name: icm-core\n",
+            "string_value": "mcp_servers:\n  other:\n    command: icm-core\n",
+            "hook_only": "hooks:\n  pre_llm_call:\n    - command: icm-core hook hermes\n      timeout: 10\n",
+            "second_doc": "model: x\n---\nmcp_servers:\n  icm-core:\n    command: python3\n",
+            "after_doc_end": "model: x\n...\nmcp_servers:\n  icm-core:\n    command: python3\n",
+            "plain_colon_no_space": "mcp_servers:\n  icm-core:value\n",
+            "tab_indent": "mcp_servers:\n\ticm-core:\n\t\tcommand: x\n",
+            "non_mapping_value": "mcp_servers: \"icm-core\"\n",
+            "flow_not_parsed": "mcp_servers: {icm-core: {command: python3}}\n",
+        }
+        for name, content in negatives.items():
+            with self.subTest(negative=name):
+                cfg.write_text(content, encoding="utf-8")
+                self.assertEqual(integrate.status(self.home)["hermes"], [])
 
 
 if __name__ == "__main__":

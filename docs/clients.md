@@ -26,6 +26,56 @@ the context is injected as a system message.
 Prints the stdio server definition to register in the T3 environment. T3 sessions
 that use the Codex or Claude providers also receive the hook of that provider.
 
+## Hermes Agent
+
+`icm-core integrate hermes` only prints configuration, even with `--write` (it still
+requires an explicit `--home` with `--write` and never writes YAML). It prints:
+
+* a `mcp_servers.icm-core` block (`command` and `args`) for `~/.hermes/config.yaml`,
+  and the equivalent `hermes mcp add icm-core --command ... --args ...` command
+  (`--args` stays last because Hermes parses it with `argparse.REMAINDER`);
+* separately, an optional `hooks.pre_llm_call` entry (`command` string and integer
+  `timeout`) for `icm-core hook hermes`.
+
+```sh
+icm-core init my-library --example
+icm-core --library my-library index
+icm-core --library my-library integrate hermes
+# add the printed icm-core entry under an existing mcp_servers block in ~/.hermes/config.yaml
+# (or run the printed `hermes mcp add ...` command), approve manually, then test:
+hermes mcp test icm-core
+icm-core --library my-library doctor --home "$HOME"
+```
+
+If `~/.hermes/config.yaml` already has a `mcp_servers:` block, add only the
+`icm-core:` entry under it rather than duplicating the top-level key. Non-BMP
+Unicode paths are emitted as literal UTF-8 (`ensure_ascii=False`) so YAML loaders
+such as `ruamel.yaml` do not reject UTF-16 surrogate pairs. Hermes expands
+`${VAR}` placeholders in `config.yaml`, so avoid library or state paths containing
+`${...}` sequences (or inspect the printed snippet before pasting).
+
+Hermes has no `UserPromptSubmit` hook and ICM Core does not approve or trust hooks
+automatically. The optional hook follows the shell hook contract verified against
+`NousResearch/hermes-agent` commit `bf0203a794a07aac3ff764972ab9087baa4e4f4e`
+(`agent/shell_hooks.py` `_serialize_payload` and `_parse_response`,
+`agent/turn_context.py` `_collect_pre_llm_call_context`, and
+`hermes_cli/subcommands/mcp.py`):
+
+* stdin JSON must set `hook_event_name` to `"pre_llm_call"` and provide a string
+  `extra.user_message` (optional `cwd` is used for `cwd_hints`).
+  `conversation_history` and all other fields are ignored.
+* stdout is `{"context": "..."}` when rules are selected, or empty on misses,
+  acknowledgements, skip prefixes, oversized input, private-only queries, or errors.
+
+If you enable the optional hook, reuse the injected context instead of calling
+`icm_route` for the same request (avoid double injection). Private prefixes remain
+excluded from the hook and require explicit `include_private` via MCP.
+
+`integrate.status` and `doctor` check only for a direct block-mapping
+`mcp_servers.icm-core` key in `~/.hermes/config.yaml` using a small stdlib-only
+scan (comments and other sections are ignored). They do not parse flow mappings
+or full YAML, do not detect `hooks.pre_llm_call`, and never print file contents.
+
 ## What the hook sends
 
 Only the selected sections and their parent rules, after the marker line. They join

@@ -1,6 +1,36 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-29)
+
+* Opt-in Atlas 3 v3 lexical precision filter (`atlas3 = true` at the top level
+  of `icm.toml`, default `false`). In lexical mode only, it drops ordinary
+  automatic selections for direct private requests, metalinguistic title
+  operations, and explicit scope exclusions using only the full request and
+  visible public card titles. Commands, obligations, parent rules, explicit
+  `--private`, intents, fallback choices and E5 routing are preserved.
+  Rejected cards are not re-injected through `bundle`, `root_on_miss`,
+  `fallback` or `hint_on_miss`. **Limits:** deterministic FR/EN heuristics,
+  lexical mode only (ignored with E5), card-level titles only (generic
+  single-word titles can match broadly, identical public titles only bind the
+  first card in path order, and section headings are not excluded separately).
+* Opt-in pure-stdlib L2 logistic router (`[fallback] kind = "logistic"` with
+  validated JSON `model`, symlinks refused, max 1 MB). Defaults to
+  `mode = "fallback"` (uncertain clauses only) and uses the model's
+  `prob_threshold` and `margin_ratio` unless `min_score` / `margin` are set
+  explicitly in `icm.toml`. Optional `mode = "select"` scores eligible public
+  candidates after privacy, negation, manual, ambiguity and trigger filters,
+  bypasses automatic `_intent_match`, and keeps distributional statistics
+  scoped to admissible public sections. **Limits:** `atlas3 = true` cannot be
+  combined with `mode = "select"` (rejected at validation, schema and
+  runtime); receipts hash `icm.toml` rather than the external model file.
+* Hermes Agent support: `integrate hermes` prints a `mcp_servers.icm-core` YAML
+  block, the equivalent `hermes mcp add` command (`--args` last), and an
+  optional `hooks.pre_llm_call` entry without writing YAML (even with
+  `--write`). Added `icm-core hook hermes` (`extra.user_message` in,
+  `{"context": ...}` out, ignoring `conversation_history` and other fields).
+  `integrate.status` and `doctor` detect only a direct block-mapping
+  `mcp_servers.icm-core` key in `~/.hermes/config.yaml` (limited stdlib YAML
+  subset; flow mappings and `hooks.pre_llm_call` are not detected).
 
 * `icm-core doctor` warns when a section can never be returned within the token
   budget, when a card does not fit for its own command or phrase, or when

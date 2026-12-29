@@ -104,11 +104,14 @@ def run(library=None, state=None, home=None, routing=False, cover=False, as_of=N
     if home:
         found = integrate.status(home)
         for client, files in found.items():
+            fix = None if files else (f"icm-core integrate {client}" if client == "hermes"
+                                      else f"icm-core integrate {client} --home DIR --write")
             out.append(finding("clients", OK if files else INFO,
                                f"{client}: ICM Core referenced in {', '.join(files)}" if files
-                               else f"{client}: no ICM Core entry",
-                               None if files else f"icm-core integrate {client} --home DIR --write"))
-        out.append(finding("clients", INFO, "Hooks are detected, not executed. T3 Code settings are not visible here."))
+                               else f"{client}: no ICM Core entry", fix))
+        out.append(finding("clients", INFO,
+                           "Hooks are detected, not executed. Hermes checks only direct block-mapping "
+                           "mcp_servers.icm-core (limited YAML subset). T3 Code settings are not visible here."))
     return out
 
 
