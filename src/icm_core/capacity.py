@@ -45,17 +45,16 @@ def refused(router, count, budget, skip=()):
         for request in dict.fromkeys(commands + list(doc.get("triggers", [])) + phrases):
             if (request, exclude) not in seen:
                 result = router.route(request, budget, count, exclude=exclude)
-                # A required card that does not fit stops the assembly: those after it are left out unnamed.
+                # Folder rules or a required card that do not fit stop the assembly: other cards are left out unnamed.
                 # Only a route with ample room tells which cards the request would have returned.
-                stopped = router.msg["required_over_budget"] in result["incertain"]
+                stopped = any(router.msg[m] in result["incertain"] for m in ("scope_over_budget", "required_over_budget"))
                 ample = router.route(request, AMPLE, count, exclude=exclude) if stopped else {"selection": []}
                 seen[request, exclude] = (
                     {router.docs[item["id"]]["path"] for item in result["selection"]},
                     {k.rsplit("#", 1)[0] for k in result["hors_budget"]},
-                    router.msg["scope_over_budget"] in result["incertain"],
                     {router.docs[item["id"]]["path"] for item in ample["selection"]})
-            served, skipped, rules_alone, expected = seen[request, exclude]
-            if path not in served and (path in skipped or rules_alone or path in expected):
+            served, skipped, expected = seen[request, exclude]
+            if path not in served and (path in skipped or path in expected):
                 found.add(path)
                 break
     return found

@@ -121,6 +121,14 @@ class Capacity(LibraryCase):
     def test_manual_card_its_phrase_never_returns_is_not_named(self):
         self.assert_small_not_named('triggers: [/zed]\nrequired_for: ["purple zebra"]')
 
+    def test_card_never_returned_by_a_phrase_that_loads_heavy_rules_is_not_named(self):
+        self.library(b__CONTEXT='---\nrequired_for: ["purple zebra"]\n---\n# Rules\n\n' + "word " * 600 + "\n",
+                     b__other="# Other\n\nText.\n",
+                     a__small='---\ntriggers: [/zed]\nrequired_for: ["purple zebra"]\n---\n# Small\n\nText.\n')
+        text = " ".join(f["text"] for f in self.findings())
+        self.assertIn("b/other.md#0", text)
+        self.assertNotIn("a/small.md", text)
+
     def test_card_whose_phrase_is_split_into_sentences_is_not_named(self):
         self.assert_small_not_named('required_for: ["purple zebra. green walrus"]')
 
