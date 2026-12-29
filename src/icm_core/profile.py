@@ -62,17 +62,19 @@ NEGATIVE_ANCHORS = (
 
 INTENTS = {"negative_anchors": [], "default_anchors": True, "menu": False}
 AUTO_WEAK = {"enabled": False, "share": 0.5, "min_folders": 3}
-FALLBACK = {"kind": "none", "command": [], "model_dir": "", "top_k": 5, "timeout": 2.0, "min_score": 0.5,
-            "margin": 0.1}
+FALLBACK = {"kind": "none", "command": [], "model_dir": "", "model": "", "mode": "fallback",
+            "top_k": 5, "timeout": 2.0, "min_score": 0.5, "margin": 0.1}
 LIFECYCLE = {"selection": "dated"}
 NEGATIONS = ("local", "extended")
-FALLBACK_KINDS = ("none", "command", "cross-encoder")
+FALLBACK_KINDS = ("none", "command", "cross-encoder", "logistic")
+FALLBACK_MODES = ("fallback", "select")
 
 DEFAULTS = {
     "version": 1,
     "budget": 2000,
     "root_on_miss": False,
     "hint_on_miss": False,
+    "atlas3": False,
     "hint_count": 3,
     "compiled": "icm.compiled.json",
     "intents": {},
@@ -173,6 +175,9 @@ class Profile:
         self.hint_on_miss = merged["hint_on_miss"]
         if type(self.hint_on_miss) is not bool:
             raise ProfileError(f"{source}: hint_on_miss must be a boolean")
+        self.atlas3 = merged["atlas3"]
+        if type(self.atlas3) is not bool:
+            raise ProfileError(f"{source}: atlas3 must be a boolean")
         self.hint_count = merged["hint_count"]
         if type(self.hint_count) is not int or not 1 <= self.hint_count <= 5:
             raise ProfileError(f"{source}: hint_count must be an integer between 1 and 5")
@@ -186,13 +191,24 @@ class Profile:
         self.auto_weak = _table(merged["auto_weak"], AUTO_WEAK, source, "auto_weak")
         if not 0 < self.auto_weak["share"] <= 1 or self.auto_weak["min_folders"] < 2:
             raise ProfileError(f"{source}: auto_weak needs 0 < share <= 1 and min_folders >= 2")
+        self.fallback_explicit = frozenset(merged["fallback"])
         self.fallback = _table(merged["fallback"], FALLBACK, source, "fallback")
         fb = self.fallback
         if fb["kind"] not in FALLBACK_KINDS:
             raise ProfileError(f"{source}: fallback.kind must be one of {list(FALLBACK_KINDS)}")
+        if fb["mode"] not in FALLBACK_MODES:
+            raise ProfileError(f"{source}: fallback.mode must be one of {list(FALLBACK_MODES)}")
+        if fb["mode"] == "select" and fb["kind"] != "logistic":
+            raise ProfileError(f"{source}: fallback.mode = \"select\" requires kind = \"logistic\"")
+        if self.atlas3 and fb["kind"] == "logistic" and fb["mode"] == "select":
+            raise ProfileError(
+                f"{source}: atlas3 cannot be combined with fallback.kind = \"logistic\" and fallback.mode = \"select\""
+            )
         _strings(fb["command"], "fallback.command")
         if any(not arg for arg in fb["command"]):
             raise ProfileError(f"{source}: fallback.command entries must not be empty")
+        if "\0" in fb["model"]:
+            raise ProfileError(f"{source}: fallback.model must not contain NUL bytes")
         if not all(math.isfinite(fb[k]) for k in ("timeout", "min_score", "margin")) or \
                 not math.isfinite(self.auto_weak["share"]):
             raise ProfileError(f"{source}: fallback and auto_weak numbers must be finite")
@@ -200,6 +216,10 @@ class Profile:
             raise ProfileError(f"{source}: fallback.command is required with kind = \"command\"")
         if fb["kind"] == "cross-encoder" and not fb["model_dir"]:
             raise ProfileError(f"{source}: fallback.model_dir is required with kind = \"cross-encoder\"")
+        if fb["kind"] == "logistic" and not fb["model"].strip():
+            raise ProfileError(f"{source}: fallback.model is required with kind = \"logistic\"")
+        if fb["kind"] == "logistic" and "min_score" in self.fallback_explicit and not 0.0 <= fb["min_score"] <= 1.0:
+            raise ProfileError(f"{source}: fallback.min_score must be between 0 and 1 with kind = \"logistic\"")
         if not 1 <= fb["top_k"] <= 10 or not 0 < fb["timeout"] <= 10 or fb["margin"] < 0:
             raise ProfileError(f"{source}: fallback needs 1 <= top_k <= 10, 0 < timeout <= 10 and margin >= 0")
         self.lifecycle = _table(merged["lifecycle"], LIFECYCLE, source, "lifecycle")

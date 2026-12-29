@@ -8,6 +8,7 @@
     "budget": {"type": "integer", "minimum": 1, "description": "Default token budget."},
     "root_on_miss": {"type": "boolean", "description": "Include the public root on a lexical miss."},
     "hint_on_miss": {"type": "boolean", "description": "List candidates for an uncertain clause."},
+    "atlas3": {"type": "boolean", "description": "Enable the opt-in Atlas 3 v3 lexical precision filter."},
     "hint_count": {"type": "integer", "minimum": 1, "maximum": 5},
     "compiled": {
       "type": "string",
@@ -86,9 +87,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "kind": {"type": "string", "enum": ["none", "command", "cross-encoder"]},
+        "kind": {"type": "string", "enum": ["none", "command", "cross-encoder", "logistic"]},
         "command": {"type": "array", "items": {"type": "string", "minLength": 1}},
         "model_dir": {"type": "string"},
+        "model": {"type": "string", "not": {"pattern": "\\x00"}},
+        "mode": {"type": "string", "enum": ["fallback", "select"]},
         "top_k": {"type": "integer", "minimum": 1, "maximum": 10},
         "timeout": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
         "min_score": {"type": "number"},
@@ -102,6 +105,20 @@
         {
           "if": {"required": ["kind"], "properties": {"kind": {"const": "cross-encoder"}}},
           "then": {"required": ["model_dir"], "properties": {"model_dir": {"minLength": 1}}}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "logistic"}}},
+          "then": {
+            "required": ["model"],
+            "properties": {
+              "model": {"minLength": 1, "pattern": "\\S"},
+              "min_score": {"minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        {
+          "if": {"required": ["mode"], "properties": {"mode": {"const": "select"}}},
+          "then": {"required": ["kind"], "properties": {"kind": {"const": "logistic"}}}
         }
       ]
     },
@@ -186,6 +203,19 @@
           "append": {"type": "string"},
           "unless": {"type": "string"},
           "skip_prefix": {"type": "string"}
+        }
+      }
+    }
+  },
+  "not": {
+    "required": ["atlas3", "fallback"],
+    "properties": {
+      "atlas3": {"const": true},
+      "fallback": {
+        "required": ["kind", "mode"],
+        "properties": {
+          "kind": {"const": "logistic"},
+          "mode": {"const": "select"}
         }
       }
     }

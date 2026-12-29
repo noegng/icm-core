@@ -27,8 +27,9 @@ import sqlite3
 import weakref
 
 from . import lifecycle, negation
+from .atlas3 import decide as atlas3_decide
 from .library import command_index, fold, phrase
-from .profile import Profile
+from .profile import Profile, ProfileError
 from .store import label_df
 from .text import SPLIT, WEAK, stems, words
 
@@ -182,6 +183,53 @@ class Router:
             if rows:
                 self.anchor_vecs = self._np.stack([self._np.frombuffer(v, dtype=self._np.float32) for v in rows])
         self.anchor_stems = [s for s in (stems(a) for a in self.profile.anchors) if s]
+        self._public_stats = {}
+        self._check_mode_compatibility()
+
+    def _is_select_mode(self):
+        return (
+            self.fallback is not None
+            and getattr(self.fallback, "name", None) == "logistic"
+            and getattr(self.fallback, "mode", "fallback") == "select"
+        )
+
+    def _check_mode_compatibility(self):
+        if self.profile.atlas3 and self._is_select_mode():
+            raise ProfileError(
+                'atlas3 cannot be combined with fallback.kind = "logistic" and fallback.mode = "select"'
+            )
+
+    def _public_stats_for(self, exclude):
+        """Cached distributional stats computed strictly over public, admitted sections."""
+        key = frozenset(exclude)
+        stats = self._public_stats.get(key)
+        if stats is None:
+            from .learned import PublicCorpusStats
+
+            stats = PublicCorpusStats(self.docs, private_prefixes=tuple(sorted(key)))
+            self._public_stats[key] = stats
+        return stats
+
+    def _logistic_eligible(self, public_ranked, normalized_part, part_excluded, exclude):
+        """Public candidates passing privacy, negation, manual, ambiguity and trigger rules."""
+        eligible = []
+        for r in public_ranked:
+            key = r["id"]
+            if exclude and key.startswith(exclude):
+                continue
+            if part_excluded and key.startswith(part_excluded):
+                continue
+            if key in self.manual:
+                continue
+            if any(key.startswith(prefix) and pattern.search(normalized_part)
+                   for prefix, pattern in self.profile.ambiguous):
+                continue
+            if self.triggers[key]:
+                matched = [t for t in self.triggers[key] if t in normalized_part]
+                if not matched:
+                    continue
+            eligible.append(r)
+        return eligible
 
     def _has(self, table):
         return self.db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone() is not None
@@ -415,6 +463,21 @@ class Router:
         return {alias: key for alias, key in self.commands.items()
                 if not (exclude and self.docs[key]["path"].startswith(exclude))}
 
+    def _public_aliases(self, exclude):
+        """Visible public card titles only, keyed by card path."""
+        hidden = tuple(dict.fromkeys((*exclude, *self.profile.private)))
+        aliases = {}
+        for key, doc in self.docs.items():
+            if key in self.manual or (hidden and key.startswith(hidden)):
+                continue
+            path = doc["path"]
+            if path in aliases:
+                continue
+            title = doc.get("title", "").strip()
+            if title:
+                aliases[path] = (title,)
+        return aliases
+
     def help(self, topic, budget, count, exclude=()):
         commands = self._visible_commands(exclude)
         descriptions = {"/help": self.msg["help_help"]}
@@ -471,12 +534,44 @@ class Router:
         how = selected[0].get("via", "rank") if selected else "none"
         return {"clause": part, "negated": sorted(negated), "how": how, "candidates": rows}
 
+    def _explain_logistic(self, part, negated, public_ranked, why, selected, log_scores, threshold):
+        """Explain one clause scored by the logistic stage in ``mode = 'select'``."""
+        by_id = {r["id"]: r for r in public_ranked}
+        chosen = {r["id"] for r in selected}
+        ordered = sorted(log_scores.items(), key=lambda kv: (-kv[1], kv[0]))
+        picked_ids = [k for k, _ in ordered[:EXPLAINED]]
+        for k in chosen:
+            if k not in picked_ids:
+                picked_ids.append(k)
+        rows = []
+        for k in picked_ids:
+            r = by_id[k]
+            prob = log_scores[k]
+            if k in chosen:
+                verdict = "selected"
+            elif prob < threshold:
+                verdict = "below threshold"
+            else:
+                verdict = "not selected"
+            rows.append({
+                "id": k, "score": prob, "similarity": r["cosine"], "clues": r["indices"], "verdict": verdict,
+            })
+        seen = set(picked_ids)
+        for r in public_ranked[:EXPLAINED]:
+            k = r["id"]
+            if k not in seen and k not in log_scores and k in why:
+                rows.append(self._reason(r, why[k]))
+                seen.add(k)
+        how = selected[0].get("via", "fallback") if selected else "none"
+        return {"clause": part, "negated": sorted(negated), "how": how, "candidates": rows}
+
     def route(self, query, budget, count, *, exclude=(), explain=None):
         """Return the context for ``query``. ``exclude`` lists private prefixes.
 
         ``explain``, a list, receives one entry per clause. It never holds a private card.
         """
         prof = self.profile
+        self._check_mode_compatibility()
         commands = self._visible_commands(exclude)
         head, *rest = query.split(maxsplit=1) or [""]
         for prefix, restrict in prof.command_namespaces:
@@ -501,6 +596,7 @@ class Router:
             }
         if prof.status_query and normalized in prof.status_phrases:
             query = prof.status_query
+        atlas_query = query
         domains = prof.negation_domains
         negatable = prof.negated_prefixes
         strip = negation.strip if prof.negation == "extended" else strip_negations
@@ -530,7 +626,8 @@ class Router:
                 "tokens": 0, "budget": budget, "selection": [], "contexte": "",
                 "incertain": [self.msg["scope_over_budget"]], "hors_budget": list(blocks),
             }
-        groups, uncertain, misses = [], [], []
+        groups, uncertain, misses, trace = [], [], [], []
+        select_mode = self._is_select_mode()
         private_blocked = False
         excluded_candidates, positive_candidates = set(), set()
         if query.strip() and not command and not cleaned_parts:
@@ -600,14 +697,12 @@ class Router:
                     if ranked[0]["cosine"] >= SOLO_COSINE and (ranked[0]["cosine"] - second_cos) >= SOLO_MARGIN:
                         selected = [ranked[0]]
             # Only a clause with no selection at all: an E5 solo or lesson choice stays as it is.
-            if not selected and self.intents:
+            if not select_mode and not selected and self.intents:
                 hit = self._intent_match(part, vector, normalized_part, part_excluded, exclude)
                 if hit:
                     selected = [hit]
                 elif prof.intents["menu"]:
                     weak = self._weak_intents(part, vector, normalized_part, part_excluded, exclude)
-            if explain is not None:
-                explain.append(self._explain(part, part_excluded, public_ranked, why, selected))
             part_blocked = False
             if exclude:
                 priv_ranked = self._score_docs(terms, normalized_part, vector, scores, bm, only_prefix=exclude)
@@ -616,7 +711,64 @@ class Router:
                 if priv_sel and (not selected or selected[0].get("via") == "intent"
                                  or priv_sel[0]["score"] > selected[0]["score"]):
                     private_blocked = part_blocked = True
-            if not selected or (not selected[0]["indices"] and selected[0].get("via") != "intent"):
+            log_scores = None
+            if select_mode:
+                if part_blocked:
+                    selected = []
+                else:
+                    eligible = self._logistic_eligible(public_ranked, normalized_part, part_excluded, exclude)
+                    eligible_by_id = {r["id"]: r for r in eligible}
+                    payload = [{**self.docs[r["id"]], "id": r["id"]} for r in eligible]
+                    if explain is not None:
+                        log_scores = {}
+                        raw_selected, status = self.fallback.select(
+                            part,
+                            payload,
+                            corpus_stats=self._public_stats_for(exclude),
+                            details=log_scores,
+                        )
+                    else:
+                        raw_selected, status = self.fallback.select(
+                            part,
+                            payload,
+                            corpus_stats=self._public_stats_for(exclude),
+                        )
+                    # Defense-in-depth post-filter against any unexpected selector output.
+                    selected = [
+                        {**eligible_by_id[item["id"]], "score": item["score"], "via": "fallback"}
+                        for item in raw_selected
+                        if item["id"] in eligible_by_id
+                        and not (exclude and item["id"].startswith(exclude))
+                        and not (part_excluded and item["id"].startswith(part_excluded))
+                    ]
+                    trace_status = "error" if (raw_selected and not selected) else status
+                    entry = {"clause": part, "status": trace_status, "choice": selected[0]["id"] if selected else None}
+                    if len(selected) > 1:
+                        entry["choices"] = [r["id"] for r in selected]
+                    trace.append(entry)
+                    if not selected and self.intents and prof.intents["menu"]:
+                        weak = self._weak_intents(part, vector, normalized_part, part_excluded, exclude)
+            if explain is not None:
+                if select_mode and log_scores is not None:
+                    explain.append(self._explain_logistic(
+                        part, part_excluded, public_ranked, why, selected, log_scores,
+                        getattr(self.fallback, "prob_threshold", 0.0),
+                    ))
+                else:
+                    explain.append(self._explain(part, part_excluded, public_ranked, why, selected))
+            if select_mode:
+                if not selected:
+                    uncertain.append(part)
+                    if not part_blocked:
+                        misses.append({"part": part, "selected": selected, "excluded": bool(part_excluded),
+                                       "intents": weak,
+                                       "candidates": [r for r in self._evidence(ranked)
+                                                      if self._eligible(r["id"], normalized_part, part_excluded, exclude)]})
+                elif part_excluded:
+                    excluded_candidates.update(r["id"] for r in selected)
+                else:
+                    positive_candidates.update(r["id"] for r in selected)
+            elif not selected or (not selected[0]["indices"] and selected[0].get("via") != "intent"):
                 uncertain.append(part)
                 if not part_blocked and not selected:
                     misses.append({"part": part, "selected": selected, "excluded": bool(part_excluded),
@@ -631,14 +783,62 @@ class Router:
             if misses and misses[-1]["selected"] is selected:
                 misses[-1]["group"] = len(groups) - 1
                 misses[-1]["explain"] = explain[-1] if explain is not None else {"candidates": []}
-        trace = []
-        if self.fallback is not None:
+        atlas_rejected = set()
+        atlas_rejected_paths = set()
+        if prof.atlas3 and not self.semantic:
+            first_by_id = {}
+            if command:
+                first_by_id[command] = {"id": command, "command": head, "indices": [head]}
+            for i in range(max(map(len, groups), default=0)):
+                for group in groups:
+                    if i < len(group):
+                        first_by_id.setdefault(group[i]["id"], group[i])
+            ordinary = {
+                k: r for k, r in first_by_id.items()
+                if not ("command" in r or r.get("required") or r.get("via"))
+                and not (prof.private and k.startswith(prof.private))
+            }
+            if ordinary:
+                card_scores = {}
+                for k, r in ordinary.items():
+                    path = self.docs[k]["path"]
+                    score = float(r["score"])
+                    if path not in card_scores or score > card_scores[path]:
+                        card_scores[path] = score
+                decision = atlas3_decide(
+                    atlas_query,
+                    list(card_scores.items()),
+                    public_aliases=self._public_aliases(exclude),
+                    floor=FLOOR,
+                    window=WINDOW,
+                    apply_window=False,
+                )
+                allowed_paths = set(decision.selected)
+                atlas_rejected = {k for k in ordinary if self.docs[k]["path"] not in allowed_paths}
+                if atlas_rejected:
+                    atlas_rejected_paths = {self.docs[k]["path"] for k in atlas_rejected}
+                    for clause in explain or ():
+                        if clause["how"] != "rank":
+                            continue
+                        for row in clause["candidates"]:
+                            if row["verdict"] == "selected" and row["id"] in atlas_rejected:
+                                row["verdict"] = "rejected by atlas3"
+                        if not any(row["verdict"] == "selected" for row in clause["candidates"]):
+                            clause["how"] = "none"
+        if self.fallback is not None and not select_mode:
+            stats = self._public_stats_for(exclude) if getattr(self.fallback, "name", None) == "logistic" else None
             for miss in misses:
-                pool = miss["candidates"][: self.profile.fallback["top_k"]]
+                pool = [
+                    r for r in miss["candidates"]
+                    if not atlas_rejected_paths or self.docs[r["id"]]["path"] not in atlas_rejected_paths
+                ][: self.profile.fallback["top_k"]]
                 if not pool:
                     continue
-                choice, status = self.fallback.choose(
-                    miss["part"], [{**self.docs[r["id"]], "id": r["id"]} for r in pool])
+                payload = [{**self.docs[r["id"]], "id": r["id"]} for r in pool]
+                if stats is not None:
+                    choice, status = self.fallback.choose(miss["part"], payload, corpus_stats=stats)
+                else:
+                    choice, status = self.fallback.choose(miss["part"], payload)
                 trace.append({"clause": miss["part"], "status": status, "choice": choice})
                 if choice is None:
                     continue
@@ -663,6 +863,8 @@ class Router:
             for group in groups:
                 if i < len(group):
                     candidates.setdefault(group[i]["id"], group[i])
+        if atlas_rejected:
+            candidates = {k: r for k, r in candidates.items() if k not in atlas_rejected}
         # A domain card completes a mode only when its scope is active.
         supplements = {}
         for mode, keys in self.mode_rules.items():
@@ -703,7 +905,9 @@ class Router:
             # For targeted cards, never separate a finding from its limits and sources.
             bundle = [k]
             if self.triggers[k] or "command" in r or r.get("required") or r.get("bundle"):
-                bundle = [ref for ref in self.by_path[doc["path"]] if ref == k or ref not in self.examples]
+                bundle = [ref for ref in self.by_path[doc["path"]]
+                          if ref == k or (ref not in self.examples and (
+                              "command" in r or r.get("required") or doc["path"] not in atlas_rejected_paths))]
             life = doc.get("lifecycle")
             heading = f"### {doc['path']} · {doc['title']}{self.view.note(life, exclude)}\n"
             for ref in sorted(bundle, key=lambda x: int(x.rsplit("#", 1)[1])):
@@ -725,6 +929,7 @@ class Router:
         if (prof.root_on_miss and not self.semantic and not blocks and not skipped
                 and query.strip() and not query.lstrip().startswith("/") and not command
                 and not any_neg and not private_blocked and self.msg["private_note"] not in uncertain
+                and not atlas_rejected
                 and not "CONTEXT.md".startswith(exclude)):
             row = self.db.execute("SELECT value FROM meta WHERE key='root_rules'").fetchone()
             if row:
@@ -749,8 +954,21 @@ class Router:
             ids, phrasings = [], {}
             for miss in misses:
                 if not miss.get("resolved"):
-                    phrasings |= miss["intents"]
-                    ids += self._hints(miss, prof.hint_count, taken)
+                    if atlas_rejected_paths:
+                        allowed_intents = {
+                            k: v for k, v in miss["intents"].items()
+                            if self.docs[k]["path"] not in atlas_rejected_paths
+                        }
+                        allowed_cands = [
+                            r for r in miss["candidates"]
+                            if self.docs[r["id"]]["path"] not in atlas_rejected_paths
+                        ]
+                        miss_view = {**miss, "candidates": allowed_cands, "intents": allowed_intents}
+                    else:
+                        allowed_intents = miss["intents"]
+                        miss_view = miss
+                    phrasings |= allowed_intents
+                    ids += self._hints(miss_view, prof.hint_count, taken)
             ids = list(dict.fromkeys(ids))[: prof.hint_count]
             # The menu is listed, never loaded, and only within the budget left.
             room = budget - result["tokens"] - (2 if text else 0)

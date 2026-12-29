@@ -170,7 +170,8 @@ class Session:
         """The optional second stage for uncertain clauses, built from the profile."""
         if self._fallback is False:
             from .fallback import build
-            self._fallback = build(self.profile.fallback, self.library)
+            self._fallback = build(self.profile.fallback, self.library,
+                                   explicit=getattr(self.profile, "fallback_explicit", ()))
         return self._fallback
 
     def route(self, query, budget=None, include_private=False, *, history=False, as_of=None, scopes=(),
@@ -181,7 +182,9 @@ class Session:
 
     def _route(self, query, budget, include_private, view, explain, withheld, digest=False):
         """Return (result, index digest). Both come from the same snapshot of the index."""
-        db, router, backend = self.open_router(with_fallback=True, view=view)
+        parts = query.split(maxsplit=1) if query else []
+        head = parts[0] if parts else ""
+        db, router, backend = self.open_router(with_fallback=(head != "/help"), view=view)
         with closing(db):
             exclude = () if include_private else self.profile.private
             clauses = [] if explain else None

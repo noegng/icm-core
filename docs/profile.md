@@ -22,6 +22,7 @@ version = 1
 budget = 2000                     # default token budget
 root_on_miss = false              # optional public root on lexical misses
 hint_on_miss = false              # list (never load) candidate cards for uncertain clauses
+atlas3 = false                    # opt-in Atlas 3 v3 lexical precision filter (strict boolean)
 hint_count = 3                    # 1 to 5 candidates in that menu
 negation = "local"                # or "extended": read more ways to rule a domain out
 compiled = "icm.compiled.json"    # metadata written by icm-core enrich
@@ -76,13 +77,15 @@ min_folders = 3
 selection = "dated"               # dated, archive or off
 
 [fallback]                        # optional second stage, uncertain clauses only
-kind = "none"                     # none, command or cross-encoder
+kind = "none"                     # none, command, cross-encoder or logistic
 command = []                      # kind = "command": program and arguments
 model_dir = ""                    # kind = "cross-encoder": model.onnx + tokenizer.json
+model = ""                        # kind = "logistic": validated JSON model file
+mode = "fallback"                 # kind = "logistic": fallback (default) or select (opt-in)
 top_k = 5
 timeout = 2.0
-min_score = 0.5                   # cross-encoder only
-margin = 0.1                      # cross-encoder only
+min_score = 0.5                   # cross-encoder default; overrides logistic prob_threshold only if set
+margin = 0.1                      # cross-encoder default; overrides logistic margin_ratio only if set
 
 [[cwd_hints]]                     # hooks: add a word when the client runs in a folder
 path = "../events"                # relative to the library
@@ -109,6 +112,31 @@ explicit domain negation or result with omitted cards. Existing scope and
 selection rules take precedence. E5 routing is unchanged. An unrelated
 question can still receive this root. Keep it short and public. See the
 [matched measurements](../benchmark/followup/RESULTS.md).
+
+## Lexical precision filter (`atlas3`)
+
+Put `atlas3 = true` **above the first table** in `icm.toml` to enable the
+Atlas 3 v3 filter (strict boolean, default `false`). It runs in lexical mode
+only, on ordinary automatic selections, using the full request and visible
+public card titles only, before supplements, context assembly and budgeting,
+while keeping candidate order and scores unchanged.
+
+Commands, `required_for` and scoped obligations, parent rules, explicit
+`--private` access, intent matches, fallback choices and E5 routing are
+preserved. A rejected card is never re-injected through `bundle`,
+`root_on_miss`, `fallback` (`mode = "fallback"`), or `hint_on_miss` (including
+sibling sections of the same card path).
+
+`atlas3 = true` cannot be combined with `[fallback] kind = "logistic"` and
+`mode = "select"`; that combination is rejected explicitly at profile
+validation, schema validation and runtime. Default `mode = "fallback"` remains
+compatible.
+
+**Limit on identical titles:** Atlas 3 matches aliases at the card level and
+tracks occupied spans, so if two distinct public cards share the exact same
+title, only the first card in path order owns that match span; the second card
+is not targeted separately for scope exclusion. Keep public card titles
+distinct when using `atlas3 = true`.
 
 ## Lifecycle selection
 
@@ -171,7 +199,29 @@ clause already routed.
   stage. `command` runs your program with `{"query", "candidates", "allowed"}`
   on stdin (titles and descriptions only) and expects `{"choice": "<id>"}` or
   `{"choice": "NONE"}`. `cross-encoder` scores the candidates with a local ONNX
-  reranker (needs the `e5` extra). The engine rebuilds parents and enforces the
+  reranker (needs the `e5` extra). `logistic` loads a pure-stdlib L2 logistic
+  JSON model (`model`, resolved relative to the library if relative; symlinks
+  refused; max 1 MB; strict finite-number and schema validation). By default,
+  `logistic` uses the `prob_threshold` and `margin_ratio` stored in `model.json`
+  so the `cross-encoder` defaults (`0.5` / `0.1`) never silently override them;
+  explicit `min_score` (between 0 and 1) / `margin` (`>= 0`) entries in `icm.toml` override them.
+  With `mode = "fallback"` (default), `logistic` runs only on uncertain clauses
+  and picks the single top candidate if `prob >= prob_threshold` and
+  `prob - second_prob >= margin_ratio` (when `margin_ratio > 0`).
+  With `mode = "select"` (explicit opt-in, allowed only for `kind = "logistic"`
+  and incompatible with `atlas3 = true`),
+  it scores the full pool of eligible public candidates on non-pinned,
+  non-private-blocked clauses (keeping `best` plus any candidate within
+  `margin_ratio` of `best` when `margin_ratio > 0`), after the same privacy,
+  negation, manual, ambiguity and trigger filters. Distributional statistics
+  (IDF, DF, average length) are computed strictly on admissible public sections
+  and cached per excluded prefix set on each `Router` instance.
+  In `mode = "select"`, automatic intent matching (`_intent_match`) is bypassed
+  (weak intents are still checked for `hint_on_miss` when `[intents] menu = true`
+  and no card is selected), and `withheld` continues to check retired cards with
+  the base deterministic router. Receipts hash `icm.toml`, not the external model
+  file (same as `cross-encoder`).
+  The engine rebuilds parents and enforces the
   budget; the choice is marked `"via": "fallback"` and listed in `fallback`.
   Any error, timeout or answer outside the list leaves the clause uncertain.
   Use `icm-core distill` to turn a choice you validated into an intent.

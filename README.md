@@ -279,6 +279,49 @@ cases.json` scores routing against your own expected sections. Field reference
 and catalogues: [docs/library.md](docs/library.md). Library-specific rules:
 [docs/profile.md](docs/profile.md).
 
+### Lexical precision filter (opt-in: `atlas3`)
+
+In lexical mode, you can enable the Atlas 3 v3 precision filter at the top
+level of `icm.toml`:
+
+```toml
+atlas3 = true
+```
+
+It is a strict boolean and defaults to `false`. When enabled, it runs in
+lexical mode only, right after candidate ranking and before fallback,
+supplements, context assembly and budgeting, preserving candidate order and
+scores.
+
+It inspects only the full request and visible public card titles (never private
+prefixes, section bodies or hidden commands) to drop ordinary automatic
+selections when a clause is:
+
+* a direct request for a private or confidential record (policy questions about
+  protecting records stay active; mixed queries keep active public clauses);
+* a metalinguistic operation on a literal title or quoted string (for example
+  counting letters, while legitimate content requests with quotes stay active);
+* an explicit scope exclusion, while preserving double-negation retention,
+  inclusive markers (`not only` / `pas seulement`) and existential problem
+  statements; explicit revision markers (`actually` / `finalement`) let the
+  last override win.
+
+Commands, `required_for` and scoped obligations, parent `CONTEXT.md` rules,
+confidentiality filters, semantic (E5) routing, explicit `--private` access,
+intent matches and fallback choices are preserved. A rejection never triggers a
+new fallback, never re-injects the rejected section through card bundling,
+`fallback`, or `root_on_miss`, and never lists it in `hint_on_miss` (including
+weak-intent suggestions).
+
+`atlas3 = true` cannot be combined with `[fallback] kind = "logistic"` and
+`mode = "select"` (rejected explicitly at validation and runtime). Default
+`mode = "fallback"` remains compatible.
+
+**Limits:** deterministic FR/EN heuristics only; lexical mode only (ignored
+with E5); card-level titles only, so generic single-word titles can match
+broadly and individual section headings are not excluded separately. It does
+not replace semantic understanding or private prefix isolation.
+
 ### Requests that name no card (opt-in)
 
 Some requests describe a symptom ("the deck is slippery this morning") without

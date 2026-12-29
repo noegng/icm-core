@@ -8,7 +8,7 @@ engine rebuilds the parents, enforces the budget and marks the choice
 ``"via": "fallback"``. Any error, timeout or answer outside the list means "no
 choice" (silent fallback to the uncertain result).
 
-Two stages are provided:
+Three stages are provided:
 
 * ``command``: an external classifier (for instance a small LLM wrapper chosen
   by the user). stdin: ``{"query", "candidates": [{id, title, heading,
@@ -18,6 +18,12 @@ Two stages are provided:
   in ``model_dir``), same ``onnxruntime`` stack as the E5 backend, deterministic.
   It picks the best candidate only above ``min_score`` and ahead of the second by
   ``margin``.
+* ``logistic``: an optional pure-stdlib L2 logistic pair scorer (``learned.py``)
+  loaded from a validated JSON file (``model``). Uses ``model.json``'s
+  ``prob_threshold`` and ``margin_ratio`` unless ``min_score`` / ``margin`` are
+  explicitly set in ``icm.toml``. Supports ``mode = "fallback"`` (default,
+  uncertain clauses only) and ``mode = "select"`` (explicit opt-in, full pool
+  of eligible public candidates).
 """
 
 import json
@@ -105,13 +111,26 @@ class CrossEncoderStage:
         return None, "none"
 
 
-def build(config, library):
+def build(config, library, *, explicit=()):
     """Return a stage or None. Configuration errors surface; runtime errors never do."""
     kind = config.get("kind", "none")
     if kind == "none":
         return None
     if kind == "command":
         return CommandStage(config["command"], config["timeout"])
+    if kind == "logistic":
+        from .learned import LogisticStage
+
+        raw_model = Path(config["model"]).expanduser()
+        prob_threshold = config["min_score"] if "min_score" in explicit else None
+        margin_ratio = config["margin"] if "margin" in explicit else None
+        return LogisticStage(
+            raw_model,
+            mode=config.get("mode", "fallback"),
+            prob_threshold=prob_threshold,
+            margin_ratio=margin_ratio,
+            base=library,
+        )
     folder = Path(config["model_dir"]).expanduser()
     if not folder.is_absolute():
         folder = Path(library) / folder
