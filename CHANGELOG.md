@@ -2,6 +2,13 @@
 
 ## 0.2.0 (2026-12-29)
 
+* Default lexical routing now recognises direct refusals of quoted public
+  card titles in English and French without configured domains. A separate
+  request can still select the same card. The default profile setting remains
+  `local`. Check `route --explain` for unexpected selections or omissions.
+  A qualifier such as “from memory” can be mistaken for a refusal of the
+  entire guide. See [negation limits](docs/profile.md#ruling-a-domain-out-negation).
+
 * Opt-in Atlas 3 v3 lexical precision filter (`atlas3 = true` at the top level
   of `icm.toml`, default `false`). In lexical mode only, it drops ordinary
   automatic selections for direct private requests, metalinguistic title
@@ -54,7 +61,7 @@
   with the same filter give as many right answers.
 * Opt-in `negation = "extended"`: more refusals read, fewer descriptions taken for
   one. Opt-in `[intents] menu`: close phrasings listed, never loaded. Both measured on new
-  cases (`benchmark/causes/`), failures included. Defaults are unchanged.
+  cases (`benchmark/causes/`), failures included. Both options remain off by default.
 * Addendum to both benchmarks (`benchmark/addendum/`), after review: corrected scoring and new
   cases. The lifecycle filter still gains (Core 53 to 96 of 108); a tuned BM25 with the same
   filter does as well as Core (96); retries help a small model but not through search; menu
