@@ -600,15 +600,33 @@ class Router:
         domains = prof.negation_domains
         negatable = prof.negated_prefixes
         strip = negation.strip if prof.negation == "extended" else strip_negations
-        cleaned_parts, any_neg = [], set()
-        for raw_part in filter(str.strip, SPLIT.split(query)):
-            cleaned, negated = strip(raw_part.strip(), domains)
+        titles = {}
+        if not self.semantic and negation.has_quotes(query):
+            for path, (title,) in self._public_aliases(exclude).items():
+                titles.setdefault(" ".join(fold(title).split()), set()).add(path + "#")
+        if not self.semantic and (titles or domains):
+            parts = negation.lexical_parts(query, titles, prof.negation_targets)
+        else:
+            parts = ((raw.strip(), None) for raw in SPLIT.split(query) if raw.strip())
+        cleaned_parts, any_neg, unscoped = [], set(), set()
+        for raw, scoped in parts:
+            cleaned, negated = scoped if scoped is not None else (raw, set())
+            # The positive remainder of a contrast can contain a separate
+            # profile exclusion. A protected reference has no removal to parse.
+            if scoped is None or (negated and cleaned):
+                cleaned, ordinary = strip(cleaned, domains)
+                unscoped.update(ordinary)
+                negated = negated | ordinary
             any_neg |= negated
-            if cleaned.strip():
-                cleaned_parts.append((cleaned.strip(), negated))
+            if cleaned.strip() or scoped:
+                cleaned_parts.append((raw, cleaned.strip(), negated))
         # Domain obligations come before ranking and the card budget. A local
         # negation must not disable a domain that is really active, nor a command.
-        positive_full = phrase(" ".join(p for p, _ in cleaned_parts))
+        positive_full = phrase(" ".join(p for _, p, _ in cleaned_parts))
+        # A later match can stand on its own evidence. A weak suggestion or
+        # fallback must not reintroduce a declined title on an unrelated miss.
+        declined = tuple(prefix for name, keys in titles.items() for prefix in keys & any_neg
+                         if phrase(name) not in positive_full)
         active = {prefix: self._scope_active(prefix, positive_full, exclude) for prefix in negatable}
         global_excluded = {
             prefix for prefix in negatable
@@ -630,16 +648,27 @@ class Router:
         select_mode = self._is_select_mode()
         private_blocked = False
         excluded_candidates, positive_candidates = set(), set()
-        if query.strip() and not command and not cleaned_parts:
+        if query.strip() and not command and not any(p for _, p, _ in cleaned_parts):
             uncertain.append(query.strip())
-        for part, part_neg in cleaned_parts:
-            part_excluded = tuple(sorted(set(part_neg) | global_excluded))
+        for raw, part, part_neg in cleaned_parts:
+            if not part:
+                if explain is not None:
+                    visible = sorted(p for p in part_neg if not p.startswith(exclude))
+                    explain.append({"clause": raw, "negated": visible, "how": "none", "candidates": []})
+                continue
             normalized_part = phrase(part)
-            all_pinned = [
-                key for key, phrases in self.required.items()
-                if any(t in normalized_part for t in phrases)
-                and not (part_excluded and key.startswith(part_excluded))
-            ]
+            required = [key for key, phrases in self.required.items() if any(t in normalized_part for t in phrases)]
+            # A directive can coexist with a separate request about the same
+            # subject. A profile-wide exclusion ("incident rules excluded") still wins.
+            blocked = part_neg | global_excluded
+            requested = {p for p, pattern in prof.negation_targets
+                         if p in blocked and p not in unscoped
+                         and ((p not in part_neg and pattern.search(normalized_part))
+                              or any(k.startswith(p) and not k.startswith(exclude) for k in required))}
+            part_excluded = tuple(sorted(blocked - requested))
+            if explain is not None:
+                visible = [p for p in part_excluded if not p.startswith(exclude)]
+            all_pinned = [key for key in required if not key.startswith(part_excluded)]
             pinned = [{"id": key, "required": True} for key in all_pinned if not key.startswith(exclude)]
             if len(pinned) < len(all_pinned):
                 private_blocked = True
@@ -664,14 +693,14 @@ class Router:
             if pinned:
                 (excluded_candidates if part_excluded else positive_candidates).update(i["id"] for i in pinned)
                 if explain is not None:
-                    explain.append({"clause": part, "negated": list(part_excluded), "how": "required",
+                    explain.append({"clause": part, "negated": visible, "how": "required",
                                     "candidates": [{"id": i["id"], "verdict": "selected"} for i in pinned]})
                 groups.append(pinned + self._pinned_lessons((part, query), pinned))
                 continue
             terms = words(part)
             if not self.docs or not terms:
                 if explain is not None:
-                    explain.append({"clause": part, "negated": list(part_excluded), "how": "none", "candidates": []})
+                    explain.append({"clause": part, "negated": visible, "how": "none", "candidates": []})
                 uncertain.append(part)
                 continue
             bm = self._bm25(terms)
@@ -716,7 +745,12 @@ class Router:
                 if part_blocked:
                     selected = []
                 else:
-                    eligible = self._logistic_eligible(public_ranked, normalized_part, part_excluded, exclude)
+                    # In select mode the model sees the whole public corpus.
+                    # A declined title needs independent lexical evidence here too.
+                    selector_excluded = part_excluded + tuple(
+                        prefix for prefix in declined if not any(r["id"].startswith(prefix) for r in selected)
+                    )
+                    eligible = self._logistic_eligible(public_ranked, normalized_part, selector_excluded, exclude)
                     eligible_by_id = {r["id"]: r for r in eligible}
                     payload = [{**self.docs[r["id"]], "id": r["id"]} for r in eligible]
                     if explain is not None:
@@ -739,7 +773,7 @@ class Router:
                         for item in raw_selected
                         if item["id"] in eligible_by_id
                         and not (exclude and item["id"].startswith(exclude))
-                        and not (part_excluded and item["id"].startswith(part_excluded))
+                        and not item["id"].startswith(selector_excluded)
                     ]
                     trace_status = "error" if (raw_selected and not selected) else status
                     entry = {"clause": part, "status": trace_status, "choice": selected[0]["id"] if selected else None}
@@ -751,11 +785,11 @@ class Router:
             if explain is not None:
                 if select_mode and log_scores is not None:
                     explain.append(self._explain_logistic(
-                        part, part_excluded, public_ranked, why, selected, log_scores,
+                        part, visible, public_ranked, why, selected, log_scores,
                         getattr(self.fallback, "prob_threshold", 0.0),
                     ))
                 else:
-                    explain.append(self._explain(part, part_excluded, public_ranked, why, selected))
+                    explain.append(self._explain(part, visible, public_ranked, why, selected))
             if select_mode:
                 if not selected:
                     uncertain.append(part)
@@ -781,6 +815,10 @@ class Router:
                 positive_candidates.update(r["id"] for r in selected)
             groups.append(selected)
             if misses and misses[-1]["selected"] is selected:
+                if declined:
+                    miss = misses[-1]
+                    miss["candidates"] = [r for r in miss["candidates"] if not r["id"].startswith(declined)]
+                    miss["intents"] = {k: v for k, v in miss["intents"].items() if not k.startswith(declined)}
                 misses[-1]["group"] = len(groups) - 1
                 misses[-1]["explain"] = explain[-1] if explain is not None else {"candidates": []}
         atlas_rejected = set()

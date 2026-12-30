@@ -1,4 +1,4 @@
-"""Extended FR/EN refusals of a domain (opt-in: ``negation = "extended"`` in the profile).
+"""Scoped lexical directives and extended FR/EN domain refusals.
 
 The default forms (``profile.negation_pattern``) only see a negation glued to the domain word:
 "not an incident", "hors incident". People also write "ignore the incident rules", "incidents
@@ -21,7 +21,7 @@ read forms, not meaning: "a refund without invoice" is still taken for a refusal
 
 import re
 
-from .text import fold
+from .text import SPLIT, fold
 
 _WINDOW = 200  # characters read on each side of a mention: a refusal stands next to its object
 _DET = (r"the|a|an|any|this|that|these|those|all|my|our|your|of|for|in|about|with|to|on|from|by"
@@ -105,6 +105,250 @@ _COORD = re.compile(rf"^\s*(?:(?:{_RULE})\s+)*(?:or|nor|ou|ni)\s+{_FILL}$")
 def targets(terms):
     """The words of a domain, on folded text."""
     return re.compile(r"\b(?:" + "|".join(terms) + r")\b")
+
+
+# Direct instructions have a narrower grammar than the optional domain cues.
+# Match the verb and its object separately: a report about a refusal, or a
+# request not to forget a guide, must never count as a directive to omit it.
+_READ = (r"open|read|load|use|apply|consult|include|cite|quote|mention|show|cover|explain|describe"
+         r"|list|outline|detail|summari[sz]e|follow|refer to|rely on|go through|walk through")
+_ER = r"(?:consult|charg|utilis|appliqu|cit|mentionn|montr|expliqu|list|detaill|resum|present)"
+_IMPERATIVE = rf"{_ER}(?:e|ez)|ouvr(?:e|ez)|lis|lisez|inclu(?:s|ez)|decri(?:s|vez)"
+_INFINITIVE = rf"{_ER}er|ouvrir|lire|inclure|decrire"
+_FR_LEAD = rf"(?:(?:{_POLITE}) )*{_WHO_FR}"
+_FR_NEGATED = rf"(?:ne|n) (?:me |m |nous )?(?:{_IMPERATIVE}) (?:pas|jamais|plus)"
+_WITHOUT = rf"without(?: using| opening| consulting| mentioning)?|sans(?: (?:{_INFINITIVE}))?"
+_DIRECT = re.compile(
+    rf"^(?:please |merci de |svp |s il vous plait |s il te plait )?(?:"
+    rf"(?:do not|don t|never|no need to) (?:{_READ})"
+    rf"|{_FR_LEAD}{_FR_NEGATED}"
+    rf"|ne (?:tiens|tenez) pas compte|ne pas tenir compte"
+    rf"|(?:ne pas|inutile de?|pas besoin de?|evite de?|evitez de?) (?:{_INFINITIVE})"
+    rf"|{_DROP}|(?P<action>{_DROP_RULE}|remove)|leave out|no need for"
+    rf"|(?:laisse|laissez|mets|mettez) de cote|(?P<leave>leave|keep|laisse|laissez|mets|mettez)"
+    rf"|(?P<bare>not|pas|hors|{_WITHOUT}))\b")
+_INLINE = re.compile(rf"\b(?:instead of|rather than|au lieu de|plut[oô]t que|{_WITHOUT})\b", re.I)
+_OBJECT = rf"{_RULE}|guides?|steps?|etapes?|instructions?|procedures?|manual|manuel"
+_LINK = re.compile(rf"(?:{_DET}|{_OBJECT})")
+_OBJECT_WORD = re.compile(rf"\b(?:{_OBJECT})\b")
+_QUOTE = re.compile(r'''"[^"\n]+"|“[^”\n]+”|«[^»\n]+»|‘[^’\n]+’|(?<!\w)'[^'\n]+'(?!\w)''')
+_BOUNDARY = re.compile(rf"(?P<quote>{_QUOTE.pattern})|{SPLIT.pattern}", re.I)
+_JOIN = re.compile(r"\s*(?:and|or|nor|et|ou|ni|,)\s*", re.I)
+_CONDITION = re.compile(r"\b(?:if|unless|except|provided|depending|si|sauf|a condition|a moins|en cas)\b")
+# In French the local "pas + domain" pattern can also match inside a
+# double negative or a report. Restrict this exception to the affected verbs.
+_RETAIN = re.compile(
+    rf"\b(?:ne|n) (?:oubli|ignor|neglig|ecart|exclu|omett|evit|retir|supprim)\w* (?:pas|jamais)\b"
+    rf"|\b(?P<use>{_FR_NEGATED})\b")
+_END = re.compile(r"[.!?]")
+# After a subject or modal, "tu les utilises" and "tu peux les traduire"
+# have a pronoun. Elsewhere require a known infinitive. "La procédure"
+# and "le fichier" have infinitive endings, "la liste" looks like a verb.
+_CLITIC = r"(?:le|la|les|l|en)"
+_CLITIC_LEAD = r"je|tu|il|elle|on|nous|vous|ils|elles|peux|peut|pouvez|pouvons|dois|doit|devez"
+_CLITIC_INFINITIVE = (rf"{_INFINITIVE}|verifier|comparer|analyser|examiner|tirer|inspirer|referer|parler|suivre"
+                      r"|extraire|retenir|servir|faire|tenir|relire|reprendre|parcourir|adapter|traduire")
+_REFERENCE = re.compile(
+    r"\b(?:it|them|its|their|celui|celle|ceux|celles|cela|ca|son|sa|ses|leur|leurs|y)\b"
+    r"|\b(?P<demonstrative>those|these|this|that|ce|cette|ces)\b"
+    rf"|\b(?P<clitic>(?:{_CLITIC_LEAD}) {_CLITIC}(?= )|{_CLITIC} (?:{_CLITIC_INFINITIVE})\b)"
+    r"|\b\w+-(?:le|la|les|(?:m |t |nous |vous )?(?:en|y))\b")
+_ADJUNCT = re.compile(r"\b(?:for|with|in|into|during|instead of|rather than|pour|avec|dans|pendant|au lieu de)\b")
+_DEFINITE = re.compile(rf"\b(?:the|le|la|les|l) (?P<object>{_OBJECT})\b")
+_CONNECTOR = re.compile(r"(?:instead|rather|otherwise|alors|plutot|a la place|en revanche)")
+
+
+def _refers_back(raw, following):
+    """Distinguish a reference from a pronoun incidental to a different object."""
+    # Quotes occupy a noun slot. Keep French clitic hyphens until matched.
+    text = re.sub(r"[^\w-]+", " ", fold(_QUOTE.sub(" _ ", following))).strip()
+    cue = _DIRECT.match(text)
+    if cue and (not cue["leave"] or re.search(rf"\b(?:{_AWAY})\b", text)):
+        return False
+    if re.search(r"\b(?:ne|n) \w+ \w+ (?:pas|jamais)\b", text):
+        return False
+    # In "use X for it", X is the object. In "summarise it in X", the
+    # pronoun is the object. A quoted name closes the same slot as X.
+    head = _ADJUNCT.split(text, 1)[0].strip()
+    head = re.sub(r"\s+(?:instead|now|again|plutot|maintenant|\w+ly|\w+ment)$", "", head)
+    named = head.find("_")
+    for ref in _REFERENCE.finditer(head):
+        if 0 <= named < ref.start() or head.startswith((" de _", " du _", " des _", " of _"), ref.end()):
+            return False
+        if ref["clitic"] and head.startswith(" _", ref.end()):
+            return False
+        if not ref["demonstrative"]:
+            return True
+        # "this guide" points back, "this guide X" names a new object.
+        if ref.end() == len(head) or _OBJECT_WORD.fullmatch(head, ref.end() + 1):
+            return True
+    # A definite noun can repeat the object without a pronoun.
+    repeated = _DEFINITE.search(head)
+    return bool(repeated and repeated.end() == len(head) and "_" not in head
+                and repeated["object"] in _OBJECT_WORD.findall(_norm(_QUOTE.sub(" ", raw))))
+
+
+def _clauses(query):
+    """Keep punctuation and neighbours available until scope is known."""
+    start = 0
+    for mark in _BOUNDARY.finditer(query):
+        if mark["quote"]:
+            continue
+        part = query[start:mark.start()].strip()
+        if part:
+            yield part, mark.group()
+        start = mark.end()
+    if query[start:].strip():
+        yield query[start:].strip(), ""
+
+
+def _norm(text):
+    return re.sub(r"\W+", " ", fold(text)).strip()
+
+
+def _domain_objects(text, domains, *, action=False):
+    """Match only domains directly attached to the verb through linking words."""
+    for prefix, pattern in domains:
+        target = pattern.search(text)
+        if not target:
+            continue
+        before, tail = text[:target.start()], text[target.end():].strip()
+        if not all(_LINK.fullmatch(word) for word in before.split()):
+            continue
+        if action:
+            # "Avoid the incident guide" vs "avoid incidents in the guide".
+            # A noun in a later prepositional phrase cannot qualify the object.
+            noun = _OBJECT_WORD.match(tail)
+            if noun:
+                tail = tail[noun.end():].strip()
+            elif not _OBJECT_WORD.search(before):
+                continue
+        yield prefix, tail
+
+
+def _retained_domain(raw, domains):
+    norm = _norm(raw)
+    cue = _RETAIN.search(norm)
+    if cue and cue["use"] and re.fullmatch(_FR_LEAD, norm[:cue.start()]):
+        return False
+    return cue and any(_domain_objects(norm[cue.end():].strip(), domains))
+
+
+def _instruction(part, titles, domains):
+    """Identify a verb and its object before interpreting qualifiers or punctuation."""
+    quotes = list(_QUOTE.finditer(part))
+    # A preceding positive request can share the clause with a contrast.
+    left = _norm(part[:quotes[0].start()] if quotes else part)
+    cue = _DIRECT.match(left)
+    keep = []
+    if cue:
+        # Bare domain negations belong to the profile, including their
+        # global scope. "Avoid incidents" may be the task itself.
+        if not quotes and cue["bare"] in ("not", "pas", "hors", "without", "sans"):
+            return None
+        left = left[cue.end():].strip()
+    else:
+        # Match on the original text so even decomposed accents retain their offsets.
+        contrast = _INLINE.search(part)
+        if not contrast or not contrast.start() or (not quotes and contrast[0].lower() in ("without", "sans")):
+            return None
+        keep.append(part[:contrast.start()].strip())
+        part = part[contrast.end():].strip()
+        quotes = list(_QUOTE.finditer(part))
+        left = _norm(part[:quotes[0].start()] if quotes else part)
+    refused = set()
+    if quotes:
+        if not all(_LINK.fullmatch(word) for word in left.split()):
+            return None
+        end = None
+        for quote in quotes:
+            if end is not None and not _JOIN.fullmatch(part[end:quote.start()]):
+                return None
+            name = " ".join(fold(quote.group()[1:-1]).split())
+            keys = titles.get(name) or {p for p, pat in domains if pat.fullmatch(_norm(name))}
+            if not keys:
+                keep.append(quote.group())
+            refused.update(keys)
+            end = quote.end()
+        tail = part[end:].strip(" .!")
+    else:
+        for prefix, tail in _domain_objects(left, domains, action=bool(cue and cue["action"])):
+            refused.add(prefix)
+    if not refused:
+        return None
+    if cue and cue["leave"]:
+        away = re.match(rf"(?:{_AWAY})\b", fold(tail))
+        if not away:
+            return None
+        tail = tail[away.end():].strip()
+    return keep, refused, tail
+
+
+def has_quotes(query):
+    return _QUOTE.search(query) is not None
+
+
+def _guarded(raw, sep, previous, following):
+    """Only a recognised instruction may inherit uncertainty from its neighbours."""
+    outside = _QUOTE.sub(" ", raw)
+    if "?" in outside + sep or _CONDITION.search(_norm(outside)):
+        return True
+    if previous and not _END.search(previous[1]) and _CONDITION.search(_norm(_QUOTE.sub(" ", previous[0]))):
+        return True
+    if not following:
+        return False
+    next_raw, next_sep = following
+    if _refers_back(raw, next_raw):
+        return True
+    if not _END.search(sep):
+        continuation = _QUOTE.sub(" ", next_raw)
+        if _CONDITION.match(_norm(continuation)):
+            return True
+        # A question can end in a short confirmation after a comma.
+        if sep == "," and "?" in continuation + next_sep and not has_quotes(next_raw):
+            return len(_norm(continuation).split()) == 1
+    return False
+
+
+def _resolve(instruction, raw, sep, previous, following):
+    """Protect uncertain references before interpreting an optional trailing phrase."""
+    if _guarded(raw, sep, previous, following):
+        return raw, set()
+    keep, refused, tail = instruction
+    if re.fullmatch(rf"(?:{_RULE}|guides?|today|here|now|this time|cette fois|ici|maintenant|please|svp)?", _norm(tail)):
+        tail = ""
+    elif not re.match(r"(?:for|from|in|of|during|de|du|des|pour|dans|lors|pendant)\b", _norm(tail)):
+        return None
+    return " ".join([*keep, tail]).strip(), refused
+
+
+def lexical_parts(query, titles, domains):
+    """Only override the profile's splitter and parser for scoped instructions."""
+    parts = list(_clauses(query))
+    i = 0
+    while i < len(parts):
+        raw, sep = parts[i]
+        previous = parts[i - 1] if i else None
+        if has_quotes(raw) and (_DIRECT.match(_norm(raw)) or _INLINE.search(_QUOTE.sub(" ", raw))):
+            while i + 1 < len(parts) and _JOIN.fullmatch(sep) and _QUOTE.match(parts[i + 1][0]):
+                i += 1
+                raw += sep + parts[i][0]
+                sep = parts[i][1]
+        instruction = _instruction(raw, titles, domains)
+        scoped = None
+        if instruction:
+            j = i + 1
+            if j + 1 < len(parts) and parts[j][1] == "," and _CONNECTOR.fullmatch(_norm(parts[j][0])):
+                j += 1
+            following = parts[j] if j < len(parts) else None
+            scoped = _resolve(instruction, raw, sep, previous, following)
+        elif domains and _retained_domain(raw, domains):
+            scoped = raw, set()
+        if scoped is not None:
+            yield raw, scoped
+        else:
+            yield from ((part.strip(), None) for part in SPLIT.split(raw) if part.strip())
+        i += 1
 
 
 def _refusal(norm, start, end):

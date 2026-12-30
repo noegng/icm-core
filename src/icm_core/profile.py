@@ -255,11 +255,13 @@ class Profile:
         self.negation = merged["negation"]
         if self.negation not in NEGATIONS:
             raise ProfileError(f"{source}: negation must be one of {list(NEGATIONS)}")
-        compile_terms = negation.targets if self.negation == "extended" else negation_pattern
-        self.negation_domains = [
-            (d["prefix"], compile_terms(_strings(d["terms"], "negation_domains.terms")))
-            for d in merged["negation_domains"]
-        ]
+        self.negation_domains, self.negation_targets = [], []
+        for domain in merged["negation_domains"]:
+            terms = _strings(domain["terms"], "negation_domains.terms")
+            target = negation.targets(terms)
+            self.negation_targets.append((domain["prefix"], target))
+            pattern = target if self.negation == "extended" else negation_pattern(terms)
+            self.negation_domains.append((domain["prefix"], pattern))
         self.ambiguous = [(a["prefix"], re.compile(a["pattern"])) for a in merged["ambiguous"]]
         self.command_namespaces = [(c["prefix"], c["restrict_to"]) for c in merged["command_namespaces"]]
         self.scoped_pins = [

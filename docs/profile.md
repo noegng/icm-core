@@ -161,6 +161,40 @@ like a word in that card's `weak` list. Words a card lists in `tags`,
 
 ## Ruling a domain out (`negation`)
 
+Lexical routing recognises direct instructions such as “Do not open
+‘Cloud Atlas’” and “Ne pas détailler les étapes de « Marées côtières »”.
+A quoted name must match a public card title in full, ignoring case,
+accents and extra spaces. This works without front matter or a profile.
+The instruction covers all sections of that title and can name several
+quoted titles together, including after “instead of” or “plutôt que”.
+A distinct request can still select the same card.
+For example, “Skip ‘Cloud Atlas’, then summarise ‘Cloud Atlas’” keeps it.
+An unrelated miss cannot bring the declined title back through a hint
+or a fallback. `--explain` lists the excluded section prefixes even for a
+standalone refusal.
+
+Both profile modes recognise direct instructions about a configured domain,
+such as “Do not list the steps for incidents”. A separate request can still
+ask for the incident timeline. Commands and independent required rules
+still apply. Ordinary domain exclusions like “not an incident” keep the
+scope and parsing of the selected profile, even inside a question.
+For verbs such as “remove” and “avoid”, the object matters. “Remove the
+incident guide” declines the guide. “Remove the incident from the queue”
+and “Avoid incidents in the guide” still ask about incidents.
+
+For a recognised instruction, the router checks punctuation, conditions
+and the object of the neighbouring clause. It keeps a possible reference
+in “Do not open ‘Cloud Atlas’?”, “Skip incidents, unless requested” and
+“Ne liste pas les étapes de « Marées côtières », applique-les”. In
+“Skip ‘Cloud Atlas’. Summarise it in ‘Field Notes’”, “it” refers back to
+the atlas. In “Skip ‘Cloud Atlas’. Use ‘Field Notes’ for it”, the second
+request names a different object, so the atlas stays excluded.
+
+These are French and English patterns with limited vocabulary. Unquoted
+titles alone, paraphrases, nested quotations, distant pronouns and complex
+conditions can be missed. Identically named cards cannot be distinguished
+by title. This handling does not change semantic routing or raw search.
+
 `[[negation_domains]]` names the words of a folder. A clause that refuses one of
 them leaves the folder out.
 
