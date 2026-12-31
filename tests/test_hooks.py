@@ -154,5 +154,66 @@ class Hooks(LibraryCase):
         self.assertNotIn("Run the rollback command", out["context"])
 
 
+class HookLimits(LibraryCase):
+    index = False
+
+    def test_middle_omission_never_routes_an_excerpt(self):
+        from unittest.mock import patch
+        from icm_core import hooks
+
+        session = self.session()
+        prompt = "Deploy to production".ljust(1360) + "OMITTED_RULE" + " " * 750 + "END"
+        notice = "Request too long for this hook. Use icm-core route --json with the full request before acting."
+        submit = {"hook_event_name": "UserPromptSubmit", "prompt": prompt}
+        expected = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": notice}}
+        hermes = {"hook_event_name": "pre_llm_call", "extra": {"user_message": prompt}}
+        anti = {"hookEventName": "PreInvocation", "invocationNum": 0, "lastUserInput": prompt}
+        for client, event, output in (
+            ("claude-code", submit, expected),
+            ("codex", submit, expected),
+            ("hermes", hermes, {"context": notice}),
+            ("antigravity", anti, {"injectSteps": [{"systemMessage": {"systemMessage": notice}}]}),
+        ):
+            with self.subTest(client=client), patch.object(
+                    session, "route", return_value={"contexte": "", "hors_budget": []}) as route:
+                result = hooks.ADAPTERS[client](event, session)
+                route.assert_not_called()
+                self.assertEqual(result, output)
+
+    def test_limit_counts_code_points_before_folder_hints(self):
+        from unittest.mock import patch
+        from icm_core import hooks
+
+        session = self.session()
+        session.profile.cwd_hints = [{"path": ".", "skip_prefix": "", "unless": None, "append": " HINT"}]
+        for ending in ("", "é", "e\u0301"):
+            prompt = "🌿" * 1999 + ending
+            event = {"hook_event_name": "UserPromptSubmit", "prompt": "  ICM " + prompt + "  ",
+                     "cwd": str(self.lib)}
+            with self.subTest(length=len(prompt)), patch.object(
+                    session, "route", return_value={"contexte": "", "hors_budget": []}) as route:
+                result = hooks.user_prompt_submit(event, session)
+                if len(prompt) <= 2000:
+                    route.assert_called_once_with(prompt + " HINT", withheld=False)
+                    self.assertIsNone(result)
+                else:
+                    route.assert_not_called()
+                    self.assertIn("icm-core route --json", result["hookSpecificOutput"]["additionalContext"])
+
+    def test_event_byte_limit_precedes_long_prompt_notice(self):
+        from icm_core import hooks
+
+        event = {"hook_event_name": "pre_llm_call", "extra": {"user_message": "🌿" * 2001}}
+        raw = json.dumps(event, ensure_ascii=False).encode("utf-8")
+        for size in (1_048_575, 1_048_576, 1_048_577):
+            with self.subTest(size=size):
+                out = io.StringIO()
+                hooks.main("hermes", str(self.lib), stdin=io.BytesIO(raw.ljust(size)), stdout=out)
+                if size > 1_048_576:
+                    self.assertEqual(out.getvalue(), "")
+                else:
+                    self.assertIn("icm-core route --json", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

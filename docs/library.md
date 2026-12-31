@@ -244,8 +244,7 @@ Do not retry with private access automatically. If the field is absent,
 still check budget warnings, uncertainty and errors. Hook clients should
 also treat the generic hook notice as a stop signal.
 
-MCP accepts queries up to 2,000 characters. Hooks sample longer prompts
-(the first 1,350 and last 649 characters), ignore events over 1 MiB and
-can stay silent on errors or skipped prompts. A rule in omitted text can
-be missed. For a completeness check, route the full request through the
-CLI before acting. Do not treat hook silence or search results as clearance.
+MCP accepts queries up to 2,000 characters. For a longer eligible prompt,
+the hook skips routing and sends only a notice to use the CLI on the full
+request. Check the [hook limits](clients.md#what-the-hook-sends). Never
+treat hook silence or search results as clearance.

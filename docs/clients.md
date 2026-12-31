@@ -81,8 +81,8 @@ automatically. The optional hook follows the shell hook contract verified agains
 * stdin JSON must set `hook_event_name` to `"pre_llm_call"` and provide a string
   `extra.user_message` (optional `cwd` is used for `cwd_hints`).
   `conversation_history` and all other fields are ignored.
-* stdout is `{"context": "..."}` when rules are selected, or empty on misses,
-  acknowledgements, skip prefixes, oversized input, private-only queries, or errors.
+* stdout is `{"context": "..."}` for context or a notice, or empty when
+  there is no injection. The [hook limits](#what-the-hook-sends) apply.
 
 If you enable the optional hook, reuse the injected context instead of calling
 `icm_route` for the same request (avoid double injection). Private prefixes remain
@@ -95,9 +95,29 @@ or full YAML, do not detect `hooks.pre_llm_call`, and never print file contents.
 
 ## What the hook sends
 
-Only the selected sections and their parent rules, after the marker line. They join
-the request the client sends to its model provider. Private prefixes are excluded
-before ranking. The hook never reads transcripts and never writes.
+All four adapters add selected public guidance after the marker line. Check
+any budget or uncertainty warnings. If a required rule is inaccessible,
+only a generic stop notice is sent. The hook never reads transcripts or
+writes files. Its output can reach the client's model provider.
+
+For eligible prompts over 2,000 Unicode code points, the hook sends only the following notice.
+
+> Request too long for this hook. Use icm-core route --json with the full request before acting.
+
+The hook counts after trimming surrounding whitespace and removing the
+force prefix, before adding any folder hints. It routes no excerpt, even
+for a purely public prompt. Use the same library and pass the entire
+request as one argument to `icm-core route --json` if it fits the system
+argument limit. Check `blocked`, errors and budget warnings before acting.
+Do not retry with private access automatically. The hook cannot force the
+client to stop.
+
+The JSON event limit is separate and includes every input byte. Events
+over 1,048,576 bytes get no injection. Invalid events, skipped prefixes,
+acknowledgements, empty or already marked prompts and later Antigravity
+invocations also get none. A miss without context or a budget warning,
+or an error, can leave the hook silent. Antigravity returns `{}` for no
+injection. The other adapters write nothing.
 
 ## Checks
 

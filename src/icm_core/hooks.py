@@ -18,10 +18,12 @@ from .app import Session
 EVENT = "UserPromptSubmit"
 MAX_INPUT = 1_048_576
 MAX_QUERY = 2000
+_TOO_LONG = object()
+LONG_NOTICE = "Request too long for this hook. Use icm-core route --json with the full request before acting."
 
 
 def request(event, session):
-    """Return the query to route for a UserPromptSubmit event, or None."""
+    """Return the query, _TOO_LONG for an eligible oversized prompt, or None to skip."""
     if not isinstance(event, dict) or event.get("hook_event_name") != EVENT:
         return None
     text = event.get("prompt")
@@ -36,9 +38,9 @@ def request(event, session):
         return None
     if not text or session.profile.hook_ack.fullmatch(text) or hook["marker"] in text:
         return None
-    # Bound the work on large pastes. No history is opened.
+    # An omitted clause could change the rules required for the entire request.
     if len(text) > MAX_QUERY:
-        text = text[:1350] + "\n" + text[-649:]
+        return _TOO_LONG
     cwd = event.get("cwd")
     if isinstance(cwd, str):
         for hint in session.profile.cwd_hints:
@@ -52,13 +54,19 @@ def request(event, session):
     return text
 
 
+def _injection(text):
+    return {"hookSpecificOutput": {"hookEventName": EVENT, "additionalContext": text}}
+
+
 def prepare(query, session):
     """Build the additional context for ``query`` (private prefixes excluded)."""
+    if query is _TOO_LONG:
+        return _injection(LONG_NOTICE)
     if not query:
         return None
     result = session.route(query, withheld=False)  # the hook injects current guidance only
     if result.get("blocked"):
-        return {"hookSpecificOutput": {"hookEventName": EVENT, "additionalContext": result["incertain"][0]}}
+        return _injection(result["incertain"][0])
     body = result["contexte"]
     if not body and not result["hors_budget"]:
         return None
@@ -70,7 +78,7 @@ def prepare(query, session):
         lines.append(hook["over_budget"] + ", ".join(result["hors_budget"][:6]))
     if body:
         lines.append(body)
-    return {"hookSpecificOutput": {"hookEventName": EVENT, "additionalContext": "\n".join(lines)}}
+    return _injection("\n".join(lines))
 
 
 def user_prompt_submit(event, session):
