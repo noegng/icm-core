@@ -202,6 +202,19 @@ class Integrate(LibraryCase):
                                 input=json.dumps(event), capture_output=True, text=True, check=True)
         self.assertIn("### operations/deploy.md", json.loads(result.stdout)["context"])
 
+    def test_hermes_yaml_escapes_yaml_control_characters_in_paths(self):
+        import shlex
+
+        state = self.tmp / "a\x7fb\x85c\x9fd"
+        args = ("--library", str(self.lib), "--state", str(state), "integrate", "hermes", "--yaml")
+        mcp = self.run_cli(*args, "mcp").stdout
+        hook = self.run_cli(*args, "hook").stdout
+        self.assertNotRegex(mcp + hook, r"[\x7f-\x9f]")
+        argv = json.loads(mcp.split("    args: ", 1)[1])
+        command = json.loads(hook.split("    - command: ", 1)[1].splitlines()[0])
+        self.assertEqual(argv[-1], str(state.resolve()))
+        self.assertEqual(shlex.split(command)[-1], str(state.resolve()))
+
     def test_hermes_yaml_rejects_ambiguous_requests_before_printing(self):
         opts = ("--library", str(self.lib), "integrate")
         for client, flags in [("codex", []), ("hermes", ["--write", "--home", str(self.home)])]:

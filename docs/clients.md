@@ -57,8 +57,9 @@ icm-core --library my-library integrate hermes --yaml hook
 
 Review the output before merging it into your profile. The MCP fragment
 registers only the server. The hook fragment is optional and still requires
-your approval in Hermes. If `hooks.pre_llm_call` already exists, append only
-the new list item. Never redirect a fragment over an existing configuration.
+your approval in Hermes. If your profile already has a `hooks:` block, add
+`pre_llm_call:` under it. If that event already exists, append only the new
+list item. Never redirect a fragment over an existing configuration.
 Use the same `--state` as when indexing if you keep the index outside the library.
 The `--yaml` option rejects `--write` and paths containing `${` because
 Hermes can expand environment references after loading YAML.

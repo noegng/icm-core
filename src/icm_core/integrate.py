@@ -105,6 +105,9 @@ def plan(client, library, home, state=None, *, yaml=None):
             if "${" in fragment:
                 raise ValueError("Hermes may expand environment references in paths. "
                                  "Use paths without ${...} for --yaml.")
+            # YAML can reject or fold characters that JSON emits literally, notably NEL.
+            fragment = re.sub(r"[\x7f-\x9f\u2028\u2029\ufffe\uffff]",
+                              lambda match: f"\\u{ord(match[0]):04x}", fragment)
             return [], [fragment]
         # Keep --args last: Hermes parses it with argparse.REMAINDER.
         add_cmd = f"hermes mcp add icm-core --command {shell_join([command])} --args {shell_join(args)}"
