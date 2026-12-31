@@ -114,6 +114,7 @@ class Integrate(LibraryCase):
                             check=False)
         self.assertEqual(proc.returncode, 2)
         self.assertIn('command = "other"', config.read_text())
+        self.assertFalse((config.parent / "hooks.json").exists())
 
     def test_inline_mcp_table_is_refused_without_touching_the_file(self):
         config = self.home / ".codex" / "config.toml"
@@ -127,6 +128,7 @@ class Integrate(LibraryCase):
         self.assertEqual(config.read_text(), original)
         tomllib.loads(config.read_text())
         self.assertFalse((config.parent / "config.toml.bak-icm-core").exists())
+        self.assertFalse((config.parent / "hooks.json").exists())
 
     def test_state_is_passed_to_hooks_and_mcp(self):
         state = self.tmp / "elsewhere state"
@@ -138,6 +140,28 @@ class Integrate(LibraryCase):
         hook = json.loads((self.home / ".codex" / "hooks.json").read_text())
         self.assertIn(str(state.resolve()), hook["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"])
         self.assertNotIn("--state", integrate.commands(self.lib)["mcp"])
+
+    def test_codex_non_bmp_paths_round_trip_and_repeat(self):
+        import shlex
+
+        lib = self.lib.rename(self.tmp / "l'été 🌿")
+        state = self.tmp / "state 🐝"
+        args = ("--library", str(lib), "--state", str(state))
+        opts = (*args, "integrate", "codex", "--home", str(self.home), "--write")
+        self.run_cli(*opts)
+        self.assertNotIn("written:", self.run_cli(*opts).stdout)
+        folder = self.home / ".codex"
+        server = tomllib.loads((folder / "config.toml").read_text(encoding="utf-8"))["mcp_servers"]["icm-core"]
+        self.assertEqual(server["args"][-4:], list(args))
+        hooks = json.loads((folder / "hooks.json").read_text(encoding="utf-8"))
+        group, = hooks["hooks"]["UserPromptSubmit"]
+        self.assertEqual(shlex.split(group["hooks"][0]["command"])[-4:], list(args))
+
+    def test_codex_toml_strings_preserve_controls_and_supplementary_characters(self):
+        config = self.home / ".codex" / "config.toml"
+        server = {"command": "python🌿", "args": ['a"b', "c\\d", "\x7f", "\x00", "\n", "𐐷"]}
+        integrate.apply([(config, "toml-mcp", server)], self.home)
+        self.assertEqual(tomllib.loads(config.read_text(encoding="utf-8"))["mcp_servers"]["icm-core"], server)
 
     def test_windows_commands_use_cmd_quoting(self):
         cmd = ["C:\\Program Files\\Python\\python.exe", "-I", "-m", "icm_core", "hook", "codex",

@@ -143,13 +143,19 @@ def _backup(path):
             shutil.copy2(path, backup)
 
 
+def _toml_value(value):
+    """Quote a command string or argument list without UTF-16 surrogate escapes."""
+    # TOML allows literal Unicode scalar values but forbids a literal DEL.
+    return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007f")
+
+
 def apply(edits, home):
-    """Apply edits inside ``home``; return the list of files actually changed."""
-    changed = []
+    """Validate all planned files before writing any of them or their backups."""
+    pending = {}
     for path, kind, payload in edits:
         _inside(path, home)
         if kind in ("json-hook", "json-group"):
-            data = _load_json(path)
+            data = json.loads(pending[path]) if path in pending else _load_json(path)
             if kind == "json-hook":
                 event, group = payload
                 hooks = _table(data, "hooks", dict, path)
@@ -165,12 +171,11 @@ def apply(edits, home):
                     raise ValueError(f"{path}: a '{name}' entry already exists with other values; "
                                      "remove it to let ICM Core write its own")
                 data[name] = entry
-            _backup(path)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            changed.append(path)
+            pending[path] = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         elif kind == "toml-mcp":
-            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            text = pending.get(path)
+            if text is None:
+                text = path.read_text(encoding="utf-8") if path.exists() else ""
             servers = tomllib.loads(text).get("mcp_servers", {})
             if not isinstance(servers, dict):
                 raise ValueError(f"{path}: mcp_servers must be a table")
@@ -181,19 +186,24 @@ def apply(edits, home):
                 raise ValueError(f"{path}: an [mcp_servers.icm-core] entry already exists with other values")
             block = (
                 "\n[mcp_servers.icm-core]\n"
-                f"command = {json.dumps(payload['command'])}\n"
-                f"args = {json.dumps(payload['args'])}\n"
+                f"command = {_toml_value(payload['command'])}\n"
+                f"args = {_toml_value(payload['args'])}\n"
             )
             try:
                 tomllib.loads(text + block)  # check before touching the file
             except tomllib.TOMLDecodeError as exc:
                 raise ValueError(f"{path}: cannot add [mcp_servers.icm-core] here ({exc}); "
                                  "add it by hand from `integrate codex` without --write") from exc
-            _backup(path)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text + block, encoding="utf-8")
-            changed.append(path)
-    return changed
+            pending[path] = text + block
+
+    for content in pending.values():
+        content.encode("utf-8")  # Reject unpaired surrogates before opening any output file.
+    for path, content in pending.items():
+        _inside(path, home)
+        _backup(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    return list(pending)
 
 
 _YAML_KEY = re.compile(r"""^(?:"([^"]+)"|'([^']+)'|([^\s:#][^:]*?))\s*:(?:\s|$)""")
