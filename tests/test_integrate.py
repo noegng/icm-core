@@ -183,7 +183,7 @@ class Integrate(LibraryCase):
 
         state = self.tmp / "it's separate 🐝"
         opts = ("--library", str(self.lib), "--state", str(state))
-        self.run_cli(*opts, "index")
+        self.run_cli(*opts, "index", "--backend", "lexical")
         args = (*opts, "integrate", "hermes")
         preview = self.run_cli(*args).stdout
         mcp = self.run_cli(*args, "--yaml", "mcp").stdout
