@@ -28,6 +28,13 @@ class FrontMatter(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(FrontMatterError):
                 loads(bad)
 
+    def test_flow_lists_reject_missing_items_but_allow_explicit_empty_values(self):
+        for items in ("[,a]", "[a,,b]", "[a, ,]", '["a",,b]', "[,]"):
+            with self.subTest(items=items), self.assertRaisesRegex(FrontMatterError, r"^line 2:"):
+                loads("title: Example\ntags: " + items)
+        self.assertEqual(loads('tags: ["x,,y", "", null,]'), {"tags": ["x,,y", "", None]})
+        self.assertEqual(loads("tags: []"), {"tags": []})
+
     def test_hash_inside_quoted_flow_item_is_not_a_comment(self):
         self.assertEqual(loads('tags: ["C# #1", api] # trailing'), {"tags": ["C# #1", "api"]})
         self.assertEqual(loads("tags: ['x # y', z]"), {"tags": ["x # y", "z"]})

@@ -144,6 +144,18 @@ class Lifecycle(LibraryCase):
         self.assertNotIn("operations/old.md", self.paths(session.route("postmortem", history=True)))
         self.assertEqual(self.paths(session.route("/postmortem", history=True)), {"operations/new.md"})
 
+    def test_empty_inherited_window_does_not_claim_a_command(self):
+        self.put("archive/CONTEXT.md", valid_until="2025-06-30")
+        self.put("archive/report.md", command="/report", valid_from="2025-07-01")
+        self.put("operations/report.md", command="/report")
+        session = self.reindex()
+        self.assertEqual(self.paths(session.route("/report", as_of="2025-07-01")), {"operations/report.md"})
+
+        # A single shared day still makes the command ambiguous.
+        self.put("archive/report.md", command="/report", valid_from="2025-06-30")
+        with self.assertRaisesRegex(ValueError, "Ambiguous command"):
+            self.reindex()
+
     def test_successive_cards_share_a_command_when_their_dates_do_not_meet(self):
         (self.lib / "operations/incident.md").unlink()
         self.put("operations/a.md", "Review 1", "First way.", command="/postmortem", valid_until="2025-06-30")
