@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-31)
 
+* **Privacy fix.** A request that needs a restricted rule or parent could
+  receive partial guidance or expose private context. The router now withholds
+  context when it detects an inaccessible requirement. Check `blocked` in
+  CLI JSON and MCP results before acting. A blocked request requires a stop
+  even if part of the request was public. Do not retry with private access
+  automatically. See [client handling](docs/library.md#client-handling-in-021).
+* Commands that also list themselves as supplements keep their place and
+  undergo the same access and budget checks as other commands.
+* For eligible prompts over 2,000 characters, hooks return a notice instead
+  of routing a truncated prompt. The separate 1 MiB limit applies to the
+  entire input event. Larger events still receive no injection.
+* The Codex installer preserves Unicode paths and validates the configuration
+  before writing hooks or TOML. Codex still requires manual hook approval.
 * `integrate hermes --yaml mcp` and `integrate hermes --yaml hook` print
   individual configuration fragments for manual review and merging.
 

@@ -14,8 +14,8 @@ whether the agent followed the instructions.
 [Try it locally](#quickstart) · [See the scoring rules](#how-routing-works) · [Connect a client](docs/clients.md)
 
 > The default router runs locally without a model service or a request log.
-> This README describes the repository. Optional features added since the
-> [first release](CHANGELOG.md) require a source checkout.
+> If a required rule is private, check the [access result](docs/library.md#client-handling-in-021)
+> before acting. See the [changelog](CHANGELOG.md) for upgrade notes.
 > Licensed under [Apache-2.0](LICENSE). Method credits in [Origins](#origins).
 
 ## The workflow
