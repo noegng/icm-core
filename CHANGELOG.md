@@ -1,11 +1,27 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-31)
+
+* Route, search or read a section from the CLI without a manual indexing
+  step. The CLI checks the files on each request and saves changed records
+  in a private SQLite cache. These checks scale with library size. Hooks
+  and MCP start from an existing cache and refresh in memory.
+* Compute a card's relative path once per scan across all its sections.
+  In lexical mode, give a specific section heading priority over shared
+  labels and reduce unrelated matches on generic verbs in English and
+  French questions. Keep essential exceptions with the rule or in its
+  parent context.
 
 * Report the line number for missing items in front matter lists such as
   `[a,,b]`. Empty lists, quoted empty strings and trailing commas remain valid.
 * Avoid false command conflicts when a card and its parent folder have
   no valid day in common. A single shared day still counts as an overlap.
+
+**Upgrading.** Run `python -m pip install --upgrade icm-core`, make one
+CLI request against your library and restart connected clients. If private
+prefixes changed, run `icm-core --library DIR --state STATE index --no-catalogs`
+with the intended paths before that request. See [automatic updates](docs/library.md#automatic-updates)
+for state directory and recovery guidance.
 
 ## 0.2.1 (2026-12-31)
 

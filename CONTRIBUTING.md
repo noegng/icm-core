@@ -10,9 +10,10 @@ code you have the right to license this way.
 * **Standard library first.** The core must run with Python 3.11+ and no
   dependency. Optional features go behind an extra (`e5`, `tokens`) with pinned
   versions. Propose any new dependency in an issue first.
-* **Local and read-only at run time.** Routing, hooks and the MCP server make no
-  network call and write nothing. Only `index`, `init`, `integrate --write` and
-  `setup-model` write, and only where the user pointed them.
+* **Keep routing local.** Routing, hooks and the MCP server must make no
+  network calls and leave the source Markdown untouched. The CLI maintains
+  a private SQLite cache in the state directory. Hooks and MCP refresh
+  their view in memory. Keep any additional outputs explicit.
 * **No personal content.** Examples and tests use the fictional library in
   `src/icm_core/example_library`. Never commit real names, paths, prompts,
   transcripts, logs or keys. `scripts/check_hygiene.py` runs in CI.

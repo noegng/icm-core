@@ -269,7 +269,9 @@ also ranks independently. They preserve the existing public ranking and
 budget decisions. If allocation stops at a budget warning, a later optional
 card that is never reached cannot replace that warning with an access block.
 
-#### Client handling in 0.2.1
+<a id="client-handling-in-021"></a>
+
+#### Client handling
 
 Use `icm-core route --json` or MCP `icm_route`. A successful CLI exit or a
 successful MCP tool call only means the request ran. Check `blocked` before
