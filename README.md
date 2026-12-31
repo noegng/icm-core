@@ -394,6 +394,7 @@ After moving a library choose a fresh `--state` directory. See the
 | Hermes Agent | `pre_llm_call` (optional) | yes (print-only config) |
 
 ```bash
+icm-core --library my-library integrate hermes --yaml mcp                  # print the MCP block only
 icm-core --library my-library integrate claude-code                         # print what would change
 icm-core --library my-library integrate claude-code --home "$HOME" --write  # write it
 ```

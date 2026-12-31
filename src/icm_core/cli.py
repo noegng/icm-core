@@ -118,7 +118,10 @@ def build_parser():
     s = sub.add_parser("integrate", help="print or write client configuration")
     s.add_argument("client", choices=integrate.CLIENTS)
     s.add_argument("--home", help="HOME to write into (required with --write)")
-    s.add_argument("--write", action="store_true")
+    mode = s.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--yaml", choices=("mcp", "hook"),
+                      help="Hermes only: print just the selected YAML fragment")
     s = sub.add_parser("setup-model", help="download the pinned E5 model and o200k vocabulary (network)")
     s.add_argument("--no-tokens", action="store_true")
     return p
@@ -332,7 +335,8 @@ def main(argv=None, out=None):
         if args.command == "mcp":
             return mcp_server.serve(session)
         if args.command == "integrate":
-            edits, summary = integrate.plan(args.client, session.library, args.home or "~", args.state)
+            edits, summary = integrate.plan(args.client, session.library, args.home or "~", args.state,
+                                            yaml=args.yaml)
             out.write("\n".join(summary) + "\n")
             if args.write:
                 if not args.home:

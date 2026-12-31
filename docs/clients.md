@@ -47,6 +47,22 @@ hermes mcp test icm-core
 icm-core --library my-library doctor --home "$HOME"
 ```
 
+To print a single YAML fragment without instructions or shell commands, choose
+one of the following. Both commands leave your profile untouched.
+
+```sh
+icm-core --library my-library integrate hermes --yaml mcp
+icm-core --library my-library integrate hermes --yaml hook
+```
+
+Review the output before merging it into your profile. The MCP fragment
+registers only the server. The hook fragment is optional and still requires
+your approval in Hermes. If `hooks.pre_llm_call` already exists, append only
+the new list item. Never redirect a fragment over an existing configuration.
+Use the same `--state` as when indexing if you keep the index outside the library.
+The `--yaml` option rejects `--write` and paths containing `${` because
+Hermes can expand environment references after loading YAML.
+
 If `~/.hermes/config.yaml` already has a `mcp_servers:` block, add only the
 `icm-core:` entry under it rather than duplicating the top-level key. Non-BMP
 Unicode paths are emitted as literal UTF-8 (`ensure_ascii=False`) so YAML loaders
