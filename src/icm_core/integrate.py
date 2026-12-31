@@ -54,8 +54,10 @@ def _hook_group(command, timeout=10):
     return {"hooks": [{"type": "command", "command": shell_join(command), "timeout": timeout}]}
 
 
-def plan(client, library, home, state=None):
+def plan(client, library, home, state=None, *, yaml=None):
     """Return a list of (path, kind, payload) edits and a human summary."""
+    if yaml is not None and (client != "hermes" or yaml not in ("mcp", "hook")):
+        raise ValueError("--yaml requires integrate hermes and a choice of mcp or hook")
     home = Path(home).expanduser()
     cmd = commands(library, state)
     if client == "claude-code":
@@ -97,6 +99,16 @@ def plan(client, library, home, state=None):
             f"    - command: {json.dumps(shell_join(cmd['hook-hermes']), ensure_ascii=False)}",
             "      timeout: 10",
         ])
+        if yaml is not None:
+            fragment = mcp_yaml if yaml == "mcp" else hook_yaml
+            # Hermes substitutes environment references even inside quoted YAML.
+            if "${" in fragment:
+                raise ValueError("Hermes may expand environment references in paths. "
+                                 "Use paths without ${...} for --yaml.")
+            # YAML can reject or fold characters that JSON emits literally, notably NEL.
+            fragment = re.sub(r"[\x7f-\x9f\u2028\u2029\ufffe\uffff]",
+                              lambda match: f"\\u{ord(match[0]):04x}", fragment)
+            return [], [fragment]
         # Keep --args last: Hermes parses it with argparse.REMAINDER.
         add_cmd = f"hermes mcp add icm-core --command {shell_join([command])} --args {shell_join(args)}"
         return [], [

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* `integrate hermes --yaml mcp` and `integrate hermes --yaml hook` print
+  individual configuration fragments for manual review and merging.
+
 ## 0.2.0 (2026-12-29)
 
 * Default lexical routing now recognises direct refusals of quoted public

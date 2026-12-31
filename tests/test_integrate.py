@@ -200,6 +200,65 @@ class Integrate(LibraryCase):
         self.assertNotIn("written:", with_home)
         self.assertEqual(list(self.home.iterdir()), [])
 
+    def test_hermes_yaml_prints_only_selected_fragment(self):
+        import shlex
+        import subprocess
+        from helpers import clean_env
+
+        state = self.tmp / "it's separate 🐝"
+        opts = ("--library", str(self.lib), "--state", str(state))
+        self.run_cli(*opts, "index", "--backend", "lexical")
+        args = (*opts, "integrate", "hermes")
+        preview = self.run_cli(*args).stdout
+        mcp = self.run_cli(*args, "--yaml", "mcp").stdout
+        hook = self.run_cli(*args, "--yaml", "hook").stdout
+        self.assertTrue(mcp.startswith("mcp_servers:\n"))
+        self.assertTrue(hook.startswith("hooks:\n"))
+        self.assertEqual(len(mcp.splitlines()), 4)
+        self.assertEqual(len(hook.splitlines()), 4)
+        self.assertIn(mcp, preview)
+        self.assertIn(hook, preview)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+        _, _, _, cmd, _ = self._parse_hermes_output(preview)
+        event = {"hook_event_name": "pre_llm_call", "extra": {"user_message": "Deploy to production tonight"}}
+        result = subprocess.run(shlex.split(cmd), env=clean_env(self.home), cwd=self.tmp, timeout=30,
+                                input=json.dumps(event), capture_output=True, text=True, check=True)
+        self.assertIn("### operations/deploy.md", json.loads(result.stdout)["context"])
+
+    def test_hermes_yaml_escapes_yaml_control_characters_in_paths(self):
+        import shlex
+
+        state = self.tmp / "a\x7fb\x85c\x9fd"
+        args = ("--library", str(self.lib), "--state", str(state), "integrate", "hermes", "--yaml")
+        mcp = self.run_cli(*args, "mcp").stdout
+        hook = self.run_cli(*args, "hook").stdout
+        self.assertNotRegex(mcp + hook, r"[\x7f-\x9f]")
+        argv = json.loads(mcp.split("    args: ", 1)[1])
+        command = json.loads(hook.split("    - command: ", 1)[1].splitlines()[0])
+        self.assertEqual(argv[-1], str(state.resolve()))
+        self.assertEqual(shlex.split(command)[-1], str(state.resolve()))
+
+    def test_hermes_yaml_rejects_ambiguous_requests_before_printing(self):
+        opts = ("--library", str(self.lib), "integrate")
+        for client, flags in [("codex", []), ("hermes", ["--write", "--home", str(self.home)])]:
+            with self.subTest(client=client):
+                proc = self.run_cli(*opts, client, "--yaml", "mcp", *flags, check=False)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(proc.stdout, "")
+                self.assertIn("--yaml", proc.stderr)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_hermes_yaml_rejects_paths_hermes_would_expand(self):
+        for part in ("mcp", "hook"):
+            with self.subTest(part=part):
+                proc = self.run_cli("--library", str(self.lib), "--state", str(self.tmp / "${env:STATE}"),
+                                    "integrate", "hermes", "--yaml", part, check=False)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(proc.stdout, "")
+                self.assertIn("expand", proc.stderr)
+                self.assertNotIn(str(self.tmp), proc.stderr)
+
     def test_hermes_quotes_spaces_and_quotes_and_passes_state(self):
         import argparse
         import shlex
