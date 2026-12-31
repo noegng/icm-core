@@ -11,123 +11,90 @@ for each turn — *which instructions should the agent see right now?*
 The host still runs the agent. ICM Core neither edits your project nor checks
 whether the agent followed the instructions.
 
-[Try it locally](#quickstart) · [See the scoring rules](#how-routing-works) · [Connect a client](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md)
+[Try it locally](#quickstart) · [Connect a client](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md) · [See the scoring rules](#how-routing-works)
 
 > The default router runs locally without a model service or a request log.
 > If a required rule is private, check the [access result](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#client-handling-in-021)
 > before acting. See the [changelog](https://github.com/noegng/icm-core/blob/v0.2.1/CHANGELOG.md) for upgrade notes.
 > Licensed under [Apache-2.0](https://github.com/noegng/icm-core/blob/v0.2.1/LICENSE). Method credits in [Origins](#origins).
 
-## The workflow
-
-```mermaid
-flowchart TD
-    A["Write Markdown cards and parent rules"] --> B["Run icm-core index"]
-    B --> C[("Local SQLite index")]
-    D["New request"] --> E["Client hook or explicit MCP call"]
-    E --> F["Route each part of the request"]
-    C --> F
-    F --> G{"Does an eligible section fit with its parent rules?"}
-    G -->|Yes| H["Return whole sections and shared rules once"]
-    G -->|No| I["Return no guidance by default"]
-    H --> J["Agent works with the supplied context"]
-    I --> K["Agent can proceed or ask for clarification"]
-```
-
-**When the rules change**, edit the [library](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md) and rebuild
-the index. Each `##` heading starts a section. A folder's `CONTEXT.md`
-holds instructions shared by its descendants. The index lets the router look
-up individual sections without sending the full library to the model.
-
-**On each turn**, a hook can add context before the model sees the request.
-With MCP, the agent can instead call `icm_route` when it needs guidance.
-If the hook already supplied the context, reuse it. For a missing detail,
-use `icm_search` and `icm_read_section` to inspect a specific section.
-
-**When a result surprises you**, replay the request with `route --json`.
-Check the selected IDs, the context and the budget. Adjust the card or its
-tags, reindex and add the request to your [evaluation cases](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md).
-The router does not learn from conversations automatically.
-
-## Why
-
-Agents work better with the right instructions, but pasting every rule into every
-prompt costs tokens and buries the rule that matters under the ones that do not.
-ICM routes instead: a request about pagination gets the API card, a request about
-a production deploy gets the deployment rules and the operations checklist, and
-"what is the capital of France?" gets nothing.
-
-The [benchmark](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/README.md) compares no instructions, all instructions and
-ICM routing on synthetic tasks held apart from development. Read its limits before
-quoting a number.
-
-The [follow-up](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/followup/RESULTS.md) tests three changes on 120 new
-requests. On a lexical miss you can now opt into the general root rule. It
-reached all 16 missing-policy questions and 28 additional unrelated requests.
-Leave it off for silent misses. Neither global verb suppression nor automatic
-body matching passed the negative controls.
-
 ## Quickstart
 
-Use Python 3.11+ with SQLite FTS5. Lexical routing has no runtime
-dependencies.
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install icm-core
-icm-core init my-library --example  # fictional example library
-icm-core --library my-library index
-icm-core --library my-library route "How should I paginate this list endpoint?"
-```
-
-To try it without installing, clone the repository or unpack a source
-archive, then run the launcher from its root:
+From this checkout, use Python 3.11 or newer with SQLite FTS5. Install
+in a virtual environment and try one request in a new folder.
 
 ```sh
-python3 -I bin/icm-core init "demo library" --example
-python3 -I bin/icm-core --library "demo library" index --backend lexical
-python3 -I bin/icm-core --library "demo library" route "How should I paginate this list endpoint?"
-python3 -I bin/icm-core --library "demo library" doctor
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+icm-core init my-library
+icm-core --library my-library --state my-library/.icm route "review this pull request"
 ```
 
-`python -m pip install .` from a clone builds the package locally. It requires
-setuptools 77+ in the build environment.
-
-On Windows, use `py -3` for Python and activate with
-`.venv\Scripts\Activate.ps1` in PowerShell. Use forward slashes inside
-library-relative prefixes. Run the example with the default lexical router.
+On Windows use `py -3` and activate with `.venv\Scripts\Activate.ps1`.
+The two paths above keep this example separate from any configured library
+and cache. A local wheel can replace the dot in the installation command.
+The linked public guides describe 0.2.1. That version requires a manual `index` before routing and after edits.
 
 ### Read the result
 
-For “How should I paginate this list endpoint?” the example library returns
-two sections and two levels of shared guidance, in this order.
+Look for the parent rule “Keep answers short” followed by the checklist
+“Read the linked issue first”. Open `my-library/review.md`, change the
+checklist and repeat the last command. You should see your edit immediately.
+There is no need to choose a model, add tags or run a background service.
 
-| Source | What the agent receives |
-|---|---|
-| `CONTEXT.md` | Say what was verified and lead with the result. |
-| `development/CONTEXT.md` | Check existing contracts and list the tests run. |
-| `development/api.md` → Pagination | Return `next_cursor` and stop when it is empty. |
-| `development/api.md` → Versioning | Preserve the meaning of existing fields. |
+The starter consists of two ordinary Markdown files and a Git ignore rule
+for the cache. To use your own folder, skip `init`. Point the two paths at
+that library and its own private state directory.
 
-Both sections share the API card's tags. A match can therefore bring in a
-related rule even when the question mentions only pagination. The parent
-rules appear once. If a section and its required context cannot fit, the
-router leaves that selection out rather than cutting a rule in half.
+- Put shared instructions in a non-empty `CONTEXT.md` in every folder.
+- Use descriptive titles and `##` headings for individual rules in other
+  Markdown files. Choose words people actually use in their questions.
+- A match includes whole sections and their parent rules once. If they
+  cannot fit together, check the budget warning. An unrelated question
+  normally produces no context.
 
-Try an unrelated request against the same library.
+## The workflow
 
-```sh
-icm-core --library my-library route "What is the capital of France?"
-```
+On the first request the CLI creates a local SQLite cache. Later requests
+check the Markdown and update changed sections. Nothing writes catalogues
+unless you ask for `index`. Keep the library and state private. A cache
+includes even rules that your client may not read.
 
-The default result is zero sections and zero context tokens. The CLI reports
-the miss, while the hook stays silent. The agent can still answer.
+After the first CLI request, [connect a client](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md). A hook
+can supply context before the model sees the question. If it already did,
+reuse it. Otherwise call `icm_route`. For details use `icm_search` and
+`icm_read_section`. These clients refresh in memory and leave files alone.
+For a change to access rules, review the profile, run `index --no-catalogs`
+with the same paths and restart persistent clients before resuming.
 
-Other commands: `search` (rank sections), `eval cases.json` (score routing on your
-own expectations), `shell`, `check` (validate cards and catalogues), `doctor`
-(diagnose the setup, read-only), `impact PATH` (what depends on a card), `replay`
-(route again from a receipt) and `icm-core /help` (list modes).
+For an unexpected selection, try `route --explain`. For unavailable rules,
+pause and check [cache recovery](#cache-recovery).
+`doctor` is optional and read-only. Use `--help` for the full command list.
+
+### Cache recovery
+
+Retry if a request overlaps an edit. If the library is invalid, check your
+Markdown and access settings locally. For a damaged cache, choose a new,
+private state directory and run `icm-core --library DIR --state STATE index
+--no-catalogs`. Use the same paths in your clients. A temporary in-memory
+index can answer a CLI request on a read-only disk, but clients still need
+an initial persistent index. See `docs/library.md` in this checkout for
+details of automatic updates.
+
+## Why
+
+A small context leaves more room for the request. The
+[benchmark](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/README.md) compares no instructions, all instructions
+and routing on held-out synthetic requests. The [follow-up](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/followup/RESULTS.md)
+also measures the risks of adding a root rule on a miss, weakening verbs
+globally or matching arbitrary text in the body. These are historical
+measurements. Read the limitations before quoting a number.
+
+For a larger fictional library, use `icm-core init demo --example` in a
+separate folder. With lexical routing, “How should I handle pagination?”
+selects Pagination with its parents. Asking for both pagination and
+versioning brings both sections.
 
 ## Old rules stay out of the way
 
@@ -187,7 +154,7 @@ The default path is deterministic. It uses SQLite FTS5 and can also use
 a local E5 encoder. The [profile](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md) controls optional stages,
 including a fallback that can invoke an external command on a miss.
 
-**At index time** (`icm-core index`), each section of each card becomes one
+**When the cache updates**, each section of each card becomes one
 record: `path/card.md#N`. The record keeps:
 
 * the section text;
@@ -235,6 +202,21 @@ also gets an embedding of `passage: label + body`.
    appears. A section whose only clue is a word from its card's `weak` list is
    dropped. Private prefixes are removed *before* the best score is computed,
    so a private card can never push a public one out.
+
+   The default lexical router uses two more clues to narrow a match:
+
+   * In questions such as “How do I handle …?” or “Comment gérer … ?”,
+     a general verb introducing a description is weak on its own when the
+     object matches a section heading or is a pronoun such as “this”.
+     This applies to handle, address, tackle, manage, gérer, aborder and traiter
+     in these question forms. An explicit tag, title, heading, trigger or
+     repetition in the section text preserves the clue.
+   * If sections of one file share exactly the same strong clues, a match
+     specific to a heading takes precedence over shared labels. A sibling
+     with matching words in its text stays eligible. A related exception
+     without any matching words can be missed. Put essential limits in the
+     same section or in the parent rules. Commands, triggers and mandatory
+     rules keep their bundles. Raw search still shows the ranked candidates.
 
    With E5 there is one exception. A section with no lexical clue is still
    served when its cosine similarity is at least 0.885 and at least 0.015
@@ -378,7 +360,7 @@ public-only library for untrusted clients. Generated catalogues also contain
 titles and descriptions. Never put sensitive text in a public parent rule.
 
 Give each library its own state directory (default `.icm/` in that library).
-Old indexes need one explicit `icm-core --library DIR index`. On a private
+Unbound legacy indexes need one explicit `icm-core --library DIR index`. On a private
 prefix change, check the profile, reindex and restart long-lived clients.
 After moving a library choose a fresh `--state` directory. See the
 [state and privacy guide](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#state-and-privacy).
@@ -400,8 +382,8 @@ icm-core --library my-library integrate claude-code --home "$HOME" --write  # wr
 ```
 
 `--write` always needs an explicit `--home`, backs up the file once and never adds
-an entry twice. The hook stays silent on short acknowledgements, native slash
-commands, errors and inputs over 1 MiB. Prefix a message with `ICM` to force routing,
+an entry twice. The hook skips short acknowledgements, native slash
+commands and inputs over 1 MiB. Check notices before acting. Prefix a message with `ICM` to force routing,
 for example `ICM /help`. Details: [docs/clients.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md).
 
 ## Semantic routing (optional)

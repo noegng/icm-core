@@ -88,6 +88,17 @@ def strip_negations(text, domains):
     return cleaned, negated
 
 
+def description_lead_only(doc, action):
+    """Recover tag evidence even if it duplicates a word of the description."""
+    description = doc.get("description", "")
+    if not phrase(description).startswith(f" {action} ") or len(words(description)) < 2:
+        return False
+    # Existing indexes store the concatenated label, not a separate list of tags.
+    prefix = " ".join((doc["title"], doc["heading"], description))
+    tags = doc["label"].removeprefix(prefix)
+    return action not in words(" ".join((doc["title"], doc["heading"], tags, doc["body"])))
+
+
 def protected_words(doc):
     """Words an author asked for explicitly: tags, triggers and required_for are never demoted."""
     base = words(" ".join([doc["title"], doc["heading"], doc.get("description", "")]))
@@ -360,6 +371,59 @@ class Router:
                 continue
             filtered.append(r)
         return filtered
+
+    def _question_evidence(self, ranked, normalized, exclude, why):
+        """A verb introducing a description is poor evidence for an unrelated object."""
+        # Restrict this to ways of asking "how to deal with ...". An action
+        # such as deploying can be the very rule the user is looking for.
+        match = re.fullmatch(
+            r" (?:how (?:do|can|should|could|would) (?:i|we|you) (handle|address|tackle|manage)"
+            r"|comment (gerer|aborder|traiter)) (.+) ", normalized
+        )
+        if not match:
+            return ranked
+        english, french, obj = match.groups()
+        action = english or french
+        # Keep a lone cue for an unknown subject. Only yield to a named heading
+        # or abstain when the object is just a demonstrative.
+        if obj not in {"this", "that", "it", "ca", "cela", "ceci"} and not any(
+            r["indices"] and (set(r["indices"]) - {action}) & words(self.docs[r["id"]]["heading"])
+            for r in ranked
+        ):
+            return ranked
+        kept = []
+        for row in ranked:
+            key = row["id"]
+            doc = self.docs[key]
+            if (row["indices"] == [action] and not self.triggers[key]
+                    and not any(path.startswith(exclude) for path, _ in doc["parents"])
+                    and description_lead_only(doc, action)):
+                why[key] = "question verb only in description"
+            else:
+                kept.append(row)
+        return kept
+
+    def _prefer_headings(self, selected, terms, why):
+        """Break shared-label ties within one card, never across clauses."""
+        if len(selected) < 2:
+            return selected
+        specific = set()
+        ordinary = {}
+        for row in selected:
+            key = row["id"]
+            doc = self.docs[key]
+            if not doc["heading"] or self.triggers[key] or len(self.by_path[doc["path"]]) == 1:
+                continue
+            group = (doc["path"], tuple(row["indices"]))
+            if (words(doc["heading"]) - words(doc["title"])).intersection(row["indices"]):
+                specific.add(group)
+            elif not terms.intersection(words(doc["body"])):
+                # A sibling may spell out an exception or an additional limit.
+                ordinary[key] = group
+        for key, group in ordinary.items():
+            if group in specific:
+                why[key] = "shared clues match a sibling heading"
+        return [r for r in selected if r["id"] not in why]
 
     # -- implicit intents ----------------------------------------------------
     def _eligible(self, key, normalized_part, part_excluded, exclude):
@@ -738,6 +802,10 @@ class Router:
             public_ranked = self._score_docs(terms, normalized_part, vector, scores, bm, exclude=exclude)
             why = {}
             ranked = self._filter_part(public_ranked, terms, normalized_part, part_excluded, why)
+            lexical = not self.semantic and not select_mode
+            original_best = ranked[0] if lexical and ranked else None
+            if lexical:
+                ranked = self._question_evidence(ranked, normalized_part, exclude, why)
             selected, weak = [], {}
             if ranked:
                 best = ranked[0]["score"]
@@ -766,9 +834,15 @@ class Router:
                 priv_ranked = self._score_docs(terms, normalized_part, vector, scores, bm, only_prefix=exclude)
                 priv = self._filter_part(priv_ranked, terms, normalized_part, part_excluded)
                 priv_sel = [r for r in priv if (r["indices"] or r["example"] >= LESSON) and r["score"] >= FLOOR]
-                if priv_sel and (not selected or selected[0].get("via") == "intent"
-                                 or priv_sel[0]["score"] > selected[0]["score"]):
+                # Refining a public match must not reveal a new private hint.
+                best_public = selected[0] if selected else None
+                if original_best and original_best["indices"] and original_best["score"] >= FLOOR:
+                    best_public = original_best
+                if priv_sel and (not best_public or best_public.get("via") == "intent"
+                                 or priv_sel[0]["score"] > best_public["score"]):
                     private_blocked = part_blocked = True
+            if lexical:
+                selected = self._prefer_headings(selected, terms, why)
             log_scores = None
             if select_mode:
                 if part_blocked:

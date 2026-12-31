@@ -69,15 +69,22 @@ class RootOnMiss(LibraryCase):
         self.assertTrue(result["hors_budget"])
         self.assertFalse(result["contexte"])
 
-    def test_works_without_cards_and_does_not_read_an_unindexed_root(self):
+    def test_works_without_cards_and_refreshes_the_indexed_root(self):
         root = self.tmp / "empty"
         root.mkdir()
         (root / "CONTEXT.md").write_text("# Public\n\nGive sources.\n", encoding="utf-8")
         (root / "icm.toml").write_text("root_on_miss = true\n", encoding="utf-8")
         session = Session(root, backend="lexical")
         session.index()
-        (root / "CONTEXT.md").write_text("# Local draft\n\nUnfinished.\n", encoding="utf-8")
-        self.assertEqual(session.route(UNKNOWN)["contexte"], "### CONTEXT.md\n# Public\n\nGive sources.")
+        db, router, _ = session.open_router()
+        try:
+            (root / "CONTEXT.md").write_text("# Local draft\n\nUnfinished.\n", encoding="utf-8")
+            # An open snapshot must not mix in new rules from disk.
+            self.assertEqual(router.route(UNKNOWN, 2000, session.count)["contexte"],
+                             "### CONTEXT.md\n# Public\n\nGive sources.")
+        finally:
+            db.close()
+        self.assertEqual(session.route(UNKNOWN)["contexte"], "### CONTEXT.md\n# Local draft\n\nUnfinished.")
 
     def test_mcp_cli_and_hooks(self):
         session = self.opt_in()

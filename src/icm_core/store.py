@@ -16,7 +16,7 @@ def schema(backend):
     return f"{SCHEMA_VERSION}:{backend}"
 
 
-def connect(path, *, read_only=False):
+def connect(path, *, read_only=False, existing=False):
     path = Path(path)
     if path.is_symlink() or path.parent.is_symlink():
         raise ValueError("Index and state directory must not be symlinks. Choose a separate --state directory.")
@@ -26,16 +26,24 @@ def connect(path, *, read_only=False):
         db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=0.5)  # escapes ? # %
         db.execute("PRAGMA query_only=ON")
         return db
+    if existing:
+        return sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=1)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     return sqlite3.connect(path)
 
 
+def digest(data, backend):
+    return hashlib.sha256((schema(backend) + data).encode()).hexdigest()
+
+
 def digests(records, backend):
-    tag = schema(backend)
-    return {
-        k: hashlib.sha256((tag + json.dumps(r, ensure_ascii=False)).encode()).hexdigest()
-        for k, r in records.items()
-    }
+    return {k: digest(json.dumps(r, ensure_ascii=False), backend) for k, r in records.items()}
+
+
+def root_rules(root, records):
+    if records:
+        return next(iter(records.values()))["parents"][0][1]
+    return parse(Path(root) / "CONTEXT.md", words)["body"]
 
 
 def library_id(root):
@@ -72,23 +80,26 @@ def label_df(records, private=()):
 
 
 def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=True, private=(),
-            compiled=None, anchors=()):
+            compiled=None, anchors=(), guard=None):
     """Bring the index in line with the library. ``encode`` may be None (lexical).
 
     ``compiled`` holds the ``icm.compiled.json`` entries; ``anchors`` the negative
     anchor phrases of the profile (encoded only with a semantic backend).
     """
-    records, catalogs = scan(root, words, rules_label, compiled)
-    db.executescript("""
-    CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
-    CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY, digest TEXT, data TEXT, vector BLOB);
-    CREATE TABLE IF NOT EXISTS examples(id TEXT PRIMARY KEY, digest TEXT, vector BLOB);
-    CREATE TABLE IF NOT EXISTS intents(id TEXT, n INTEGER, text TEXT, vector BLOB, PRIMARY KEY(id, n));
-    CREATE TABLE IF NOT EXISTS anchors(n INTEGER PRIMARY KEY, text TEXT, vector BLOB);
-    CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(id UNINDEXED,label,body);
-    """)
-    root_rules = (next(iter(records.values()))["parents"][0][1] if records
-                  else parse(Path(root) / "CONTEXT.md", words)["body"])
+    if guard is not None:
+        db.execute("BEGIN IMMEDIATE")
+        guard(db)
+    records, catalogs = scan(root, words, rules_label, compiled, check_catalogs=write_catalogs)
+    if guard is None:
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
+        CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY, digest TEXT, data TEXT, vector BLOB);
+        CREATE TABLE IF NOT EXISTS examples(id TEXT PRIMARY KEY, digest TEXT, vector BLOB);
+        CREATE TABLE IF NOT EXISTS intents(id TEXT, n INTEGER, text TEXT, vector BLOB, PRIMARY KEY(id, n));
+        CREATE TABLE IF NOT EXISTS anchors(n INTEGER PRIMARY KEY, text TEXT, vector BLOB);
+        CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(id UNINDEXED,label,body);
+        """)
+    rules = root_rules(root, records)
     want = digests(records, backend)
     changes = 0
     with db:
@@ -104,7 +115,7 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
         db.execute("INSERT OR REPLACE INTO meta VALUES('backend',?)", (backend,))
         db.execute("INSERT OR REPLACE INTO meta VALUES('schema',?)", (schema(backend),))
         db.execute("INSERT OR REPLACE INTO meta VALUES('private',?)", (json.dumps(sorted(private)),))
-        db.execute("INSERT OR REPLACE INTO meta VALUES('root_rules',?)", (root_rules,))
+        db.execute("INSERT OR REPLACE INTO meta VALUES('root_rules',?)", (rules,))
         db.execute("INSERT OR REPLACE INTO meta VALUES('label_df',?)", (json.dumps(label_df(records, private)),))
         previous = dict(db.execute("SELECT id,digest FROM docs"))
         examples = dict(db.execute("SELECT id,digest FROM examples"))
@@ -142,6 +153,8 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
             db.execute("DELETE FROM terms WHERE id=?", (key,))
             db.execute("INSERT INTO terms VALUES(?,?,?)", (key, row["label"], row["body"]))
             changes += 1
+        if guard is not None:
+            guard(db)
     written = 0
     if write_catalogs:
         for p, content in catalogs.items():
@@ -160,7 +173,7 @@ def refresh(root, db, encode, backend, *, rules_label="Rules", write_catalogs=Tr
 
 def freshness(root, db, backend, rules_label="Rules", compiled=None, anchors=()):
     """Compare the index with the library without writing. Return a dict."""
-    records, catalogs = scan(root, words, rules_label, compiled)
+    records, catalogs = scan(root, words, rules_label, compiled, check_catalogs=False)
     want = digests(records, backend)
     have = dict(db.execute("SELECT id,digest FROM docs"))
     stored = dict(db.execute("SELECT key,value FROM meta")) if db.execute(
@@ -169,7 +182,7 @@ def freshness(root, db, backend, rules_label="Rules", compiled=None, anchors=())
     if not records and "root_rules" in stored:
         # Without cards, the root rules live only in meta: an edited root CONTEXT.md is late too.
         late += stored["root_rules"] != parse(Path(root) / "CONTEXT.md", words)["body"]
-    stale = sum(not p.exists() or p.read_text(encoding="utf-8") != s for p, s in catalogs.items())
+    stale = sum(p.is_symlink() or not p.is_file() or p.read_text(encoding="utf-8") != s for p, s in catalogs.items())
     anchors_late = backend == "e5" and stored.get("anchors") != anchors_digest(anchors, backend)
     return {"sections": len(want), "late": late, "stale_catalogs": stale, "backend": stored.get("backend"),
             "anchors_late": bool(anchors_late)}

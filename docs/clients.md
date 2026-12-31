@@ -3,6 +3,13 @@
 `icm-core integrate CLIENT` prints the changes; add `--home DIR --write` to apply
 them under `DIR`. Nothing is written without an explicit `--home`.
 
+First run a CLI request for the same library and state directory
+([quickstart](../README.md#quickstart)). The three MCP tools and four hooks
+check sources on each request. When they detect an edit, they refresh a
+private copy in memory. Restart persistent clients after profile changes.
+See [automatic updates](library.md#automatic-updates) for access changes
+and recovery. Review client trust prompts yourself.
+
 ## Claude Code
 
 Adds a `UserPromptSubmit` group to `~/.claude/settings.json` that runs
@@ -97,7 +104,8 @@ or full YAML, do not detect `hooks.pre_llm_call`, and never print file contents.
 
 All four adapters add selected public guidance after the marker line. Check
 any budget or uncertainty warnings. If a required rule is inaccessible,
-only a generic stop notice is sent. The hook never reads transcripts or
+only a generic stop notice is sent. If the cache cannot be refreshed,
+the hook can ask you to check access and rebuild it. The hook never reads transcripts or
 writes files. Its output can reach the client's model provider.
 
 For eligible prompts over 2,000 Unicode code points, the hook sends only the following notice.
@@ -116,7 +124,7 @@ The JSON event limit is separate and includes every input byte. Events
 over 1,048,576 bytes get no injection. Invalid events, skipped prefixes,
 acknowledgements, empty or already marked prompts and later Antigravity
 invocations also get none. A miss without context or a budget warning,
-or an error, can leave the hook silent. Antigravity returns `{}` for no
+or a foreign, unbound or linked index can leave the hook silent. Antigravity returns `{}` for no
 injection. The other adapters write nothing.
 
 ## Checks

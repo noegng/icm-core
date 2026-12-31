@@ -1,7 +1,7 @@
 """Read-only MCP server over stdio (JSON-RPC 2.0, one message per line).
 
 Standard library only. Three tools: ``icm_route``, ``icm_search`` and
-``icm_read_section``. The index is opened read-only and never refreshed here;
+``icm_read_section``. Persistent state is read-only. Changes are indexed in memory and
 sections are read from the index by id, never from a client-supplied path.
 """
 
@@ -12,6 +12,7 @@ from contextlib import closing
 from . import __version__, lifecycle
 from .app import Session
 from .engine import BLOCKED_NOTICE
+from .maintenance import Unavailable
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_QUERY = 2000
@@ -130,14 +131,7 @@ def _view(args):
 
 class Server:
     def __init__(self, session):
-        self.session = session
-
-    @staticmethod
-    def _open(opener, **options):
-        try:
-            return opener(**options)
-        except FileNotFoundError:
-            raise ToolError("Index missing. Run `icm-core index` outside the server.") from None
+        self.session = session.reader()
 
     def _exclude(self, args):
         return () if _bool(args, "include_private", False) else self.session.profile.private
@@ -159,13 +153,15 @@ class Server:
             query = _text(args, "query", MAX_QUERY)
             limit = _int(args, "limit", 10, 1, 20)
             exclude = self._exclude(args)
-            db, router, _ = self._open(self.session.open_router, view=self.session.view(**_view(args)))
+            db, router, _ = self.session.open_router(view=self.session.view(**_view(args)))
             with closing(db):
-                return {"results": [
+                result = {"results": [
                     {**r, **{k: router.docs[r["id"]][k] for k in ("path", "title", "heading")},
                      **self._lifecycle(router.docs[r["id"]], router.view, exclude)}
                     for r in router.rank(query, exclude=exclude)[:limit]
                 ]}
+                self.session.require_current(db)
+                return result
         if name == "icm_read_section":
             key = _text(args, "id", MAX_ID)
             parents = _bool(args, "include_parents", True)
@@ -173,9 +169,10 @@ class Server:
             if exclude and key.startswith(exclude):
                 # Same answer as a missing id: the server does not confirm private sections exist.
                 raise ToolError(f"Unknown section: {key}")
-            db, _ = self._open(self.session.open_index)
+            db, _ = self.session.open_index()
             with closing(db):
                 row = db.execute("SELECT data FROM docs WHERE id=?", (key,)).fetchone()
+                self.session.require_current(db)
             if row is None:
                 raise ToolError(f"Unknown section: {key}")
             doc = json.loads(row[0])
@@ -213,10 +210,10 @@ class Server:
                 return _error(mid, -32602, "Invalid params")
             try:
                 data = self.call(params.get("name"), params.get("arguments") or {})
-            except ToolError as exc:
+            except (ToolError, Unavailable) as exc:
                 return _result(mid, {"content": [{"type": "text", "text": str(exc)}], "isError": True})
-            except Exception as exc:  # report, never crash the transport
-                return _result(mid, {"content": [{"type": "text", "text": f"Internal error: {type(exc).__name__}"}],
+            except Exception:  # report, never crash the transport
+                return _result(mid, {"content": [{"type": "text", "text": "Rules unavailable. Check access and the index before retrying."}],
                                      "isError": True})
             return _result(mid, {
                 "content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False)}],

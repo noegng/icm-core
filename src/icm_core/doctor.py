@@ -13,7 +13,8 @@ from contextlib import closing
 from pathlib import Path
 
 from . import __version__, backends, capacity, coverage, integrate, lint, store
-from .app import Session, SetupError
+from .app import Session
+from .maintenance import REPAIR, Unavailable
 from .mcp_server import Server
 
 OK, INFO, WARN, ERROR = "ok", "info", "warning", "error"
@@ -28,11 +29,11 @@ def run(library=None, state=None, home=None, routing=False, cover=False, as_of=N
                    f"Python {sys.version.split()[0]}, ICM Core {__version__}",
                    None if sys.version_info >= (3, 11) else "Use Python 3.11 or newer")]
     try:
-        session = Session(library, state)
-    except (SetupError, ValueError) as exc:
-        out.append(finding("library", ERROR, str(exc), "icm-core init DIR, then pass --library DIR"))
+        session = Session(library, state).reader()
+    except (OSError, ValueError):
+        out.append(finding("library", ERROR, "Library or profile unavailable", "Check CONTEXT.md, icm.toml and --library DIR"))
         return out
-    out.append(finding("library", OK, f"Library found ({session.library.name})"))
+    out.append(finding("library", OK, "Library found"))
     out.append(finding("profile", OK, "Profile icm.toml loaded" if session.profile.source != "<defaults>"
                        else "No icm.toml: neutral defaults"))
     if session.profile.private:
@@ -51,40 +52,48 @@ def run(library=None, state=None, home=None, routing=False, cover=False, as_of=N
                        None if name == "o200k" else "Optional: pip install 'icm-core[tokens]' && icm-core setup-model"))
     # Index
     if not session.index_path.is_file():
-        out.append(finding("index", ERROR, "Index missing: routing cannot answer", "icm-core index"))
+        out.append(finding("index", ERROR, "No persistent index yet", "Run icm-core route before attaching clients"))
     else:
         try:
             with closing(store.connect(session.index_path, read_only=True)) as db:
                 healthy = db.execute("PRAGMA quick_check").fetchone()[0] == "ok"
                 fresh = session.freshness(db)
-        except (sqlite3.Error, ValueError) as exc:
-            out.append(finding("index", ERROR, f"Index unreadable or library invalid: {exc}",
-                               "icm-core check, then icm-core index"))
+                if healthy and not fresh["late"] and not fresh["anchors_late"]:
+                    session.require_current(db)
+        except (OSError, sqlite3.Error, ValueError, TypeError) as exc:
+            text = str(exc) if isinstance(exc, Unavailable) else "Index unreadable or library invalid"
+            if text == REPAIR:
+                out.append(finding("index", ERROR, "Index or sources inconsistent", REPAIR))
+            else:
+                out.append(finding("index", ERROR, text, "Check access and run icm-core index --no-catalogs"))
         else:
             if not healthy:
-                out.append(finding("index", ERROR, "Index damaged", "delete the index file, then icm-core index"))
-            elif fresh["late"] or fresh["stale_catalogs"] or fresh["anchors_late"]:
+                out.append(finding("index", ERROR, "Index damaged", "Use a fresh --state and run icm-core index --no-catalogs"))
+            elif fresh["late"] or fresh["anchors_late"]:
                 if fresh["anchors_late"]:
                     out.append(finding("index", WARN, "Negative anchors changed since the last index",
                                        "icm-core index"))
-                if fresh["late"] or fresh["stale_catalogs"]:
-                    out.append(finding("index", WARN, f"{fresh['late']} section(s) and {fresh['stale_catalogs']} "
-                                       "catalogue(s) behind the library", "icm-core index"))
+                if fresh["late"]:
+                    out.append(finding("index", WARN, f"{fresh['late']} pending change(s)",
+                                       "Run route to update local state"))
             else:
                 out.append(finding("index", OK, f"Up to date, {fresh['sections']} sections, backend {fresh['backend']}"))
                 if fresh["backend"] == "e5" and not e5:
                     out.append(finding("index", WARN, "Index built with E5 but E5 is unavailable: lexical fallback",
                                        "Install the e5 extra, or icm-core index --backend lexical"))
+            if fresh["stale_catalogs"]:
+                out.append(finding("catalogues", INFO, "Optional catalogues absent or outdated",
+                                   "Run icm-core index only if you use INDEX.md files"))
             if healthy:
                 try:
                     out.extend(capacity.run(session, finding, WARN, OK))
-                except (sqlite3.Error, ValueError) as exc:
-                    out.append(finding("budget", ERROR, f"Budget check failed: {exc}", "icm-core index"))
+                except (OSError, sqlite3.Error, ValueError, TypeError):
+                    out.append(finding("budget", ERROR, "Budget check failed", "icm-core index"))
             if routing and healthy:
                 try:
                     out.extend(lint.run(session, finding, WARN, INFO, OK))
-                except (sqlite3.Error, ValueError) as exc:
-                    out.append(finding("routing", ERROR, f"Routing lint failed: {exc}", "icm-core index"))
+                except (OSError, sqlite3.Error, ValueError, TypeError):
+                    out.append(finding("routing", ERROR, "Routing lint failed", "icm-core index"))
             # MCP self-test, in process: initialize, list tools, route /help.
             server = Server(session)
             init = server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize",
@@ -99,8 +108,8 @@ def run(library=None, state=None, home=None, routing=False, cover=False, as_of=N
     if cover:
         try:
             out.extend(coverage.run(session, as_of, private))
-        except (OSError, ValueError) as exc:
-            out.append(finding("coverage", ERROR, f"Coverage check failed: {exc}", "icm-core check"))
+        except (OSError, ValueError):
+            out.append(finding("coverage", ERROR, "Coverage check failed", "icm-core check"))
     if home:
         found = integrate.status(home)
         for client, files in found.items():

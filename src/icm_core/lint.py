@@ -116,8 +116,8 @@ def run(session, finding, warn, info, ok):
     try:
         st = enrich.status(session.library, session.profile.compiled, session.profile.messages["rules_label"],
                            session.profile.private)
-    except ValueError as exc:
-        out.append(finding("routing", "error", f"{session.profile.compiled} invalid: {exc}",
+    except ValueError:
+        out.append(finding("routing", "error", "Could not check compiled metadata or library",
                            "Fix or delete the file, then icm-core enrich"))
         return out
     if not st["present"]:

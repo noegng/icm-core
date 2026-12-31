@@ -106,7 +106,15 @@ _SECTION_KEYS = {
 
 
 class ProfileError(ValueError):
-    pass
+    public_message = "Invalid library profile. Check icm.toml and its permissions."
+
+
+class OptionError(ProfileError):
+    """Fixed option diagnostics with no source paths, patterns or configured values."""
+
+    def __init__(self, source, message):
+        super().__init__(f"{source}: {message}")
+        self.public_message = message
 
 
 def _strings(value, where):
@@ -167,6 +175,7 @@ class Profile:
                 expected = type(defaults.get(key, ""))
                 if not isinstance(value, expected) or (expected is list and not all(isinstance(v, str) for v in value)):
                     raise ProfileError(f"{source}: {table}.{key} must be a {'list of strings' if expected is list else 'string'}")
+        self.settings = data
         self.source = source
         self.budget = merged["budget"]
         self.root_on_miss = merged["root_on_miss"]
@@ -177,7 +186,7 @@ class Profile:
             raise ProfileError(f"{source}: hint_on_miss must be a boolean")
         self.atlas3 = merged["atlas3"]
         if type(self.atlas3) is not bool:
-            raise ProfileError(f"{source}: atlas3 must be a boolean")
+            raise OptionError(source, "atlas3 must be a boolean")
         self.hint_count = merged["hint_count"]
         if type(self.hint_count) is not int or not 1 <= self.hint_count <= 5:
             raise ProfileError(f"{source}: hint_count must be an integer between 1 and 5")
@@ -201,8 +210,8 @@ class Profile:
         if fb["mode"] == "select" and fb["kind"] != "logistic":
             raise ProfileError(f"{source}: fallback.mode = \"select\" requires kind = \"logistic\"")
         if self.atlas3 and fb["kind"] == "logistic" and fb["mode"] == "select":
-            raise ProfileError(
-                f"{source}: atlas3 cannot be combined with fallback.kind = \"logistic\" and fallback.mode = \"select\""
+            raise OptionError(
+                source, "atlas3 cannot be combined with fallback.kind = \"logistic\" and fallback.mode = \"select\""
             )
         _strings(fb["command"], "fallback.command")
         if any(not arg for arg in fb["command"]):

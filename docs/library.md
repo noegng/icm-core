@@ -10,6 +10,41 @@ paid on every selection below them.
 `required_for` on a `CONTEXT.md` makes its rules mandatory as soon as one of the
 phrases appears in the request, whatever card is selected.
 
+## Automatic updates
+
+The first CLI request builds an index for the selected folder. Use a
+dedicated library with a trusted profile. Its files, compiled metadata
+and cache can contain private text. Keep them out of source control.
+No tags or front matter are required.
+
+Before routing, search or a section read, Core compares the indexed content
+with the current files, including inherited rules, compiled metadata and
+section IDs. It checks again before returning the result. Preserving a
+file’s timestamp and length does not bypass the check. Reads scale with
+library size. Only changed records are rewritten, including the children
+of a changed parent. Renaming a file changes its section IDs.
+
+- The CLI maintains SQLite in the state directory. Use a separate writable
+  `--state` for a read-only library. If storage is read-only, a request
+  may work from a temporary in-memory copy. Nothing is persisted there.
+- MCP and hooks need an initial cache. Run the first CLI request before
+  attaching a client. They apply changes in memory on every request.
+  Running the CLI again saves the updates for future requests.
+- If a request races with an edit, retry on a stable folder. Core cannot
+  lock your editor or revoke text already sent to a client. To replace a
+  set of files or change permissions, pause clients during the change.
+- A profile change requires checking the settings and restarting long-lived
+  clients. After changing private prefixes, explicitly run
+  `icm-core --library DIR --state STATE index --no-catalogs` first.
+  Never relax access or delete the profile to fix an error.
+- If the cache is locked, retry. For invalid Markdown, fix the source.
+  For a damaged or foreign cache, use a fresh, private state folder and
+  run the same index command with the new path. Keep that path in every
+  client. Do not copy a cache between libraries.
+- A missing or invalid rule set can produce an error or a generic hook
+  notice. Pause on an error, a blocked result or a required rule that
+  did not fit. Do not infer permission from a silent hook.
+
 ## Cards and sections
 
 Any other `.md` file is a card. The text before the first `## ` heading is the
@@ -82,8 +117,7 @@ never hide the card and are reported by `check` and `doctor --coverage`.
 The MCP tools take `include_history`, `as_of` and `scopes`. `icm_read_section`
 reads any public id and says whether the rule is `current`. Hooks only inject
 rules in force. To weaken the filter for a whole library, see
-[`[lifecycle]`](profile.md#lifecycle-selection). After adding fields, run
-`icm-core index`. The [measurements](../benchmark/lifecycle/RESULTS.md) show what
+[`[lifecycle]`](profile.md#lifecycle-selection). Changes apply on the next request. The [measurements](../benchmark/lifecycle/RESULTS.md) show what
 each step brings.
 
 ## Keep shared rules short
@@ -199,11 +233,11 @@ the SHA-256 of the section text it was computed from.
 * `icm-core distill ID REQUEST` records a validated routing decision as an
   intent of a section. Distilled intents survive later `enrich` runs.
 
-Run `icm-core index` after `enrich` or `distill`.
+The next request picks up valid compiled metadata after `enrich` or `distill`.
 
 ## Catalogues
 
-`icm-core index` writes `INDEX.md` in each folder, starting with
+Normal requests leave catalogues alone. The optional `icm-core index` writes `INDEX.md` in each folder, starting with
 `<!-- icm:catalogue-v1 -->`. An `INDEX.md` without that marker is treated as
 hand-written and protected: indexing stops instead of overwriting it.
 

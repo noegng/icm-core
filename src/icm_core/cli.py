@@ -19,18 +19,11 @@ from .text import words
 
 EXAMPLE = Path(__file__).resolve().parent / "example_library"
 
-SKELETON_CONTEXT = """---
-description: "Rules that apply to every request routed in this library."
----
-# My library
+SKELETON_CONTEXT = """# My library
 
 Keep answers short. Check sources and say what was not verified.
 """
-SKELETON_CARD = """---
-description: "How to review a pull request."
-tags: [review, pull request, code review]
----
-# Review a pull request
+SKELETON_CARD = """# Review a pull request
 
 ## Checklist
 
@@ -41,7 +34,13 @@ Read the linked issue first. Run the tests locally. Comment on behaviour, not st
 def build_parser():
     common = argparse.ArgumentParser(add_help=False)
     for parser, default in ((None, None), (common, argparse.SUPPRESS)):
-        target = parser or argparse.ArgumentParser(prog="icm-core", description="Route only the rules a request needs.")
+        target = parser or argparse.ArgumentParser(
+            prog="icm-core", formatter_class=argparse.RawDescriptionHelpFormatter,
+            description="Find the Markdown rules for a request. The local index updates automatically.\n"
+                        "  icm-core init my-library\n"
+                        '  icm-core --library my-library --state my-library/.icm route "review this pull request"\n'
+                        "  Edit the Markdown files and ask again.",
+        )
         target.add_argument("--library", default=default,
                             help="library folder (default: $ICM_LIBRARY, config, or current folder)")
         target.add_argument("--state", default=default, help="index folder (default: LIBRARY/.icm)")
@@ -50,7 +49,7 @@ def build_parser():
         if parser is None:
             p = target
     p.add_argument("--version", action="version", version=f"icm-core {__version__}")
-    sub = p.add_subparsers(dest="command", required=True)
+    sub = p.add_subparsers(dest="command", required=True, metavar="COMMAND", title="Commands")
     original = sub.add_parser
 
     def add_parser(name, **kw):
@@ -58,17 +57,9 @@ def build_parser():
         return original(name, parents=[common], **kw)
 
     sub.add_parser = add_parser
-    s = sub.add_parser("init", help="create a library skeleton")
+    s = sub.add_parser("init", help="start a folder with two Markdown files")
     s.add_argument("dir")
     s.add_argument("--example", action="store_true", help="copy the fictional example library")
-    s = sub.add_parser("index", help="refresh the index and the INDEX.md catalogues")
-    s.add_argument("--no-catalogs", action="store_true")
-    sub.add_parser("check", help="validate the library and report stale catalogues")
-    s = sub.add_parser("search", help="rank sections (no routing filters)")
-    s.add_argument("query", nargs="+")
-    s.add_argument("--limit", type=int, default=10)
-    s.add_argument("--private", action="store_true", help="include private prefixes")
-    lifecycle_args(s)
     s = sub.add_parser("route", help="prepare the bounded context for a request")
     s.add_argument("query", nargs="+")
     s.add_argument("--budget", type=int)
@@ -78,6 +69,14 @@ def build_parser():
     s.add_argument("--explain", action="store_true", help="say why each candidate was kept or dropped")
     s.add_argument("--receipt", metavar="FILE", help="write a replayable receipt (without the request)")
     s.add_argument("--with-request", action="store_true", help="also store the request text in the receipt")
+    s = sub.add_parser("index", help="refresh the index and the INDEX.md catalogues")
+    s.add_argument("--no-catalogs", action="store_true")
+    sub.add_parser("check", help="validate the library and report stale catalogues")
+    s = sub.add_parser("search", help="rank sections (no routing filters)")
+    s.add_argument("query", nargs="+")
+    s.add_argument("--limit", type=int, default=10)
+    s.add_argument("--private", action="store_true", help="include private prefixes")
+    lifecycle_args(s)
     s = sub.add_parser("replay", help="route again from a receipt and compare the decision")
     s.add_argument("receipt")
     s.add_argument("query", nargs="*", help="the request, unless the receipt holds it")
@@ -239,6 +238,7 @@ def evaluate(session, cases, budget, out, as_json):
             exact += int(target == got)
             rows.append({"query": query, "got": sorted(got), "missing": sorted(target - got),
                          "extra": sorted(got - target)})
+        session.require_current(db)
     summary = {"cases": len(cases), "exact": exact, "expected": total, "found": hits, "extra": extra,
                "median_ms": round(statistics.median(times), 2) if times else 0, "backend": backend}
     if as_json:
@@ -280,7 +280,7 @@ def main(argv=None, out=None):
     try:
         if args.command == "init":
             target = init(args.dir, args.example)
-            out.write(f"Library created in {target}. Next: icm-core --library {target} index\n")
+            out.write(f"Library created in {target}. Edit the Markdown, then use route.\n")
             return 0
         if args.command == "hook":
             return hooks.main(args.client, args.library, args.state)
@@ -291,7 +291,14 @@ def main(argv=None, out=None):
             done = backends.setup_model(tokens=not args.no_tokens)
             out.write(("Downloaded: " + ", ".join(done) if done else "Already present.") + "\n")
             return 0
-        session = Session(args.library, args.state, args.backend)
+        try:
+            session = Session(args.library, args.state, args.backend)
+        except SetupError:
+            raise
+        except ProfileError as exc:
+            raise SetupError(exc.public_message) from None
+        except (OSError, ValueError, TypeError):
+            raise SetupError("Check --library, CONTEXT.md and your local configuration.") from None
         if args.command == "index":
             out.write(json.dumps(session.index(write_catalogs=not args.no_catalogs)) + "\n")
             return 0
@@ -324,13 +331,13 @@ def main(argv=None, out=None):
             out.write(json.dumps({k: (len(v) if isinstance(v, list) and k != "failed" else v)
                                   for k, v in report.items()}, ensure_ascii=False) + "\n")
             if not args.dry_run:
-                out.write("Next: icm-core index\n")
+                out.write("New metadata applies on the next request.\n")
             return 1 if report["failed"] else 0
         if args.command == "distill":
             entry = enrich.distill(session.library, session.profile.compiled, args.id, " ".join(args.request),
                                    rules_label=session.profile.messages["rules_label"],
                                    private=session.profile.private)
-            out.write(f"{args.id}: {len(entry['distilled'])} distilled intent(s). Next: icm-core index\n")
+            out.write(f"{args.id}: {len(entry['distilled'])} distilled intent(s). Ready for the next request.\n")
             return 0
         if args.command == "mcp":
             return mcp_server.serve(session)
@@ -352,6 +359,7 @@ def main(argv=None, out=None):
             with closing(db):
                 exclude = () if args.private else session.profile.private
                 ranked = router.rank(" ".join(args.query), exclude=exclude)[: args.limit]
+                session.require_current(db)
                 out.write(json.dumps(ranked, ensure_ascii=False, indent=2) + "\n")
             return 0
         if args.command == "route":
@@ -368,6 +376,9 @@ def main(argv=None, out=None):
             else:
                 result = session.route(query, budget, args.private, history=args.history, as_of=args.as_of,
                                        scopes=args.scope, explain=args.explain)
+            if session.temporary:
+                sys.stderr.write("Temporary index only. Before attaching clients, run icm-core index "
+                                 "--no-catalogs with a writable --state.\n")
             show_route(result, args.json, out)
             if not args.json:
                 show_reasons(result, out)

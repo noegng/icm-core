@@ -5,15 +5,17 @@
 * Hermes Agent: ``pre_llm_call`` (``extra.user_message`` in, ``{"context": ...}`` out).
 
 The hook never reads transcripts, never writes, never logs the request and
-stays silent on any error so that the client turn goes on.
+reports refresh failures without paths. Unsafe state bindings stay silent.
 """
 
 import json
 import re
+import sqlite3
 import sys
 from pathlib import Path
 
 from .app import Session
+from .maintenance import UnsafeState
 
 EVENT = "UserPromptSubmit"
 MAX_INPUT = 1_048_576
@@ -64,7 +66,12 @@ def prepare(query, session):
         return _injection(LONG_NOTICE)
     if not query:
         return None
-    result = session.route(query, withheld=False)  # the hook injects current guidance only
+    try:
+        result = session.reader().route(query, withheld=False)
+    except UnsafeState:
+        raise
+    except (sqlite3.Error, OSError, ValueError, TypeError):
+        return _injection("ICM rules unavailable. Check access and run icm-core index --no-catalogs before acting.")
     if result.get("blocked"):
         return _injection(result["incertain"][0])
     body = result["contexte"]

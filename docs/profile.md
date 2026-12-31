@@ -262,7 +262,8 @@ clause already routed.
 
 ## State and privacy
 
-Use the same library and state arguments for indexing and every client.
+Use the same library and state arguments for the first CLI request and every client.
+See [automatic updates](library.md#automatic-updates) for routine changes.
 These commands keep all generated state outside the library.
 
 ```sh

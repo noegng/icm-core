@@ -140,7 +140,7 @@ def command_index(docs, view=None):
     return commands, manual
 
 
-def scan(root, words, rules_label="Rules", compiled=None):
+def scan(root, words, rules_label="Rules", compiled=None, *, check_catalogs=True):
     """Return (records, catalogs) for the library rooted at ``root``.
 
     ``compiled`` maps section ids to ``icm.compiled.json`` entries; stale ones are ignored. Hand-written
@@ -177,8 +177,8 @@ def scan(root, words, rules_label="Rules", compiled=None):
                 life = lifecycle.inherit(inherited, card["lifecycle"])
                 if not card["body"]:
                     raise ValueError(f"{p} is empty")
+                path = p.relative_to(root).as_posix()
                 for i, (heading, content) in enumerate(sections(card["body"])):
-                    path = p.relative_to(root).as_posix()
                     key = f"{path}#{i}"
                     extra = compiled.get(key) or {}
                     if extra and extra.get("source_digest") != content_digest(path, name, heading, summary, content):
@@ -215,7 +215,8 @@ def scan(root, words, rules_label="Rules", compiled=None):
             mark = f" ({life['status']})" if life.get("status") in lifecycle.RETIRED else ""
             links.append(f"- [{name}]({url}) — {summary}{mark}")
         out = folder / "INDEX.md"
-        if out.is_symlink() or (out.exists() and not out.read_text(encoding="utf-8").startswith(MARK)):
+        if check_catalogs and (out.is_symlink() or
+                               (out.exists() and not out.read_text(encoding="utf-8").startswith(MARK))):
             raise ValueError(f"Hand-written index protected: {out}")
         catalogs[out] = "\n".join(links) + "\n"
         return ctx["title"], ctx["description"], inherited

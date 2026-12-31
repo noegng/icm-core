@@ -11,9 +11,10 @@ import os
 import tomllib
 from collections import Counter
 from contextlib import closing
+from copy import copy
 from pathlib import Path
 
-from . import backends, enrich, lifecycle, receipt, store
+from . import backends, enrich, lifecycle, maintenance, receipt, store
 from .engine import Router
 from .profile import load as load_profile
 
@@ -33,11 +34,11 @@ def read_config():
         return {}
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
-    except tomllib.TOMLDecodeError as exc:
-        raise SetupError(f"{path}: {exc}") from None
+    except tomllib.TOMLDecodeError:
+        raise SetupError("Invalid local configuration. Check config.toml.") from None
     unknown = set(data) - {"library", "state", "backend"}
     if unknown:
-        raise SetupError(f"{path}: unknown keys {sorted(unknown)}")
+        raise SetupError("Unknown configuration option. Check config.toml.")
     return data
 
 
@@ -47,7 +48,7 @@ def resolve_library(arg=None):
         if value:
             path = Path(value).expanduser().resolve()
             if not (path / "CONTEXT.md").is_file():
-                raise SetupError(f"No CONTEXT.md in {path}: not an ICM library.")
+                raise SetupError("No CONTEXT.md in this folder. Check --library or run icm-core init DIR in a new folder.")
             return path
     cwd = Path.cwd()
     if (cwd / "CONTEXT.md").is_file():
@@ -75,6 +76,8 @@ class Session:
     """A library, its profile, its index and the matching encoder."""
 
     def __init__(self, library=None, state=None, backend=None):
+        self.read_only = False
+        self.temporary = False
         self.library = resolve_library(library)
         self.state = resolve_state(self.library, state)
         self.index_path = self.state / "index.sqlite"
@@ -122,15 +125,19 @@ class Session:
                                self.compiled(), self.profile.anchors)
 
     def _check_profile(self):
-        if self.profile.private != load_profile(self.library).private:
-            raise SetupError("The private prefixes changed. Reindex and restart this session.")
+        with maintenance.safe_errors():
+            if self.profile.settings != load_profile(self.library).settings:
+                raise maintenance.Unavailable(maintenance.RESTART)
 
     def stored_backend(self, db):
         self._check_profile()
         meta = dict(db.execute("SELECT key,value FROM meta"))
-        store.check_library(meta, self.library)
+        try:
+            store.check_library(meta, self.library)
+        except ValueError as exc:
+            raise maintenance.UnsafeState(str(exc)) from None
         if meta.get("private") != json.dumps(sorted(self.profile.private)):
-            raise SetupError("The private prefixes differ from the index. Check icm.toml and run 'icm-core index'.")
+            raise maintenance.Unavailable(maintenance.RESTART)
         if meta.get("backend") not in {"lexical", "e5"}:
             raise SetupError("Unknown index backend. Run 'icm-core index'.")
         return meta["backend"]
@@ -140,18 +147,26 @@ class Session:
         selection = "dated" if as_of else self.profile.lifecycle["selection"]
         return lifecycle.View(selection, as_of or lifecycle.today(), bool(as_of), history, tuple(scopes))
 
+    def reader(self):
+        """Use a private working copy for maintenance in clients and diagnostics."""
+        if self.read_only:
+            return self
+        session = copy(self)
+        session.read_only = True
+        return session
+
     def open_index(self):
-        """Open the index read-only on one snapshot, policy checked. Return (db, backend)."""
-        db = store.connect(self.index_path, read_only=True)
-        try:
-            db.execute("BEGIN")  # Keep policy checks and every subsequent read on the same snapshot.
-            return db, self.stored_backend(db)
-        except Exception:
-            db.close()
-            raise
+        return maintenance.open_current(self, resolve_backend)
+
+    def require_current(self, db):
+        """Check again before releasing a result that may have taken time to compute."""
+        with maintenance.safe_errors():
+            if not maintenance.current(self, db, self.stored_backend(db)):
+                raise maintenance.Unavailable(maintenance.RETRY)
+            self._check_profile()
 
     def open_router(self, with_fallback=False, view=None):
-        """Open the index read-only and return (db, router, backend).
+        """Prepare a fresh read snapshot and return (db, router, backend).
 
         Only routing asks for the optional second stage; search, reads and lints never build it.
         """
@@ -193,6 +208,7 @@ class Session:
                 found = self._withheld(db, router, query, exclude)
                 if found:
                     result["withheld"] = found
+            self.require_current(db)
             index = receipt.index_digest(db) if digest else None
             if explain and not result.get("blocked"):
                 left = Counter(why for k, why in router.withheld.items() if not (exclude and k.startswith(exclude)))
