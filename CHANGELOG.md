@@ -2,11 +2,11 @@
 
 ## 0.2.1 (2026-12-31)
 
-* **Privacy fix.** A request that needs a restricted rule or parent could
-  receive partial guidance or expose private context. The router now withholds
-  context when it detects an inaccessible requirement. Check `blocked` in
-  CLI JSON and MCP results before acting. A blocked request requires a stop
-  even if part of the request was public. Do not retry with private access
+* **Privacy fix.** In 0.1.0 and 0.2.0, an MCP section read could expose
+  restricted parent text. Upgrade to 0.2.1 and restart connected clients.
+  The router also withholds context when it detects an inaccessible
+  requirement. Check `blocked` in CLI JSON and MCP results before acting.
+  Stop the whole task on a blocked result. Do not retry with private access
   automatically. See [client handling](docs/library.md#client-handling-in-021).
 * Commands that also list themselves as supplements keep their place and
   undergo the same access and budget checks as other commands.
@@ -17,6 +17,8 @@
   before writing hooks or TOML. Codex still requires manual hook approval.
 * `integrate hermes --yaml mcp` and `integrate hermes --yaml hook` print
   individual configuration fragments for manual review and merging.
+* The source distribution now includes the fixtures and scripts needed to
+  run the test suite with `python -I scripts/run_tests.py`.
 
 ## 0.2.0 (2026-12-29)
 

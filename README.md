@@ -1,4 +1,4 @@
-![ICM Core: route only the rules a request needs](https://github.com/noegng/icm-core/raw/main/docs/banner.png)
+![ICM Core: route only the rules a request needs](https://github.com/noegng/icm-core/raw/v0.2.1/docs/banner.png)
 
 # ICM Core
 
@@ -11,12 +11,12 @@ for each turn — *which instructions should the agent see right now?*
 The host still runs the agent. ICM Core neither edits your project nor checks
 whether the agent followed the instructions.
 
-[Try it locally](#quickstart) · [See the scoring rules](#how-routing-works) · [Connect a client](docs/clients.md)
+[Try it locally](#quickstart) · [See the scoring rules](#how-routing-works) · [Connect a client](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md)
 
 > The default router runs locally without a model service or a request log.
-> If a required rule is private, check the [access result](docs/library.md#client-handling-in-021)
-> before acting. See the [changelog](CHANGELOG.md) for upgrade notes.
-> Licensed under [Apache-2.0](LICENSE). Method credits in [Origins](#origins).
+> If a required rule is private, check the [access result](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#client-handling-in-021)
+> before acting. See the [changelog](https://github.com/noegng/icm-core/blob/v0.2.1/CHANGELOG.md) for upgrade notes.
+> Licensed under [Apache-2.0](https://github.com/noegng/icm-core/blob/v0.2.1/LICENSE). Method credits in [Origins](#origins).
 
 ## The workflow
 
@@ -34,7 +34,7 @@ flowchart TD
     I --> K["Agent can proceed or ask for clarification"]
 ```
 
-**When the rules change**, edit the [library](docs/library.md) and rebuild
+**When the rules change**, edit the [library](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md) and rebuild
 the index. Each `##` heading starts a section. A folder's `CONTEXT.md`
 holds instructions shared by its descendants. The index lets the router look
 up individual sections without sending the full library to the model.
@@ -46,7 +46,7 @@ use `icm_search` and `icm_read_section` to inspect a specific section.
 
 **When a result surprises you**, replay the request with `route --json`.
 Check the selected IDs, the context and the budget. Adjust the card or its
-tags, reindex and add the request to your [evaluation cases](docs/library.md).
+tags, reindex and add the request to your [evaluation cases](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md).
 The router does not learn from conversations automatically.
 
 ## Why
@@ -57,11 +57,11 @@ ICM routes instead: a request about pagination gets the API card, a request abou
 a production deploy gets the deployment rules and the operations checklist, and
 "what is the capital of France?" gets nothing.
 
-The [benchmark](benchmark/README.md) compares no instructions, all instructions and
+The [benchmark](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/README.md) compares no instructions, all instructions and
 ICM routing on synthetic tasks held apart from development. Read its limits before
 quoting a number.
 
-The [follow-up](benchmark/followup/RESULTS.md) tests three changes on 120 new
+The [follow-up](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/followup/RESULTS.md) tests three changes on 120 new
 requests. On a lexical miss you can now opt into the general root rule. It
 reached all 16 missing-policy questions and 28 additional unrelated requests.
 Leave it off for silent misses. Neither global verb suppression nor automatic
@@ -149,7 +149,7 @@ icm-core doctor --coverage                               # expired, orphaned or 
 ```
 
 Cards without these fields behave as before. Private cards stay out, history or
-not. Details: [lifecycle](docs/library.md#lifecycle).
+not. Details: [lifecycle](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#lifecycle).
 
 ## Library format
 
@@ -179,12 +179,12 @@ are never cards. `icm-core index` writes an `INDEX.md` catalogue in each folder.
 Sections whose heading ends with a date, such as `## Lesson: pin the clock (2026-03-14)`,
 are treated as validated lessons when the E5 encoder is enabled.
 
-Details: [docs/library.md](docs/library.md).
+Details: [docs/library.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md).
 
 ## How routing works
 
 The default path is deterministic. It uses SQLite FTS5 and can also use
-a local E5 encoder. The [profile](docs/profile.md) controls optional stages,
+a local E5 encoder. The [profile](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md) controls optional stages,
 including a fallback that can invoke an external command on a miss.
 
 **At index time** (`icm-core index`), each section of each card becomes one
@@ -201,7 +201,7 @@ also gets an embedding of `passage: label + body`.
 **At request time** (`route`, the hook, or MCP `icm_route`):
 
 0. **Only the rules in force are loaded.** Retired and expired cards are removed
-   before anything is scored ([lifecycle](docs/library.md#lifecycle)).
+   before anything is scored ([lifecycle](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#lifecycle)).
 1. **Commands first.** `/help` lists the modes. A known `/name` loads its whole
    card. Short continuations such as "ok" or "continue" return nothing.
 2. **Negations are removed.** A `negation_domains` entry in `icm.toml`, such
@@ -240,7 +240,7 @@ also gets an embedding of `passage: label + body`.
    served when its cosine similarity is at least 0.885 and at least 0.015
    ahead of any other card. The intent is then also flagged as uncertain. With
    `root_on_miss = true`, a lexical miss returns the root `CONTEXT.md` only
-   ([details](docs/profile.md#root-guidance-on-a-miss)).
+   ([details](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#root-guidance-on-a-miss)).
 7. **The context is assembled within the budget.** Intents take turns, one
    selected section at a time. Each section brings its parent `CONTEXT.md`
    rules, added only once. A section that does not fit is listed in
@@ -276,8 +276,8 @@ sections that did not fit, and `contexte` the text sent to the model.
 
 `icm-core search "..."` shows the ranking before selection. `icm-core eval
 cases.json` scores routing against your own expected sections. Field reference
-and catalogues: [docs/library.md](docs/library.md). Library-specific rules:
-[docs/profile.md](docs/profile.md).
+and catalogues: [docs/library.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md). Library-specific rules:
+[docs/profile.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md).
 
 ### Lexical precision filter (opt-in: `atlas3`)
 
@@ -330,32 +330,32 @@ to an intent that selected nothing, so they never replace a confident match:
 
 * **`intents`**: phrasings written on a card, matched with E5 or by stem overlap
   in lexical mode, behind a cosine floor and negative anchors
-  ([details](docs/library.md#implicit-intents)).
+  ([details](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#implicit-intents)).
 * **`icm-core enrich`** compiles tags, weak words and intents into a versioned
   `icm.compiled.json`, either from a local heuristic or an external command you
   choose; front matter wins. `icm-core distill ID "request"` records a
   validated routing as an intent
-  ([details](docs/library.md#compiled-metadata-icmcompiledjson)).
+  ([details](https://github.com/noegng/icm-core/blob/v0.2.1/docs/library.md#compiled-metadata-icmcompiledjson)).
 * **`hint_on_miss`** lists a few candidate cards (descriptions only, within the
   budget) without loading them.
 * **`[fallback]`** asks a local cross-encoder or your own classifier to choose
   among public candidates or none
-  ([details](docs/profile.md#uncertain-clauses-menu-and-second-stage)).
+  ([details](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#uncertain-clauses-menu-and-second-stage)).
 
 `icm-core doctor --routing` lists unreachable cards, label collisions and
-transverse words worth marking weak ([`auto_weak`](docs/profile.md#transverse-words-auto_weak)).
+transverse words worth marking weak ([`auto_weak`](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#transverse-words-auto_weak)).
 On a frozen benchmark of 92 held-out requests, no mechanism met the decision
 rule: intents found 2 of 32 implicit requests with no loss, and the menu listed
 the right card for 23 of the 32 misses
-([results](benchmark/implicit/RESULTS.md)).
-A [later benchmark](benchmark/causes/RESULTS.md) looked for the cause: the best phrasing is often the
+([results](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/implicit/RESULTS.md)).
+A [later benchmark](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/causes/RESULTS.md) looked for the cause: the best phrasing is often the
 right one, but no score separates it safely from a wrong one. With `[intents] menu`,
 such a card is listed, not loaded: 31 of 40 with E5, against 17, and 23 against 9 on
-[new cases](benchmark/addendum/RESULTS.md). There, a small model choosing from the list
+[new cases](https://github.com/noegng/icm-core/blob/v0.2.1/benchmark/addendum/RESULTS.md). There, a small model choosing from the list
 made as many new mistakes as new right picks: try it with your own agent first.
 
 A request can also rule a folder out: "ignore the incident rules". By default only a
-negation next to the word is read; [`negation = "extended"`](docs/profile.md#ruling-a-domain-out-negation)
+negation next to the word is read; [`negation = "extended"`](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#ruling-a-domain-out-negation)
 reads more forms, and stops taking "there is no incident owner" for a refusal.
 
 ## Private content stays outside
@@ -369,7 +369,7 @@ ICM Core ships no personal content. Point it at your library:
   the CLI include them only on explicit request (`include_private`, `--private`).
 
 Library-specific routing rules (homonyms, negated domains, extra pins) also live in
-`icm.toml`, not in the engine: [docs/profile.md](docs/profile.md).
+`icm.toml`, not in the engine: [docs/profile.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md).
 
 Keep the library and its SQLite state out of the source tree. The index
 contains the full text of private cards. Anyone with file access can read
@@ -381,7 +381,7 @@ Give each library its own state directory (default `.icm/` in that library).
 Old indexes need one explicit `icm-core --library DIR index`. On a private
 prefix change, check the profile, reindex and restart long-lived clients.
 After moving a library choose a fresh `--state` directory. See the
-[state and privacy guide](docs/profile.md#state-and-privacy).
+[state and privacy guide](https://github.com/noegng/icm-core/blob/v0.2.1/docs/profile.md#state-and-privacy).
 
 ## Clients
 
@@ -402,7 +402,7 @@ icm-core --library my-library integrate claude-code --home "$HOME" --write  # wr
 `--write` always needs an explicit `--home`, backs up the file once and never adds
 an entry twice. The hook stays silent on short acknowledgements, native slash
 commands, errors and inputs over 1 MiB. Prefix a message with `ICM` to force routing,
-for example `ICM /help`. Details: [docs/clients.md](docs/clients.md).
+for example `ICM /help`. Details: [docs/clients.md](https://github.com/noegng/icm-core/blob/v0.2.1/docs/clients.md).
 
 ## Semantic routing (optional)
 
@@ -460,7 +460,7 @@ icm-architect.
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](https://github.com/noegng/icm-core/blob/v0.2.1/LICENSE) and [NOTICE](https://github.com/noegng/icm-core/blob/v0.2.1/NOTICE).
 
 ## Development
 
@@ -477,4 +477,4 @@ python3 scripts/check_hook_clients.py claude
 python3 scripts/check_hygiene.py          # paths, e-mails, keys and caches
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/noegng/icm-core/blob/v0.2.1/CONTRIBUTING.md).

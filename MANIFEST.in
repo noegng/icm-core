@@ -1,0 +1,22 @@
+# The test modules shipped by setuptools depend on these fixtures and launchers.
+include bin/icm-core
+include scripts/run_tests.py scripts/check_hygiene.py scripts/check_install.py
+include docs/icm.schema.json docs/profile.md
+include tests/helpers.py tests/example_cases.json tests/optional_e5_*.py
+include benchmark/tasks/dev.json benchmark/tasks/test.json
+include benchmark/followup/study.py benchmark/followup/experiment.py benchmark/followup/score.py
+include benchmark/followup/handbooks.json benchmark/followup/observations.json
+include benchmark/followup/dev.tsv benchmark/followup/test.tsv
+
+# Inputs covered by the frozen addendum and its regression tests.
+include benchmark/addendum/FROZEN.json benchmark/addendum/PROTOCOL.md
+include benchmark/addendum/study.py benchmark/addendum/sensitivity.py
+include benchmark/addendum/handbooks.json benchmark/addendum/books.json
+include benchmark/addendum/cards.tsv benchmark/addendum/implicit.tsv
+include benchmark/addendum/requests.tsv benchmark/addendum/sensitivity.json
+include benchmark/implicit/FROZEN.json benchmark/causes/FROZEN.json benchmark/lifecycle/FROZEN.json
+include benchmark/lifecycle/study.py benchmark/lifecycle/books.json benchmark/lifecycle/cards.tsv
+include benchmark/lifecycle/dev.tsv benchmark/lifecycle/test.tsv
+include benchmark/lifecycle/observations.json benchmark/lifecycle/agent.json
+include benchmark/causes/study.py benchmark/causes/handbooks.json benchmark/causes/observations.json
+include benchmark/causes/implicit-test.tsv benchmark/causes/negation-test.tsv benchmark/causes/forms-test.tsv
