@@ -89,7 +89,8 @@ def _scalar(text, line):
 
 def _flow(text, line):
     """Read ``[a, "b # c", 'd']`` followed by an optional comment. Quotes are read before
-    comments, so a ``#`` inside a quoted item is kept, as YAML does."""
+    comments, so a ``#`` inside a quoted item is kept, as YAML does. Empty lists and
+    trailing commas are allowed, but a missing entry such as ``[a,,b]`` is rejected."""
     body = text.strip()[1:].lstrip()
     items = []
     while True:
@@ -106,6 +107,8 @@ def _flow(text, line):
             if cut < 0:
                 raise FrontMatterError(f"line {line}: flow lists must open and close on one line")
             chunk, body = body[:cut], body[cut:]
+            if not chunk.strip():
+                raise FrontMatterError(f"line {line}: missing entry in flow list")
             if "[" in chunk or re.search(r"(^|\s)#", chunk):
                 raise FrontMatterError(f"line {line}: nested lists or comments inside a flow list are not supported")
             value = _plain(chunk, line)

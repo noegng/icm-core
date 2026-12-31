@@ -129,8 +129,16 @@ def inherit(folder, own):
 
 def overlap(one, other):
     """Whether two validity windows share a day."""
-    return (one.get("valid_from", "") <= other.get("valid_until", "9999-12-31")
-            and other.get("valid_from", "") <= one.get("valid_until", "9999-12-31"))
+    def empty(window):
+        start = window.get("valid_from") or ""
+        end = window.get("valid_until") or ""
+        return bool(start) and bool(end) and start > end
+
+    if empty(one) or empty(other):
+        return False
+
+    return ((one.get("valid_from") or "") <= (other.get("valid_until") or "9999-12-31")
+            and (other.get("valid_from") or "") <= (one.get("valid_until") or "9999-12-31"))
 
 
 def retired(doc):

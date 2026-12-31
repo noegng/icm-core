@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* Report the line number for missing items in front matter lists such as
+  `[a,,b]`. Empty lists, quoted empty strings and trailing commas remain valid.
+* Avoid false command conflicts when a card and its parent folder have
+  no valid day in common. A single shared day still counts as an overlap.
+
 ## 0.2.1 (2026-12-31)
 
 * **Privacy fix.** In 0.1.0 and 0.2.0, an MCP section read could expose
