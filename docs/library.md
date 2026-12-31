@@ -206,3 +206,46 @@ Run `icm-core index` after `enrich` or `distill`.
 `icm-core index` writes `INDEX.md` in each folder, starting with
 `<!-- icm:catalogue-v1 -->`. An `INDEX.md` without that marker is treated as
 hand-written and protected: indexing stops instead of overwriting it.
+
+### When a required dependency is unavailable
+
+A private prefix controls access. It does not cancel an active obligation.
+For example, if a public request activates rules in a restricted folder,
+the router returns no context for the entire request, including other intents.
+The JSON result has `blocked: true`, one generic notice in `incertain`, zero
+tokens and no selections, traces or paths. The hook passes on only that
+notice. The client must pause before acting. A hook cannot enforce that pause.
+
+This applies to matches in the current routing view, including mandatory
+cards, active pins and supplements, parent rules and inseparable sections.
+It does not activate rules for an unrelated request, a declined topic removed
+by the parser, a card outside the current view, or a hypothetical addition.
+Normal budget reporting still applies to visible obligations. Explicit
+private access is a separate choice. A direct MCP section read that requests
+an unavailable parent returns a generic error. A public section can still be
+read without its parents by setting `include_parents` to false.
+
+Receipts record only the extra flag `blocked: true` for this outcome, so
+replay can distinguish it from a miss. If public mandatory folder rules
+alone exceed the budget, routing can stop before ranking any cards. That
+outcome retains the existing public budget warning and returns no context.
+
+Access checks cover every recognized obligation, even when the same card
+also ranks independently. They preserve the existing public ranking and
+budget decisions. If allocation stops at a budget warning, a later optional
+card that is never reached cannot replace that warning with an access block.
+
+#### Client handling in 0.2.0 with the maintenance patch
+
+Use `icm-core route --json` or MCP `icm_route`. A successful CLI exit or a
+successful MCP tool call only means the request ran. Check `blocked` before
+using any context. If true, stop the whole task, including public parts.
+Do not retry with private access automatically. If the field is absent,
+still check budget warnings, uncertainty and errors. Hook clients should
+also treat the generic hook notice as a stop signal.
+
+MCP accepts queries up to 2,000 characters. Hooks sample longer prompts
+(the first 1,350 and last 649 characters), ignore events over 1 MiB and
+can stay silent on errors or skipped prompts. A rule in omitted text can
+be missed. For a completeness check, route the full request through the
+CLI before acting. Do not treat hook silence or search results as clearance.

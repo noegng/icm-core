@@ -11,6 +11,7 @@ from contextlib import closing
 
 from . import __version__, lifecycle
 from .app import Session
+from .engine import BLOCKED_NOTICE
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_QUERY = 2000
@@ -182,6 +183,8 @@ class Server:
             out = {"id": key, **{k: doc[k] for k in ("path", "title", "heading")},
                    **self._lifecycle(doc, self.session.view(), exclude), "body": doc["body"]}
             if parents:
+                if any(p.startswith(exclude) for p, _ in doc["parents"]):
+                    raise ToolError(BLOCKED_NOTICE)
                 out["parents"] = [{"path": p, "rules": r} for p, r in doc["parents"]]
             return out
         raise ToolError(f"Unknown tool: {name}")

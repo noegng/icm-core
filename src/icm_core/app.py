@@ -189,12 +189,12 @@ class Session:
             exclude = () if include_private else self.profile.private
             clauses = [] if explain else None
             result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude, explain=clauses)
-            if withheld and router.withheld:
+            if withheld and router.withheld and not result.get("blocked"):
                 found = self._withheld(db, router, query, exclude)
                 if found:
                     result["withheld"] = found
             index = receipt.index_digest(db) if digest else None
-            if explain:
+            if explain and not result.get("blocked"):
                 left = Counter(why for k, why in router.withheld.items() if not (exclude and k.startswith(exclude)))
                 result["explain"] = {"view": view.describe(), "sections_considered": sum(
                     not (exclude and k.startswith(exclude)) for k in router.docs),
@@ -209,7 +209,8 @@ class Session:
         They go through the same private, negation and trigger rules as any card, and only
         their ids and reasons are returned: the caller has to ask for history to read them.
         """
-        shadow = Router(db, router.encode, self.profile, view=router.view, left_out=True)
+        shadow = Router(db, router.encode, self.profile, view=router.view, left_out=True,
+                        withheld_exclude=exclude)
         chosen = shadow.route(query, 1, lambda text: 0, exclude=exclude)["selection"]
         out = []
         for key in dict.fromkeys(item["id"] for item in chosen):

@@ -105,6 +105,9 @@ def auto_weak_words(label_df, settings):
     return frozenset(w for w, (_, folders) in data["words"].items() if folders >= need)
 
 
+BLOCKED_NOTICE = "Cannot prepare context. Check the request before acting."
+
+
 class Router:
     """Routes over the cards ``view`` admits (by default the current ones, as of today).
 
@@ -112,7 +115,8 @@ class Router:
     used to tell a caller that a retired card would have answered.
     """
 
-    def __init__(self, db, encode=None, profile=None, fallback=None, view=None, left_out=False):
+    def __init__(self, db, encode=None, profile=None, fallback=None, view=None, left_out=False,
+                 withheld_exclude=()):
         self.db, self.encode, self.fallback = db, encode, fallback
         self.profile = profile or Profile()
         self.view = view or lifecycle.View(self.profile.lifecycle["selection"])
@@ -125,6 +129,14 @@ class Router:
             rows = [r for r in rows if (r[0] in self.withheld) == left_out]
             self.docs = {k: self.docs[k] for k, *_ in rows}
             self.terms = self._own_terms()
+        # Resolve ranking statistics and command ownership on the full view.
+        # Hiding an archived owner must not reassign its alias to another card.
+        self.commands, self.manual = command_index(self.docs, self.view)
+        if left_out and withheld_exclude:
+            rows = [r for r in rows if not r[0].startswith(withheld_exclude)]
+            self.docs = {k: self.docs[k] for k, *_ in rows}
+            self.commands = {alias: k for alias, k in self.commands.items() if k in self.docs}
+            self.manual.intersection_update(self.docs)
         self.semantic = encode is not None
         if self.semantic and rows:
             import numpy as np
@@ -134,9 +146,10 @@ class Router:
         self.labels = {k: words(r["label"]) for k, r in self.docs.items()}
         self.weak = {k: words(" ".join(r.get("weak", []))) for k, r in self.docs.items()}
         self.triggers = {k: [phrase(t) for t in r.get("triggers", [])] for k, r in self.docs.items()}
-        self.commands, self.manual = command_index(self.docs, self.view)
         self.required, self.scopes, self.mode_rules = {}, {}, {}
         for key, doc in self.docs.items():
+            if left_out and withheld_exclude:
+                doc["parents"] = [(p, rules) for p, rules in doc["parents"] if not p.startswith(withheld_exclude)]
             if doc.get("required_for") and key not in self.manual:
                 terms = doc["required_for"]
                 self.required[key] = [phrase(t) for t in terms if not t.startswith("/")]
@@ -144,6 +157,8 @@ class Router:
                     if mode.startswith("/"):
                         self.mode_rules.setdefault(mode, []).append(key)
             for path, terms in doc.get("scopes", {}).items():
+                if left_out and path.startswith(withheld_exclude):
+                    continue
                 if path not in self.scopes:
                     self.scopes[path] = (dict(doc["parents"])[path], [phrase(t) for t in terms])
         self.examples = {}
@@ -461,7 +476,7 @@ class Router:
     def _visible_commands(self, exclude):
         """Command aliases whose card is not under an excluded (private) prefix."""
         return {alias: key for alias, key in self.commands.items()
-                if not (exclude and self.docs[key]["path"].startswith(exclude))}
+                if not key.startswith(exclude)}
 
     def _public_aliases(self, exclude):
         """Visible public card titles only, keyed by card path."""
@@ -565,6 +580,16 @@ class Router:
         how = selected[0].get("via", "fallback") if selected else "none"
         return {"clause": part, "negated": sorted(negated), "how": how, "candidates": rows}
 
+    @staticmethod
+    def _blocked(budget, explain):
+        """One public outcome, independent of the unavailable dependency."""
+        if explain is not None:
+            explain.clear()
+        return {
+            "blocked": True, "tokens": 0, "budget": budget, "selection": [], "contexte": "",
+            "incertain": [BLOCKED_NOTICE], "hors_budget": [],
+        }
+
     def route(self, query, budget, count, *, exclude=(), explain=None):
         """Return the context for ``query``. ``exclude`` lists private prefixes.
 
@@ -632,13 +657,15 @@ class Router:
             prefix for prefix in negatable
             if prefix in any_neg and not active[prefix] and not (command and command.startswith(prefix))
         }
-        blocks = {
-            path: f"### {path}\n{rules}"
-            for path, (rules, phrases) in self.scopes.items()
-            if not path.startswith(exclude)
-            and any(t in positive_full for t in phrases)
-            and not any(path.startswith(p) for p in global_excluded)
-        }
+        # Match the positive request before applying access restrictions.
+        # A matching scope is active even when the caller cannot read it.
+        blocks = {}
+        for path, (rules, phrases) in self.scopes.items():
+            if not any(t in positive_full for t in phrases):
+                continue
+            if path.startswith(exclude):
+                return self._blocked(budget, explain)
+            blocks[path] = f"### {path}\n{rules}"
         if blocks and count("\n\n".join(blocks.values())) > budget:
             return {
                 "tokens": 0, "budget": budget, "selection": [], "contexte": "",
@@ -664,17 +691,17 @@ class Router:
             requested = {p for p, pattern in prof.negation_targets
                          if p in blocked and p not in unscoped
                          and ((p not in part_neg and pattern.search(normalized_part))
-                              or any(k.startswith(p) and not k.startswith(exclude) for k in required))}
+                              or any(k.startswith(p) for k in required))}
             part_excluded = tuple(sorted(blocked - requested))
             if explain is not None:
                 visible = [p for p in part_excluded if not p.startswith(exclude)]
             all_pinned = [key for key in required if not key.startswith(part_excluded)]
-            pinned = [{"id": key, "required": True} for key in all_pinned if not key.startswith(exclude)]
-            if len(pinned) < len(all_pinned):
-                private_blocked = True
+            if any(key.startswith(exclude) for key in all_pinned):
+                return self._blocked(budget, explain)
+            pinned = [{"id": key, "required": True} for key in all_pinned]
             for rule in prof.scoped_pins:
                 pin, scope = rule["pin"], rule["scope"]
-                if (part_excluded and scope.startswith(part_excluded)) or pin.startswith(exclude):
+                if scope.startswith(part_excluded):
                     continue
                 if pin not in self.docs or not self._scope_active(scope, positive_full, exclude):
                     continue
@@ -682,6 +709,8 @@ class Router:
                 weak = rule["weak_pattern"] and rule["weak_pattern"].search(normalized_part)
                 if not (strong or weak):
                     continue
+                if pin.startswith(exclude):
+                    return self._blocked(budget, explain)
                 entry = {"id": pin, "required": True}
                 if rule["weak_pattern"] is None:
                     pinned.append(entry)
@@ -903,11 +932,15 @@ class Router:
                     candidates.setdefault(group[i]["id"], group[i])
         if atlas_rejected:
             candidates = {k: r for k, r in candidates.items() if k not in atlas_rejected}
+        # Atlas may discard the ranked occurrence of a separately required mode.
+        # Check its active dependencies without changing the public selection.
+        required_ids = {r["id"] for group in groups for r in group if r.get("required")}
+        mandatory = required_ids.copy()
         # A domain card completes a mode only when its scope is active.
         supplements = {}
         for mode, keys in self.mode_rules.items():
             mode_key = self.commands.get(mode)
-            if mode_key not in candidates:
+            if mode_key not in candidates and mode_key not in required_ids:
                 continue
             for key in keys:
                 if (
@@ -918,16 +951,32 @@ class Router:
                 ):
                     continue
                 if any(path in blocks for path in self.docs[key]["scopes"]):
-                    supplements[key] = {"id": key, "required": True}
+                    mandatory.add(key)
+                    if mode_key in candidates:
+                        supplements[key] = {"id": key, "required": True}
         # A supplement completes the task without pushing its ranking out.
         for sid, commands in prof.supplements:
-            if sid in self.docs and not sid.startswith(exclude) and (
+            if sid != command and sid in self.docs and (
                 head in commands or any(t.strip() and t in positive_full for t in self.triggers[sid])
             ):
                 candidates.pop(sid, None)
                 supplements[sid] = {"id": sid, "required": True}
         if supplements:
             candidates = ({command: candidates[command]} if command else {}) | supplements | candidates
+
+        # Access applies to every obligation, even when ranking kept a different
+        # first match or an earlier card exhausts the budget. Preserve ranking.
+        if exclude:
+            mandatory.update(supplements)
+            if command:
+                mandatory.add(command)
+            for key in mandatory:
+                doc = self.docs[key]
+                if (key.startswith(exclude)
+                        or any(path.startswith(exclude) for path, _ in doc["parents"])
+                        or any(ref.startswith(exclude) for ref in self.by_path[doc["path"]]
+                               if ref not in self.examples)):
+                    return self._blocked(budget, explain)
         chosen, skipped = [], []
         for k, r in candidates.items():
             if k.startswith(exclude):
@@ -946,6 +995,10 @@ class Router:
                 bundle = [ref for ref in self.by_path[doc["path"]]
                           if ref == k or (ref not in self.examples and (
                               "command" in r or r.get("required") or doc["path"] not in atlas_rejected_paths))]
+            # Optional cards need their dependencies only if allocation reaches them.
+            if exclude and (any(path.startswith(exclude) for path, _ in doc["parents"])
+                            or any(ref.startswith(exclude) for ref in bundle)):
+                return self._blocked(budget, explain)
             life = doc.get("lifecycle")
             heading = f"### {doc['path']} · {doc['title']}{self.view.note(life, exclude)}\n"
             for ref in sorted(bundle, key=lambda x: int(x.rsplit("#", 1)[1])):

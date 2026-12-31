@@ -63,6 +63,8 @@ def make(result, options, *, engine, index, profile, private, request=None):
             "context_sha256": None if touched else _sha(result["contexte"].encode()),
         },
     }
+    if result.get("blocked"):
+        data["decision"]["blocked"] = True
     if request is not None:
         data["request"] = request
     return data

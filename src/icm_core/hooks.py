@@ -57,6 +57,8 @@ def prepare(query, session):
     if not query:
         return None
     result = session.route(query, withheld=False)  # the hook injects current guidance only
+    if result.get("blocked"):
+        return {"hookSpecificOutput": {"hookEventName": EVENT, "additionalContext": result["incertain"][0]}}
     body = result["contexte"]
     if not body and not result["hors_budget"]:
         return None
