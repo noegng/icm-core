@@ -5,6 +5,7 @@
 * Try a trusted Markdown folder with `icm-core --library DIR preview QUERY`.
   This uses a temporary lexical index and offers setup hints without writing
   to the library. A missing library now points CLI users to preview.
+* Compare Causes against the 0.3.0 engine in a separate replay check. The original historical check still reports differences.
 
 * Try the router in a local browser with `icm-core ui`. Follow included
   sections back to their Markdown, inspect budget exclusions and copy the

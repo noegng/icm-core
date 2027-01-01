@@ -47,3 +47,18 @@ python3 benchmark/bench.py summarize --split test
 
 Re-running overwrites the raw results; `verify` then checks them against the current
 harness. Model outputs can differ slightly across llama.cpp builds and hardware.
+
+### Candidate replay for 0.3.1
+
+From the repository root with the pinned E5 model, run
+`python -IB benchmark/causes/current.py`. This checks the candidate source
+hashes and the complete replay against a separate run of tag v0.3.0
+(5f75a74972b76f409d9c75904b84e0fc0d2e52de). The reference uses SHA-256
+of UTF-8 JSON with sorted object keys, compact separators and literal Unicode.
+It covers all outputs, differences, summary, refusal verdicts and scores
+of archived choices. No model answers are generated.
+
+The original `python -IB benchmark/causes/study.py verify` remains strict
+and fails at bees-n003/L-local. Across 888 rows the nine changed lexical
+rows include four corrected exclusions and five uncertainty-only changes.
+Do not update the historical freeze or derive expected outputs from a candidate.

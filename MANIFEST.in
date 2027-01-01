@@ -20,3 +20,5 @@ include benchmark/lifecycle/dev.tsv benchmark/lifecycle/test.tsv
 include benchmark/lifecycle/observations.json benchmark/lifecycle/agent.json
 include benchmark/causes/study.py benchmark/causes/handbooks.json benchmark/causes/observations.json
 include benchmark/causes/implicit-test.tsv benchmark/causes/negation-test.tsv benchmark/causes/forms-test.tsv
+include benchmark/causes/current.py benchmark/causes/current-0.3.1.json
+include benchmark/causes/PROTOCOL.md benchmark/causes/RESULTS.md benchmark/causes/choices.json benchmark/causes/summary.json benchmark/causes/*-dev.tsv
