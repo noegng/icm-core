@@ -17,10 +17,13 @@ def check(ok, detail):
 
 def main():
     import icm_core
+    from icm_core import ui
 
     prefix = Path(sys.prefix).resolve()
     check(sys.prefix != sys.base_prefix, "Use a fresh virtual environment")
     check(Path(icm_core.__file__).resolve().is_relative_to(prefix), "Expected an installed, non-editable wheel")
+    for asset, _ in ui.ASSETS.values():
+        check((ui.WEB / asset).is_file(), f"Missing playground asset in the installed wheel: {asset}")
     cli = Path(sysconfig.get_path("scripts")) / ("icm-core.exe" if os.name == "nt" else "icm-core")
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp).resolve()

@@ -654,10 +654,11 @@ class Router:
             "incertain": [BLOCKED_NOTICE], "hors_budget": [],
         }
 
-    def route(self, query, budget, count, *, exclude=(), explain=None):
+    def route(self, query, budget, count, *, exclude=(), explain=None, include_sources=False):
         """Return the context for ``query``. ``exclude`` lists private prefixes.
 
         ``explain``, a list, receives one entry per clause. It never holds a private card.
+        ``include_sources`` preserves the final block boundaries for local previews.
         """
         prof = self.profile
         self._check_mode_compatibility()
@@ -1112,6 +1113,11 @@ class Router:
             "hors_budget": skipped,
             "contexte": text,
         }
+        if include_sources:
+            result["sources"] = [
+                {"id": key, "path": self.docs[key]["path"] if key in self.docs else key, "text": value}
+                for key, value in blocks.items()
+            ]
         if trace:
             result["fallback"] = trace
         if prof.hint_on_miss:

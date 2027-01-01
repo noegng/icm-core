@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test a request locally, see which Markdown rules fit your token budget and copy the resulting agent context.">
+  <title>ICM Core | Routing playground</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="test" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9a1.4 1.4 0 0 0 1.3 2h13.4a1.4 1.4 0 0 0 1.3-2l-6-9V3M8 14h8"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M7.5 12c6 0 3-7 9-7m-9 7c6 0 3 7 9 7"/></symbol>
+    <symbol id="miss" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5M8 10.5h5"/></symbol>
+    <symbol id="prompt" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9Zm0 0v6h6M9 13h6m-6 4h4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="/mark.svg" alt="" width="33" height="33">ICM Core</div>
+      <span class="local"><svg aria-hidden="true"><use href="#screen"/></svg><span data-fr="En local">Local only</span></span>
+      <button id="library" class="outline" aria-haspopup="dialog" disabled>
+        <svg aria-hidden="true"><use href="#folder"/></svg><span id="name">Library</span><span id="short-name" aria-hidden="true"></span>
+        <svg class="small" aria-hidden="true"><use href="#down"/></svg>
+      </button>
+      <button id="language" class="quiet"><svg aria-hidden="true"><use href="#globe"/></svg><span>FR</span></button>
+      <button id="theme" class="quiet icon"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 data-fr="Tester le routage">Routing playground</h1>
+    <p class="intro" data-fr="Découvre quelles consignes recevrait ton agent, sans lancer de modèle.">See which instructions your agent would receive without running a model.</p>
+    <noscript>Enable JavaScript in this browser to try the local router.</noscript>
+    <div id="examples" hidden>
+      <span data-fr="Exemples">Try an example</span>
+      <button data-example="0"><svg aria-hidden="true"><use href="#layers"/></svg>Pagination</button>
+      <button data-example="1"><svg aria-hidden="true"><use href="#test"/></svg><span data-fr="Test instable">Flaky test</span></button>
+      <button data-example="2"><svg aria-hidden="true"><use href="#branch"/></svg><span data-fr="Deux tâches">Two tasks</span></button>
+      <button data-example="3"><svg aria-hidden="true"><use href="#miss"/></svg><span data-fr="Hors sujet">No match</span></button>
+    </div>
+    <div id="problem" role="alert" hidden></div>
+
+    <div class="workspace">
+      <div class="left">
+        <form id="request" class="panel" autocomplete="off" novalidate>
+          <div class="row">
+            <label for="query" class="heading"><svg aria-hidden="true"><use href="#prompt"/></svg><span data-fr="Ta demande">Your request</span></label>
+            <button type="button" class="quiet" id="reset"><svg aria-hidden="true"><use href="#reset-icon"/></svg><span data-fr="Réinitialiser">Reset</span></button>
+          </div>
+          <textarea id="query" rows="3" required aria-required="true" aria-describedby="invalid" spellcheck="false" autocapitalize="off"></textarea>
+          <div class="actions">
+            <label for="budget" data-fr="Budget de tokens">Token budget</label>
+            <input id="budget" required aria-required="true" type="number" inputmode="numeric" min="1" step="1" aria-describedby="invalid">
+            <button id="run" type="submit" class="primary" disabled>
+              <svg aria-hidden="true"><use href="#play"/></svg><span data-fr="Tester">Run</span><kbd aria-hidden="true"></kbd>
+            </button>
+          </div>
+          <p id="invalid" role="alert" hidden></p>
+        </form>
+
+        <section class="panel path" aria-labelledby="path-title">
+          <div class="row">
+            <h2 id="path-title"><svg aria-hidden="true"><use href="#branch"/></svg><span data-fr="Sources du contexte">Routing path</span></h2>
+            <span id="total" class="note"></span>
+          </div>
+          <div id="trace"></div>
+          <p id="reason"></p>
+          <details id="why" hidden>
+            <summary><span data-fr="Pourquoi ces règles ?">Why these rules?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div id="evidence"></div>
+          </details>
+        </section>
+      </div>
+
+      <section id="context" class="panel" aria-labelledby="context-title" tabindex="-1">
+        <div class="row context-bar">
+          <h2 id="context-title"><svg aria-hidden="true"><use href="#layers"/></svg><span data-fr="Contexte de l’agent">Agent context</span></h2>
+          <div class="switch" role="group" aria-labelledby="context-title">
+            <button id="preview" aria-pressed="true" data-fr="Aperçu">Preview</button>
+            <button id="raw" aria-pressed="false">Markdown</button>
+          </div>
+          <button id="copy-context" class="outline" disabled>
+            <svg aria-hidden="true"><use href="#copy"/></svg><span data-fr="Copier">Copy</span>
+          </button>
+        </div>
+        <div id="usage" hidden>
+          <div class="row"><span id="usage-name"></span><span id="numbers"></span></div>
+          <progress id="meter" aria-labelledby="usage-name"></progress>
+        </div>
+        <div id="notice" hidden></div>
+        <div id="output"></div>
+        <p id="copy-message" role="status" hidden></p>
+      </section>
+    </div>
+    <p id="status" class="sr" role="status"></p>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row">
+      <h2 id="guide-title" data-fr="Bibliothèque locale">Local library</h2>
+      <button class="quiet icon" id="close-guide" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p id="about"></p>
+    <h3 data-fr="Tester tes propres règles">Try your own rules</h3>
+    <p data-fr="Dans un terminal, crée un dossier d’exemple puis ouvre-le. Si tu as déjà un dossier de confiance avec un fichier CONTEXT.md, utilise seulement la deuxième commande avec ton chemin.">Create a sample folder in a terminal, then open it. Already have a trusted folder with a CONTEXT.md file? Use just the second command with your path.</p>
+    <pre>icm-core init my-library --example
+icm-core ui --library my-library</pre>
+    <p data-fr="Depuis le dépôt, remplace icm-core par ./bin/icm-core. Modifie ensuite un fichier Markdown et teste à nouveau ta demande.">From the repository, use ./bin/icm-core in place of icm-core. Edit a Markdown file and run the same request again.</p>
+    <p data-fr="L’interface utilise le routage lexical. Les règles privées restent exclues. Aucune demande n’est envoyée à un modèle.">The playground uses lexical routing. Private rules stay excluded. Nothing is sent to a model.</p>
+    <p data-fr="Garde le lien pour toi. Arrête le serveur avec Ctrl+C dans le terminal.">Keep the link to yourself. Press Ctrl+C in the terminal to stop the server.</p>
+  </dialog>
+</body>
+</html>

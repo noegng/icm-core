@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "icm-core"
-version = "0.3.0"
+version = "0.3.1"
 description = "Route only the rules an AI coding agent needs for the current request, locally."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -46,4 +46,7 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-icm_core = ["example_library/icm.toml", "example_library/*.md", "example_library/**/*.md"]
+icm_core = [
+    "example_library/icm.toml", "example_library/*.md", "example_library/**/*.md",
+    "web/index.html", "web/app.js", "web/styles.css", "web/mark.svg",
+]

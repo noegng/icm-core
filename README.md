@@ -11,12 +11,68 @@ for each turn — *which instructions should the agent see right now?*
 The host runs the agent. Routing leaves your Markdown alone. By default,
 the CLI keeps a local SQLite index in the library's `.icm/` directory.
 
-[Try it locally](#quickstart) · [Connect a client](https://github.com/noegng/icm-core/blob/v0.3.0/docs/clients.md) · [See the scoring rules](#how-routing-works)
+[Open the playground](#local-playground) · [Try the CLI](#quickstart) · [Connect a client](https://github.com/noegng/icm-core/blob/v0.3.0/docs/clients.md) · [See the scoring rules](#how-routing-works)
 
 > The default router runs locally without a model service or a request log.
 > If a required rule is private, check the [access result](https://github.com/noegng/icm-core/blob/v0.3.0/docs/library.md#client-handling)
 > before acting. See the [changelog](https://github.com/noegng/icm-core/blob/v0.3.0/CHANGELOG.md) for upgrade notes.
 > Licensed under [Apache-2.0](https://github.com/noegng/icm-core/blob/v0.3.0/LICENSE). Method credits in [Origins](#origins).
+
+## Try your own Markdown
+
+From this checkout, try a trusted folder without installing anything or connecting a client.
+
+```sh
+python3 -I bin/icm-core --library ./notes preview "turbine"
+```
+
+Start on a copy. Give each included folder a nonempty `CONTEXT.md` such as
+`# Maintenance rules`. Put the following in `guide.md` and repeat the command.
+
+```markdown
+# Manual
+
+## Turbine
+Inspect the rotor.
+```
+
+Look for “Inspect the rotor.” in the actual context. README.md is skipped.
+A `###` heading stays in the body and does not start a searchable section.
+Preview uses a temporary lexical index, honors access and budget limits, and
+requires fallback to be disabled. It writes no library files. On a miss,
+structural hints are suppressed for libraries with private prefixes.
+Review the result before explicitly connecting any client.
+
+## Local playground
+
+See exactly which instructions an agent would receive before connecting one.
+From this checkout, run the following command using Python 3.11+ with SQLite FTS5.
+The playground requires 0.3.1 or later. Documentation links below refer to the published 0.3.0 baseline.
+
+```sh
+python3 -I bin/icm-core ui
+```
+
+On Windows, use `py -3 -I bin/icm-core ui`. After installing this checkout
+with `python -m pip install .`, use `icm-core ui`.
+
+The browser opens with a real result from the bundled example library.
+Select **Pagination** and follow a file to its instructions. Try a budget
+of 50 tokens, run again, then restore the budget. **Markdown** shows the
+exact text that **Copy** puts on the clipboard. The example rules stay
+in English when you switch the interface to French.
+
+The server listens only on `127.0.0.1` and prints its URL. Use `--no-open`
+to open the link yourself or `--port 8080` to choose a port. Stop it with
+Ctrl+C in the terminal. It needs no web build, model, account or API key.
+
+To try a trusted folder, run `icm-core ui --library ./my-library` and keep
+the full session link private. The UI never picks a library from your
+current directory, environment or CLI config. It reads Markdown on each
+request and uses a separate temporary index, removed on normal shutdown.
+Private prefixes stay excluded. The playground uses lexical routing and
+requires a library without a second-stage fallback. For other backends or
+profiles use the CLI below.
 
 ## Quickstart
 
@@ -394,7 +450,8 @@ icm-core setup-model      # downloads the pinned multilingual E5 small model and
 icm-core --library my-library index --backend e5
 ```
 
-`setup-model` is the only command that uses the network. Files are pinned by SHA-256.
+`setup-model` downloads the optional model files, pinned by SHA-256.
+The playground only serves the local browser on the loopback interface.
 Without the extras, routing is lexical (labels, tags, BM25 over SQLite FTS5) and
 token counts are conservative estimates.
 

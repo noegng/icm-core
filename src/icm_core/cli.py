@@ -2,16 +2,18 @@
 
 import argparse
 import json
+import re
 import shutil
 import sqlite3
 import statistics
 import sys
 import time
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
 from . import __version__, backends, doctor, enrich, graph, hooks, integrate, lifecycle, mcp_server, receipt
-from .app import Session, SetupError
+from .app import MissingLibrary, Session, SetupError
 from .frontmatter import FrontMatterError
 from .library import scan
 from .profile import ProfileError
@@ -36,7 +38,8 @@ def build_parser():
     for parser, default in ((None, None), (common, argparse.SUPPRESS)):
         target = parser or argparse.ArgumentParser(
             prog="icm-core", formatter_class=argparse.RawDescriptionHelpFormatter,
-            description="Find the Markdown rules for a request. The local index updates automatically.\n"
+            description="Try the local example in your browser with icm-core ui.\n\n"
+                        "Find the Markdown rules for a request. The local index updates automatically.\n"
                         "  icm-core init my-library\n"
                         '  icm-core --library my-library --state my-library/.icm route "review this pull request"\n'
                         "  Edit the Markdown files and ask again.",
@@ -60,6 +63,16 @@ def build_parser():
     s = sub.add_parser("init", help="start a folder with two Markdown files")
     s.add_argument("dir")
     s.add_argument("--example", action="store_true", help="copy the fictional example library")
+    # Unlike other commands, the playground never resolves implicit library or state settings.
+    s = original("ui", help="open a local routing playground (example library unless --library DIR)",
+                 description="Try the example in a browser on 127.0.0.1 or pass --library DIR. "
+                             "Uses a temporary lexical index. No --state, private rules or fallback.")
+    s.add_argument("--library", default=argparse.SUPPRESS, help="trusted folder (default: bundled example)")
+    s.add_argument("--port", type=int, default=0, help="loopback port (default: choose an available port)")
+    s.add_argument("--no-open", action="store_true", help="print the local URL without opening a browser")
+    s = sub.add_parser("preview", help="try a trusted --library DIR with a temporary lexical index")
+    s.add_argument("query", nargs="+")
+    s.add_argument("--budget", type=int)
     s = sub.add_parser("route", help="prepare the bounded context for a request")
     s.add_argument("query", nargs="+")
     s.add_argument("--budget", type=int)
@@ -266,6 +279,55 @@ def utf8_pipes(streams=None):
             stream.reconfigure(encoding="utf-8")
 
 
+def preview(args, out):
+    if not args.library or args.state is not None or args.backend is not None:
+        raise SetupError("Use --library DIR preview QUERY without --state or --backend.")
+    root = Path(args.library).expanduser()
+    if not root.is_dir():
+        raise SetupError("--library must point to an existing trusted folder.")
+    context = root / "CONTEXT.md"
+    if context.is_symlink() or not context.is_file():
+        raise SetupError("Expected a regular CONTEXT.md in --library DIR. "
+                         "On a copy, add a nonempty CONTEXT.md to each included folder. "
+                         "README.md is skipped. Use a card such as guide.md with ## headings.")
+    if args.budget is not None and args.budget < 1:
+        raise SetupError("Choose a positive budget.")
+    with tempfile.TemporaryDirectory() as state:
+        session = Session(root, state, "lexical")
+        if session.profile.fallback["kind"] != "none":
+            raise SetupError("Preview requires a library without a fallback.")
+        result = session.route(" ".join(args.query), args.budget)
+        if not result.get("blocked") and not result["selection"]:
+            if not session.profile.private:
+                readme = root / "README.md"
+                if not readme.is_symlink() and readme.is_file():
+                    out.write("README.md is skipped. Copy relevant instructions into guide.md.\n")
+                db, router, _ = session.open_router()
+                with closing(db):
+                    count = sum(nested_headings(doc["body"]) for key, doc in router.docs.items()
+                                if key not in router.manual)
+                    session.require_current(db)
+                if count:
+                    out.write(f"{count} nested heading(s) remain body text. "
+                              "Use ## for a separate section.\n")
+        show_route(result, False, out)
+    return 0
+
+
+def nested_headings(body):
+    count = 0
+    fence = ""
+    for line in body.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*[ \t]*", line):
+                fence = ""
+        elif opening := re.match(r" {0,3}(```+|~~~+)", line):
+            fence = opening[1]
+        elif re.match(r" {0,3}#{3,6}[ \t]+\S", line):
+            count += 1
+    return count
+
+
 def main(argv=None, out=None):
     if out is None:
         utf8_pipes()
@@ -282,6 +344,20 @@ def main(argv=None, out=None):
             target = init(args.dir, args.example)
             out.write(f"Library created in {target}. Edit the Markdown, then use route.\n")
             return 0
+        if args.command == "preview":
+            try:
+                return preview(args, out)
+            except SetupError:
+                raise
+            except (OSError, sqlite3.Error, ValueError, TypeError, RuntimeError):
+                raise SetupError("Preview unavailable. Check access, icm.toml and a nonempty "
+                                 "CONTEXT.md in every included folder.") from None
+        if args.command == "ui":
+            from . import ui
+            if args.state is not None or args.backend is not None:
+                raise SetupError("The playground uses a temporary index and the lexical backend. "
+                                 "Omit --state and --backend.")
+            return ui.run(args.library, args.port, args.no_open, out)
         if args.command == "hook":
             return hooks.main(args.client, args.library, args.state)
         if args.command == "doctor":
@@ -293,6 +369,11 @@ def main(argv=None, out=None):
             return 0
         try:
             session = Session(args.library, args.state, args.backend)
+        except MissingLibrary as exc:
+            if args.command == "route" and not args.json:
+                raise SetupError(f"{exc} For an existing folder, try "
+                                 "icm-core --library DIR preview QUERY.") from None
+            raise
         except SetupError:
             raise
         except ProfileError as exc:

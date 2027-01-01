@@ -23,6 +23,10 @@ class SetupError(ValueError):
     pass
 
 
+class MissingLibrary(SetupError):
+    pass
+
+
 def config_path():
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
     return Path(base) / "icm-core" / "config.toml"
@@ -43,17 +47,17 @@ def read_config():
 
 
 def resolve_library(arg=None):
-    candidates = [arg, os.environ.get("ICM_LIBRARY"), read_config().get("library")]
-    for value in candidates:
-        if value:
-            path = Path(value).expanduser().resolve()
-            if not (path / "CONTEXT.md").is_file():
-                raise SetupError("No CONTEXT.md in this folder. Check --library or run icm-core init DIR in a new folder.")
-            return path
+    value = arg or os.environ.get("ICM_LIBRARY") or read_config().get("library")
+    if value:
+        path = Path(value).expanduser().resolve()
+        if not (path / "CONTEXT.md").is_file():
+            error = MissingLibrary if path.is_dir() else SetupError
+            raise error("No CONTEXT.md in this folder. Check --library or run icm-core init DIR in a new folder.")
+        return path
     cwd = Path.cwd()
     if (cwd / "CONTEXT.md").is_file():
         return cwd.resolve()
-    raise SetupError("No library. Pass --library DIR, set ICM_LIBRARY, or run `icm-core init DIR`.")
+    raise MissingLibrary("No library. Pass --library DIR, set ICM_LIBRARY, or run `icm-core init DIR`.")
 
 
 def resolve_state(library, arg=None):
@@ -190,12 +194,12 @@ class Session:
         return self._fallback
 
     def route(self, query, budget=None, include_private=False, *, history=False, as_of=None, scopes=(),
-              explain=False, withheld=True, view=None):
+              explain=False, withheld=True, view=None, include_sources=False):
         """Route one request. ``withheld`` also names the retired cards that would have answered."""
         view = view or self.view(history=history, as_of=as_of, scopes=scopes)
-        return self._route(query, budget, include_private, view, explain, withheld)[0]
+        return self._route(query, budget, include_private, view, explain, withheld, include_sources=include_sources)[0]
 
-    def _route(self, query, budget, include_private, view, explain, withheld, digest=False):
+    def _route(self, query, budget, include_private, view, explain, withheld, digest=False, include_sources=False):
         """Return (result, index digest). Both come from the same snapshot of the index."""
         parts = query.split(maxsplit=1) if query else []
         head = parts[0] if parts else ""
@@ -203,7 +207,8 @@ class Session:
         with closing(db):
             exclude = () if include_private else self.profile.private
             clauses = [] if explain else None
-            result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude, explain=clauses)
+            result = router.route(query, budget or self.profile.budget, self.count, exclude=exclude,
+                                  explain=clauses, include_sources=include_sources)
             if withheld and router.withheld and not result.get("blocked"):
                 found = self._withheld(db, router, query, exclude)
                 if found:

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+* Try a trusted Markdown folder with `icm-core --library DIR preview QUERY`.
+  This uses a temporary lexical index and offers setup hints without writing
+  to the library. A missing library now points CLI users to preview.
+
+* Try the router in a local browser with `icm-core ui`. Follow included
+  sections back to their Markdown, inspect budget exclusions and copy the
+  exact context. The default example needs no configuration. To open a
+  trusted library, pass `--library DIR`.
+
 ## 0.3.0 (2026-12-31)
 
 * Route, search or read a section from the CLI without a manual indexing
