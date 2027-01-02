@@ -91,7 +91,20 @@ margin = 0.1                      # cross-encoder default; overrides logistic ma
 path = "../events"                # relative to the library
 append = " event"
 unless = '\bevents?\b'
+exceptions = [
+  { path = "../events/planning", unless = '\bregister\b' },
+  { path = "../events/planning/archive" },
+]
 ```
+
+A folder hint applies to its resolved directory and descendants. Exception
+paths also resolve from the library, not from the hint directory. In this
+example, planning stays neutral unless the prompt contains “register”.
+The archive always stays neutral. Every matching exception must allow the
+hint. Omitting its `unless` or leaving it empty always suppresses the hint.
+Patterns search the current prompt case-insensitively, including earlier
+appends. The parent’s `skip_prefix` and `unless` still take priority.
+Exceptions affect only their own hint and cannot extend its scope.
 
 `scoped_pins` with a `weak_pattern` keeps the normal ranking when only the weak
 pattern matches and nothing else was pinned. Patterns are Python regular expressions

@@ -44,13 +44,18 @@ def request(event, session):
     if len(text) > MAX_QUERY:
         return _TOO_LONG
     cwd = event.get("cwd")
-    if isinstance(cwd, str):
+    if isinstance(cwd, str) and session.profile.cwd_hints:
+        current = Path(cwd).resolve()
         for hint in session.profile.cwd_hints:
             base = (session.library / hint["path"]).resolve()
-            if Path(cwd).resolve().is_relative_to(base):
+            if current.is_relative_to(base):
                 if hint["skip_prefix"] and text.startswith(hint["skip_prefix"]):
                     continue
                 if hint["unless"] and hint["unless"].search(text):
+                    continue
+                if any(current.is_relative_to((session.library / path).resolve())
+                       and not (unless and unless.search(text))
+                       for path, unless in hint.get("exceptions", ())):
                     continue
                 text += hint["append"]
     return text

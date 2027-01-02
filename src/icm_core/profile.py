@@ -101,7 +101,7 @@ _SECTION_KEYS = {
     "command_namespaces": {"prefix", "restrict_to"},
     "scoped_pins": {"scope", "pin", "pattern", "weak_pattern"},
     "supplements": {"id", "commands"},
-    "cwd_hints": {"path", "append", "unless", "skip_prefix"},
+    "cwd_hints": {"path", "append", "unless", "skip_prefix", "exceptions"},
 }
 
 
@@ -121,6 +121,24 @@ def _strings(value, where):
     if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
         raise ProfileError(f"{where}: expected a list of strings")
     return value
+
+
+def _cwd_exceptions(items, source):
+    where = f"{source}: cwd_hints.exceptions"
+    if not isinstance(items, list):
+        raise ProfileError(f"{where} must be an array of tables")
+    result = []
+    for item in items:
+        if not isinstance(item, dict) or set(item) - {"path", "unless"}:
+            raise ProfileError(f"{where} expects tables with path and optional unless")
+        path = item.get("path")
+        if not isinstance(path, str) or not re.match(r"^(?![/\\]|[A-Za-z]:)(?!.*\x00)\S", path):
+            raise ProfileError(f"{where} requires a relative path")
+        pattern = item.get("unless", "")
+        if not isinstance(pattern, str):
+            raise ProfileError(f"{where}.unless must be a string")
+        result.append((path, re.compile(pattern, re.I) if pattern else None))
+    return result
 
 
 def _relative(path):
@@ -290,6 +308,7 @@ class Profile:
                 "append": h["append"],
                 "unless": re.compile(h["unless"], re.I) if h.get("unless") else None,
                 "skip_prefix": h.get("skip_prefix", ""),
+                "exceptions": _cwd_exceptions(h.get("exceptions", []), source),
             }
             for h in merged["cwd_hints"]
         ]

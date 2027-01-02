@@ -202,7 +202,19 @@
           "path": {"type": "string"},
           "append": {"type": "string"},
           "unless": {"type": "string"},
-          "skip_prefix": {"type": "string"}
+          "skip_prefix": {"type": "string"},
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^(?![/\\\\]|[A-Za-z]:)(?!.*\\u0000)\\S"},
+                "unless": {"type": "string"}
+              }
+            }
+          }
         }
       }
     }
