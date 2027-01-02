@@ -29,7 +29,7 @@ import weakref
 from . import lifecycle, negation
 from .atlas3 import decide as atlas3_decide
 from .library import command_index, fold, phrase
-from .profile import Profile, ProfileError
+from .profile import Profile, ProfileError, certified
 from .store import label_df
 from .text import SPLIT, WEAK, stems, words
 
@@ -573,9 +573,17 @@ class Router:
                     lines.append(self.msg["help_card"] + self.docs[commands[alias]]["path"])
             else:
                 lines.append(self.msg["help_unknown"])
+        header = lines.copy()
         lines.extend(f"{name} — {desc}" for name, desc in descriptions.items())
         text = "\n".join(lines)
         tokens = count(text)
+        brief = self.profile.compact.get("help")
+        if tokens > budget and brief and len(descriptions) > 1:
+            short = "\n".join([*header, brief, " ".join(descriptions)])
+            cost = count(short)
+            if cost <= budget:
+                return {"tokens": cost, "budget": budget, "selection": [], "incertain": [],
+                        "hors_budget": [], "contexte": short, "compact": ["/help"]}
         fits = tokens <= budget
         return {
             "tokens": tokens if fits else 0, "budget": budget, "selection": [],
@@ -731,11 +739,15 @@ class Router:
             if path.startswith(exclude):
                 return self._blocked(budget, explain)
             blocks[path] = f"### {path}\n{rules}"
+        forms = prof.compact.get("forms", {})
+        refusal = None
         if blocks and count("\n\n".join(blocks.values())) > budget:
-            return {
+            refusal = {
                 "tokens": 0, "budget": budget, "selection": [], "contexte": "",
                 "incertain": [self.msg["scope_over_budget"]], "hors_budget": list(blocks),
             }
+            if not forms or self.semantic or self.fallback is not None:
+                return refusal
         groups, uncertain, misses, trace = [], [], [], []
         select_mode = self._is_select_mode()
         private_blocked = False
@@ -1041,10 +1053,9 @@ class Router:
 
         # Access applies to every obligation, even when ranking kept a different
         # first match or an earlier card exhausts the budget. Preserve ranking.
+        mandatory.update(supplements)
+        mandatory.update(k for k, r in candidates.items() if r.get("required") or "command" in r)
         if exclude:
-            mandatory.update(supplements)
-            if command:
-                mandatory.add(command)
             for key in mandatory:
                 doc = self.docs[key]
                 if (key.startswith(exclude)
@@ -1052,44 +1063,97 @@ class Router:
                         or any(ref.startswith(exclude) for ref in self.by_path[doc["path"]]
                                if ref not in self.examples)):
                     return self._blocked(budget, explain)
-        chosen, skipped = [], []
-        for k, r in candidates.items():
-            if k.startswith(exclude):
-                if self.msg["private_note"] not in uncertain:
-                    uncertain.append(self.msg["private_note"])
-                continue
-            doc = self.docs[k]
-            if k in blocks:
-                continue
-            trial = blocks.copy()
-            for path, rules in doc["parents"]:
-                trial[path] = f"### {path}\n{rules}"
-            # For targeted cards, never separate a finding from its limits and sources.
-            bundle = [k]
-            if self.triggers[k] or "command" in r or r.get("required") or r.get("bundle"):
-                bundle = [ref for ref in self.by_path[doc["path"]]
-                          if ref == k or (ref not in self.examples and (
-                              "command" in r or r.get("required") or doc["path"] not in atlas_rejected_paths))]
-            # Optional cards need their dependencies only if allocation reaches them.
-            if exclude and (any(path.startswith(exclude) for path, _ in doc["parents"])
-                            or any(ref.startswith(exclude) for ref in bundle)):
-                return self._blocked(budget, explain)
-            life = doc.get("lifecycle")
-            heading = f"### {doc['path']} · {doc['title']}{self.view.note(life, exclude)}\n"
-            for ref in sorted(bundle, key=lambda x: int(x.rsplit("#", 1)[1])):
-                if ref not in trial:
-                    trial[ref] = heading + self.docs[ref]["body"]
-                heading = ""
-            if count("\n\n".join(trial.values())) > budget:
-                skipped.append(k)
-                if r.get("required") or "command" in r:
-                    uncertain.append(self.msg["required_over_budget"])
+        scopes = blocks
+        initial = uncertain
+
+        def shorten(parts, key, ids):
+            form = forms.get(key)
+            if not form:
+                return
+            body = self.docs[key]["body"] if key in self.docs else parts[key].split("\n", 1)[1]
+            if body and certified(form, key, body):
+                parts[key] = parts[key][:-len(body)] + form["text"]
+                ids.add(key)
+
+        def render(parts, ids):
+            prefix = f"[{prof.compact['label']}]\n\n" if ids else ""
+            return prefix + "\n\n".join(parts.values())
+
+        def allocate(order, *, retry=False, compact=False):
+            blocks, uncertain, reduced = scopes.copy(), initial.copy(), set()
+            if compact:
+                for key in blocks:
+                    shorten(blocks, key, reduced)
+            chosen, skipped = [], []
+            for k in order:
+                r = candidates[k]
+                # Ranking may have encountered a pinned card before its directive.
+                if retry and k in mandatory and "command" not in r:
+                    r = {**r, "required": True}
+                if k.startswith(exclude):
+                    if self.msg["private_note"] not in uncertain:
+                        uncertain.append(self.msg["private_note"])
+                    continue
+                doc = self.docs[k]
+                if k in blocks:
+                    continue
+                trial = blocks.copy()
+                for path, rules in doc["parents"]:
+                    trial.setdefault(path, f"### {path}\n{rules}")
+                # For targeted cards, never separate a finding from its limits and sources.
+                bundle = [k]
+                if self.triggers[k] or "command" in r or r.get("required") or r.get("bundle"):
+                    bundle = [ref for ref in self.by_path[doc["path"]]
+                              if ref == k or (ref not in self.examples and (
+                                  "command" in r or r.get("required") or doc["path"] not in atlas_rejected_paths))]
+                # Optional cards need their dependencies only if allocation reaches them.
+                if exclude and (any(path.startswith(exclude) for path, _ in doc["parents"])
+                                or any(ref.startswith(exclude) for ref in bundle)):
+                    return None
+                life = doc.get("lifecycle")
+                heading = f"### {doc['path']} · {doc['title']}{self.view.note(life, exclude)}\n"
+                for ref in sorted(bundle, key=lambda x: int(x.rsplit("#", 1)[1])):
+                    if ref not in trial:
+                        trial[ref] = heading + self.docs[ref]["body"]
+                    heading = ""
+                trial_ids = reduced.copy()
+                if compact and k in mandatory:
+                    for key in trial.keys() - blocks.keys():
+                        shorten(trial, key, trial_ids)
+                if count(render(trial, trial_ids)) > budget:
+                    skipped.append(k)
+                    if r.get("required") or "command" in r:
+                        uncertain.append(self.msg["required_over_budget"])
+                        break
+                    continue
+                blocks, reduced = trial, trial_ids
+                chosen.append({**{k: v for k, v in r.items() if k != "bundle"}, "sections": bundle})
+                if life and self.view.selection != "off":
+                    chosen[-1]["lifecycle"] = lifecycle.public(life, self.view, exclude)
+            return blocks, chosen, skipped, uncertain, reduced
+
+        original = allocate(candidates) if not refusal else None
+        if not refusal and original is None:
+            return self._blocked(budget, explain)
+        allocation = original
+        if prof.compact and (refusal or mandatory.intersection(original[2])):
+            order = sorted(candidates, key=lambda key: key not in mandatory)
+            for compact in (False, True):
+                if refusal and not compact:
+                    continue
+                attempt = allocate(order, retry=True, compact=compact)
+                if attempt is None:
+                    return self._blocked(budget, explain)
+                parts, _, _, _, ids = attempt
+                if mandatory <= parts.keys() and count(render(parts, ids)) <= budget:
+                    allocation = attempt
                     break
-                continue
-            blocks = trial
-            chosen.append({**{k: v for k, v in r.items() if k != "bundle"}, "sections": bundle})
-            if life and self.view.selection != "off":
-                chosen[-1]["lifecycle"] = lifecycle.public(life, self.view, exclude)
+        if allocation is None:
+            return refusal
+        blocks, chosen, skipped, uncertain, reduced = allocation
+        if reduced:
+            first = next(iter(blocks))
+            blocks[first] = render({first: blocks[first]}, reduced)
         # A miss can still need the handbook's general guidance. Never override
         # an explicit exclusion, an active scope or a card that did not fit.
         if (prof.root_on_miss and not self.semantic and not blocks and not skipped
@@ -1113,6 +1177,8 @@ class Router:
             "hors_budget": skipped,
             "contexte": text,
         }
+        if reduced:
+            result["compact"] = [key for key in blocks if key in reduced]
         if include_sources:
             result["sources"] = [
                 {"id": key, "path": self.docs[key]["path"] if key in self.docs else key, "text": value}

@@ -299,3 +299,45 @@ After any change to these prefixes, check the intended list before running
 neutral defaults with no exclusions. Keep `icm.toml` alongside the library.
 The stored index is a local cache of all cards, not an access boundary.
 Keep it in a trusted directory and use a separate library for each trust level.
+
+## Optional compact context
+
+A library author can supply reviewed alternatives in `icm.toml`. Omit the
+table to keep the original allocation. A single-line nonblank label is
+required. Help defaults to the empty string (disabled). Whitespace-only help is invalid. Forms default to an
+empty table. Keys are exact section IDs or parent CONTEXT.md IDs, never paths
+to open. Example configuration before adding forms:
+
+```toml
+[compact]
+label = "Short form"
+help = "Details with /help NAME."
+```
+
+For each `[compact.forms."guide/card.md#0"]` or
+`[compact.forms."guide/CONTEXT.md"]`, set `text` and `digest`. Compute the
+lowercase hex digest with Python after reviewing the exact indexed body and
+replacement, without headings added by the router:
+
+```python
+import hashlib, json
+data = json.dumps([key, body, text], ensure_ascii=False, separators=(",", ":"))
+digest = hashlib.sha256(data.encode("utf-8")).hexdigest()
+```
+
+This checks freshness only. Authors remain responsible for preserving every
+restriction and for keeping private information out of public forms. A stale
+digest leaves the full body in place. Invalid settings reject the profile.
+
+Only missing obligations trigger another allocation. Required blocks go
+first in stable order, initially at full length, then with all certified
+alternatives. Optional cards stay full. The counted marker belongs to the
+first source. The response lists substituted IDs in `compact`. If obligations
+still overflow, the original refusal or partial full-length answer stands.
+When scopes alone overflow before ranking, only lexical routing without a
+fallback may proceed, to avoid starting inference. Ranking and direct reads
+always use the original bodies.
+
+For an overflowing command list or unknown mode, nonempty help enables a
+header, hint and all visible names on one line. The result carries
+`compact = ["/help"]`. Known-mode help keeps its original behavior.

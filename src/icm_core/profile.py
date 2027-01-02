@@ -6,6 +6,7 @@ library root. Unknown keys are refused so that a typo never goes unnoticed.
 """
 
 import hashlib
+import json
 import math
 import re
 import tomllib
@@ -70,6 +71,7 @@ FALLBACK_KINDS = ("none", "command", "cross-encoder", "logistic")
 FALLBACK_MODES = ("fallback", "select")
 
 DEFAULTS = {
+    "compact": {},
     "version": 1,
     "budget": 2000,
     "root_on_miss": False,
@@ -160,6 +162,31 @@ def _table(value, defaults, source, name):
     return out
 
 
+def _compact(value, source):
+    def line(v):
+        return isinstance(v, str) and not re.search(r"[\r\n\x00\u2028\u2029]", v)
+
+    if (not isinstance(value, dict) or value.keys() - {"label", "help", "forms"}
+            or not line(value.get("label")) or not value["label"].strip()
+            or not line(value.get("help", ""))
+            or (value.get("help") and not value["help"].strip())
+            or not isinstance(value.get("forms", {}), dict)):
+        raise ProfileError(f"{source}: invalid compact settings")
+    for key, form in value.get("forms", {}).items():
+        if (not line(key) or not key.strip() or not isinstance(form, dict)
+                or form.keys() != {"text", "digest"} or not isinstance(form["text"], str)
+                or not form["text"].strip() or "\x00" in form["text"]
+                or not isinstance(form["digest"], str)
+                or not re.fullmatch("[0-9a-f]{64}", form["digest"])):
+            raise ProfileError(f"{source}: invalid compact form")
+    return value
+
+
+def certified(form, key, body):
+    data = json.dumps([key, body, form["text"]], ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(data.encode("utf-8")).hexdigest() == form["digest"]
+
+
 class Profile:
     """Validated profile. Regular expressions are compiled once."""
 
@@ -177,6 +204,7 @@ class Profile:
 
     def _load(self, data, source):
         data = dict(data or {})
+        self.compact = _compact(data["compact"], source) if "compact" in data else {}
         unknown = set(data) - set(DEFAULTS)
         if unknown:
             raise ProfileError(f"{source}: unknown keys {sorted(unknown)}")
