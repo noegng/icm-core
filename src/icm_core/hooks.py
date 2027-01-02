@@ -24,6 +24,18 @@ _TOO_LONG = object()
 LONG_NOTICE = "Request too long for this hook. Use icm-core route --json with the full request before acting."
 
 
+def _hint_path(path):
+    try:
+        try:
+            # Non-strict resolution can silently accept symlink loops.
+            return path.resolve(strict=True)
+        except FileNotFoundError:
+            # Profiles may name directories that do not exist yet.
+            return path.resolve()
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
 def request(event, session):
     """Return the query, _TOO_LONG for an eligible oversized prompt, or None to skip."""
     if not isinstance(event, dict) or event.get("hook_event_name") != EVENT:
@@ -44,20 +56,24 @@ def request(event, session):
     if len(text) > MAX_QUERY:
         return _TOO_LONG
     cwd = event.get("cwd")
-    if isinstance(cwd, str) and session.profile.cwd_hints:
-        current = Path(cwd).resolve()
+    if isinstance(cwd, str) and cwd and session.profile.cwd_hints:
+        current = _hint_path(Path(cwd))
+        if current is None:
+            return text
         for hint in session.profile.cwd_hints:
-            base = (session.library / hint["path"]).resolve()
-            if current.is_relative_to(base):
+            base = _hint_path(session.library / hint["path"])
+            if base is not None and current.is_relative_to(base):
                 if hint["skip_prefix"] and text.startswith(hint["skip_prefix"]):
                     continue
                 if hint["unless"] and hint["unless"].search(text):
                     continue
-                if any(current.is_relative_to((session.library / path).resolve())
-                       and not (unless and unless.search(text))
-                       for path, unless in hint.get("exceptions", ())):
-                    continue
-                text += hint["append"]
+                for path, unless in hint.get("exceptions", ()):
+                    excluded = _hint_path(session.library / path)
+                    if excluded is None or (current.is_relative_to(excluded)
+                                            and not (unless and unless.search(text))):
+                        break
+                else:
+                    text += hint["append"]
     return text
 
 

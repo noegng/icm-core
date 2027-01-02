@@ -81,3 +81,44 @@ class FolderHints(unittest.TestCase):
                 self.assertFalse(_is_valid(schema, data))
         with self.assertRaises(ProfileError):
             Profile({"cwd_hints": [dict(self.hint, exceptions=[{"path": ".", "unless": "["}])]})
+
+    def test_bad_event_keeps_prompt(self):
+        session = SimpleNamespace(library=Path.cwd(), profile=Profile({
+            "cwd_hints": [{"path": ".", "append": " unexpected"}]}))
+        for cwd in ("", "bad\0path"):
+            with self.subTest(cwd=cwd):
+                event = {"hook_event_name": hooks.EVENT, "prompt": "read", "cwd": cwd}
+                self.assertEqual(hooks.request(event, session), "read")
+
+    def test_unresolvable_paths_are_local_to_each_hint(self):
+        from unittest.mock import patch
+
+        good = {"path": "../work", "append": " good"}
+        bad = {"path": "../work/broken", "append": " bad"}
+        uncertain = dict(self.hint, exceptions=[{"path": "../work/broken"}])
+        resolve = Path.resolve
+        for error in (ValueError, RuntimeError, OSError):
+            def fail_one(path, *args, **kwargs):
+                if path.name == "broken":
+                    raise error("resolution failed")
+                return resolve(path, *args, **kwargs)
+
+            with self.subTest(error=error), patch.object(Path, "resolve", fail_one):
+                self.assertEqual(self.query("work/broken", hints=[good]), "read")
+                self.assertEqual(self.query("work", hints=[bad, uncertain, good]), "read good")
+
+    def test_control_characters_in_exception_paths(self):
+        schema = json.loads((CORE / "docs/icm.schema.json").read_bytes())
+        for path in ("dir\nsub\0name", "dir\0name", "dir\nname", "dir\rname"):
+            data = {"cwd_hints": [dict(self.hint, exceptions=[{"path": path}])]}
+            with self.subTest(path=path, parser="schema"):
+                self.assertFalse(_is_valid(schema, data))
+            with self.subTest(path=path, parser="runtime"), self.assertRaises(ProfileError):
+                Profile(data)
+
+    def test_loop_does_not_infer_a_topic(self):
+        try:
+            (self.root / "work").symlink_to("work", target_is_directory=True)
+        except OSError:
+            return
+        self.assertEqual(self.query("work"), "read")

@@ -132,7 +132,7 @@ def _cwd_exceptions(items, source):
         if not isinstance(item, dict) or set(item) - {"path", "unless"}:
             raise ProfileError(f"{where} expects tables with path and optional unless")
         path = item.get("path")
-        if not isinstance(path, str) or not re.match(r"^(?![/\\]|[A-Za-z]:)(?!.*\x00)\S", path):
+        if not isinstance(path, str) or not re.match(r"^(?![/\\]|[A-Za-z]:)(?![\s\S]*[\x00\r\n])\S", path):
             raise ProfileError(f"{where} requires a relative path")
         pattern = item.get("unless", "")
         if not isinstance(pattern, str):
