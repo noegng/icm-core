@@ -1063,6 +1063,12 @@ class Router:
                         or any(ref.startswith(exclude) for ref in self.by_path[doc["path"]]
                                if ref not in self.examples)):
                     return self._blocked(budget, explain)
+        # A ranked occurrence can precede its directive. Keep its ranking
+        # evidence, but bundle the same required sections on every attempt.
+        if prof.compact:
+            for key, row in candidates.items():
+                if key in mandatory and "command" not in row:
+                    candidates[key] = {**row, "required": True}
         scopes = blocks
         initial = uncertain
 
@@ -1079,7 +1085,7 @@ class Router:
             prefix = f"[{prof.compact['label']}]\n\n" if ids else ""
             return prefix + "\n\n".join(parts.values())
 
-        def allocate(order, *, retry=False, compact=False):
+        def allocate(order, *, compact=False):
             blocks, uncertain, reduced = scopes.copy(), initial.copy(), set()
             if compact:
                 for key in blocks:
@@ -1087,9 +1093,6 @@ class Router:
             chosen, skipped = [], []
             for k in order:
                 r = candidates[k]
-                # Ranking may have encountered a pinned card before its directive.
-                if retry and k in mandatory and "command" not in r:
-                    r = {**r, "required": True}
                 if k.startswith(exclude):
                     if self.msg["private_note"] not in uncertain:
                         uncertain.append(self.msg["private_note"])
@@ -1141,7 +1144,7 @@ class Router:
             for compact in (False, True):
                 if refusal and not compact:
                     continue
-                attempt = allocate(order, retry=True, compact=compact)
+                attempt = allocate(order, compact=compact)
                 if attempt is None:
                     return self._blocked(budget, explain)
                 parts, _, _, _, ids = attempt
